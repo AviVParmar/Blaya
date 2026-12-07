@@ -1,0 +1,4109 @@
+{
+ "common": {
+  "File": [
+   {
+    "label": "New",
+    "op": "wm.read_homefile"
+   },
+   {
+    "label": "Open...",
+    "op": "mayaskin.project_open"
+   },
+   {
+    "label": "Recent Files",
+    "op": "wm.call_menu",
+    "props": {
+     "name": "TOPBAR_MT_file_open_recent"
+    }
+   },
+   {
+    "label": "Revert",
+    "op": "wm.revert_mainfile"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Save",
+    "op": "wm.save_mainfile"
+   },
+   {
+    "label": "Save As...",
+    "op": "mayaskin.project_save_as"
+   },
+   {
+    "label": "Increment and Save",
+    "op": "wm.save_mainfile",
+    "props": {
+     "incremental": true
+    }
+   },
+   {
+    "label": "Save Preferences",
+    "op": "wm.save_userpref"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Set Project...",
+    "op": "mayaskin.project_set"
+   },
+   {
+    "label": "Project Window...",
+    "op": "mayaskin.project_window"
+   },
+   {
+    "label": "Recent Projects",
+    "op": "wm.call_menu",
+    "props": {
+     "name": "MAYASKIN_MT_recent_projects"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Import...",
+    "op": "mayaskin.import_file"
+   },
+   {
+    "label": "Export All...",
+    "op": "mayaskin.export_all"
+   },
+   {
+    "label": "Export Selection...",
+    "op": "mayaskin.export_selection"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Create Reference...",
+    "op": "mayaskin.create_reference"
+   },
+   {
+    "label": "Reference Editor...",
+    "op": "mayaskin.reference_editor"
+   },
+   {
+    "label": "Append...",
+    "op": "wm.append"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Clean Up Unused Data (Optimize Scene Size)",
+    "op": "outliner.orphans_purge"
+   },
+   {
+    "label": "Archive Scene",
+    "op": "file.pack_all"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Exit",
+    "op": "wm.quit_blender"
+   }
+  ],
+  "Edit": [
+   {
+    "label": "Undo",
+    "op": "ed.undo"
+   },
+   {
+    "label": "Redo",
+    "op": "ed.redo"
+   },
+   {
+    "label": "Repeat",
+    "op": "screen.repeat_last"
+   },
+   {
+    "label": "Recent Commands List",
+    "op": "screen.repeat_history"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Copy",
+    "op": "view3d.copybuffer"
+   },
+   {
+    "label": "Paste",
+    "op": "view3d.pastebuffer"
+   },
+   {
+    "label": "Keys",
+    "submenu": [
+     {
+      "label": "Set Key",
+      "op": "anim.keyframe_insert"
+     },
+     {
+      "label": "Delete Keys",
+      "op": "anim.keyframe_delete"
+     },
+     {
+      "label": "Copy Keys",
+      "op": "action.copy"
+     },
+     {
+      "label": "Paste Keys",
+      "op": "action.paste"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Delete",
+    "op": "object.delete"
+   },
+   {
+    "label": "Delete by Type",
+    "submenu": [
+     {
+      "label": "History (Apply Modifiers)",
+      "op": "object.convert",
+      "props": {
+       "target": "MESH"
+      }
+     },
+     {
+      "label": "Constraints",
+      "op": "object.constraints_clear"
+     },
+     {
+      "label": "Channels (Clear Keyframes)",
+      "op": "anim.keyframe_clear_v3d"
+     },
+     {
+      "label": "Motion Paths",
+      "op": "object.paths_clear"
+     },
+     {
+      "label": "Unused Data",
+      "op": "outliner.orphans_purge"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Duplicate",
+    "op": "object.duplicate_move",
+    "options": true
+   },
+   {
+    "label": "Duplicate Special (Linked)",
+    "op": "object.duplicate_move_linked",
+    "options": true
+   },
+   {
+    "label": "Duplicate with Transform",
+    "op": "mayaskin.duplicate_with_transform",
+    "props": {
+     "repeat": true
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Group",
+    "op": "object.collection_add"
+   },
+   {
+    "label": "Ungroup",
+    "op": "object.collection_objects_select"
+   },
+   {
+    "label": "Parent",
+    "op": "object.parent_set"
+   },
+   {
+    "label": "Unparent",
+    "op": "object.parent_clear"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Quick Select Sets",
+    "op": "mayaskin.selset_menu"
+   }
+  ],
+  "Create": [
+   {
+    "label": "Polygon Primitives",
+    "submenu": [
+     {
+      "label": "Cube",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "CUBE"
+      },
+      "options": true
+     },
+     {
+      "label": "Sphere",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "SPHERE"
+      },
+      "options": true
+     },
+     {
+      "label": "Cylinder",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "CYLINDER"
+      },
+      "options": true
+     },
+     {
+      "label": "Cone",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "CONE"
+      },
+      "options": true
+     },
+     {
+      "label": "Plane",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "PLANE"
+      },
+      "options": true
+     },
+     {
+      "label": "Torus",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "TORUS"
+      },
+      "options": true
+     },
+     {
+      "label": "Icosphere",
+      "op": "mayaskin.create_primitive",
+      "props": {
+       "kind": "ICOSPHERE"
+      },
+      "options": true
+     },
+     {
+      "label": "Grid",
+      "op": "mesh.primitive_grid_add",
+      "options": true
+     },
+     {
+      "label": "Monkey",
+      "op": "mesh.primitive_monkey_add",
+      "options": true
+     },
+     {
+      "label": "Circle",
+      "op": "mesh.primitive_circle_add",
+      "options": true
+     }
+    ]
+   },
+   {
+    "label": "NURBS Primitives",
+    "submenu": [
+     {
+      "label": "Circle",
+      "op": "surface.primitive_nurbs_surface_circle_add"
+     },
+     {
+      "label": "Sphere",
+      "op": "surface.primitive_nurbs_surface_sphere_add"
+     },
+     {
+      "label": "Cylinder",
+      "op": "surface.primitive_nurbs_surface_cylinder_add"
+     },
+     {
+      "label": "Torus",
+      "op": "surface.primitive_nurbs_surface_torus_add"
+     },
+     {
+      "label": "Square",
+      "op": "surface.primitive_nurbs_surface_surface_add"
+     }
+    ]
+   },
+   {
+    "label": "Volume Primitives",
+    "submenu": [
+     {
+      "label": "Volume",
+      "op": "object.volume_add"
+     }
+    ]
+   },
+   {
+    "label": "Lights",
+    "submenu": [
+     {
+      "label": "Point Light",
+      "op": "object.light_add",
+      "props": {
+       "type": "POINT"
+      }
+     },
+     {
+      "label": "Directional Light",
+      "op": "object.light_add",
+      "props": {
+       "type": "SUN"
+      }
+     },
+     {
+      "label": "Spot Light",
+      "op": "object.light_add",
+      "props": {
+       "type": "SPOT"
+      }
+     },
+     {
+      "label": "Area Light",
+      "op": "object.light_add",
+      "props": {
+       "type": "AREA"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cameras",
+    "op": "object.camera_add"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Curve Tools",
+    "submenu": [
+     {
+      "label": "Bezier Curve Tool",
+      "op": "curve.primitive_bezier_curve_add"
+     },
+     {
+      "label": "NURBS Curve (CV)",
+      "op": "curve.primitive_nurbs_curve_add"
+     },
+     {
+      "label": "NURBS Path (EP)",
+      "op": "curve.primitive_nurbs_path_add"
+     },
+     {
+      "label": "Arc Tools",
+      "op": "curve.primitive_bezier_circle_add"
+     }
+    ]
+   },
+   {
+    "label": "Text (Type)",
+    "op": "object.text_add"
+   },
+   {
+    "label": "Free Image Plane",
+    "op": "object.empty_image_add"
+   },
+   {
+    "label": "Locator",
+    "op": "object.empty_add",
+    "props": {
+     "type": "PLAIN_AXES"
+    }
+   },
+   {
+    "label": "Measure Tools",
+    "op": "wm.tool_set_by_id",
+    "props": {
+     "name": "builtin.measure"
+    }
+   },
+   {
+    "label": "Annotation",
+    "op": "wm.tool_set_by_id",
+    "props": {
+     "name": "builtin.annotate"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Empty Group",
+    "op": "object.empty_add",
+    "props": {
+     "type": "PLAIN_AXES"
+    }
+   },
+   {
+    "label": "Sets",
+    "submenu": [
+     {
+      "label": "Quick Select Set...",
+      "op": "mayaskin.selset_create"
+     }
+    ]
+   },
+   {
+    "label": "Armature (Joint Tool)",
+    "op": "object.armature_add"
+   },
+   {
+    "label": "Force Field",
+    "op": "object.effector_add"
+   }
+  ],
+  "Select": [
+   {
+    "label": "Select All",
+    "op": "object.select_all",
+    "props": {
+     "action": "SELECT"
+    }
+   },
+   {
+    "label": "Select All by Type",
+    "submenu": [
+     {
+      "label": "Mesh",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "MESH"
+      }
+     },
+     {
+      "label": "Curve",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "CURVE"
+      }
+     },
+     {
+      "label": "Armature",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "ARMATURE"
+      }
+     },
+     {
+      "label": "Camera",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "CAMERA"
+      }
+     },
+     {
+      "label": "Light",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "LIGHT"
+      }
+     },
+     {
+      "label": "Empty",
+      "op": "object.select_by_type",
+      "props": {
+       "type": "EMPTY"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Deselect All",
+    "op": "object.select_all",
+    "props": {
+     "action": "DESELECT"
+    }
+   },
+   {
+    "label": "Object/Component Toggle",
+    "op": "object.mode_set",
+    "props": {
+     "mode": "EDIT",
+     "toggle": true
+    }
+   },
+   {
+    "label": "Hierarchy",
+    "op": "object.select_grouped",
+    "props": {
+     "type": "CHILDREN_RECURSIVE"
+    }
+   },
+   {
+    "label": "Inverse",
+    "op": "object.select_all",
+    "props": {
+     "action": "INVERT"
+    }
+   },
+   {
+    "label": "Similar",
+    "op": "mesh.select_similar"
+   },
+   {
+    "label": "Random",
+    "op": "object.select_random"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Grow Selection",
+    "op": "mesh.select_more"
+   },
+   {
+    "label": "Shrink Selection",
+    "op": "mesh.select_less"
+   },
+   {
+    "label": "Select Edge Loop Tool",
+    "op": "mayaskin.select_loop_tool",
+    "props": {
+     "kind": "LOOP"
+    }
+   },
+   {
+    "label": "Select Edge Ring Tool",
+    "op": "mayaskin.select_loop_tool",
+    "props": {
+     "kind": "RING"
+    }
+   },
+   {
+    "label": "Select Border Edge Tool",
+    "op": "mayaskin.select_loop_tool",
+    "props": {
+     "kind": "BORDER"
+    }
+   },
+   {
+    "label": "Select Shortest Edge Path Tool",
+    "op": "mayaskin.select_loop_tool",
+    "props": {
+     "kind": "PATH"
+    }
+   },
+   {
+    "label": "Select Loop Inner Region",
+    "op": "mesh.loop_to_region"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Convert Selection",
+    "submenu": [
+     {
+      "label": "To Vertices",
+      "op": "mesh.select_mode",
+      "props": {
+       "type": "VERT"
+      }
+     },
+     {
+      "label": "To Edges",
+      "op": "mesh.select_mode",
+      "props": {
+       "type": "EDGE"
+      }
+     },
+     {
+      "label": "To Faces",
+      "op": "mesh.select_mode",
+      "props": {
+       "type": "FACE"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Linked",
+    "op": "mesh.select_linked"
+   },
+   {
+    "label": "Select Mirror",
+    "op": "object.select_mirror"
+   },
+   {
+    "label": "Select Pattern (by Name)",
+    "op": "object.select_pattern"
+   },
+   {
+    "label": "Box Select",
+    "op": "view3d.select_box"
+   },
+   {
+    "label": "Lasso Select",
+    "op": "view3d.select_lasso"
+   },
+   {
+    "label": "Paint Select",
+    "op": "view3d.select_circle"
+   }
+  ],
+  "Modify": [
+   {
+    "label": "Transformation Tools",
+    "submenu": [
+     {
+      "label": "Move Tool",
+      "op": "transform.translate"
+     },
+     {
+      "label": "Rotate Tool",
+      "op": "transform.rotate"
+     },
+     {
+      "label": "Scale Tool",
+      "op": "transform.resize"
+     },
+     {
+      "label": "Align to Normal",
+      "op": "transform.transform",
+      "props": {
+       "mode": "ALIGN"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Freeze Transformations",
+    "op": "object.transform_apply",
+    "props": {
+     "location": true,
+     "rotation": true,
+     "scale": true
+    },
+    "options": true
+   },
+   {
+    "label": "Reset Transformations",
+    "submenu": [
+     {
+      "label": "Reset All",
+      "op": "mayaskin.reset_transform",
+      "props": {
+       "part": "ALL"
+      }
+     },
+     {
+      "label": "Reset Translation",
+      "op": "mayaskin.reset_transform",
+      "props": {
+       "part": "TRANSLATION"
+      }
+     },
+     {
+      "label": "Reset Rotation",
+      "op": "mayaskin.reset_transform",
+      "props": {
+       "part": "ROTATION"
+      }
+     },
+     {
+      "label": "Reset Scale",
+      "op": "mayaskin.reset_transform",
+      "props": {
+       "part": "SCALE"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Match Transformations",
+    "submenu": [
+     {
+      "label": "Match All",
+      "op": "mayaskin.match_transform",
+      "props": {
+       "part": "ALL"
+      }
+     },
+     {
+      "label": "Match Translation",
+      "op": "mayaskin.match_transform",
+      "props": {
+       "part": "TRANSLATION"
+      }
+     },
+     {
+      "label": "Match Rotation",
+      "op": "mayaskin.match_transform",
+      "props": {
+       "part": "ROTATION"
+      }
+     },
+     {
+      "label": "Match Scale",
+      "op": "mayaskin.match_transform",
+      "props": {
+       "part": "SCALE"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Center Pivot",
+    "op": "object.origin_set",
+    "props": {
+     "type": "ORIGIN_GEOMETRY",
+     "center": "BOUNDS"
+    }
+   },
+   {
+    "label": "Pivot to Cursor",
+    "op": "object.origin_set",
+    "props": {
+     "type": "ORIGIN_CURSOR"
+    }
+   },
+   {
+    "label": "Snap Align Objects",
+    "submenu": [
+     {
+      "label": "Align Objects",
+      "op": "object.align"
+     },
+     {
+      "label": "Selection to Active",
+      "op": "view3d.snap_selected_to_active"
+     },
+     {
+      "label": "Selection to Cursor",
+      "op": "view3d.snap_selected_to_cursor"
+     },
+     {
+      "label": "Selection to Grid",
+      "op": "view3d.snap_selected_to_grid"
+     },
+     {
+      "label": "Cursor to Selected",
+      "op": "view3d.snap_cursor_to_selected"
+     }
+    ]
+   },
+   {
+    "label": "Make Live",
+    "op": "mayaskin.make_live"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Add Attribute",
+    "op": "wm.properties_add"
+   },
+   {
+    "label": "Edit Attribute",
+    "op": "wm.properties_edit"
+   },
+   {
+    "label": "Delete Attribute",
+    "op": "wm.properties_remove"
+   },
+   {
+    "label": "Convert",
+    "submenu": [
+     {
+      "label": "Mesh",
+      "op": "object.convert",
+      "props": {
+       "target": "MESH"
+      }
+     },
+     {
+      "label": "Curve",
+      "op": "object.convert",
+      "props": {
+       "target": "CURVE"
+      }
+     },
+     {
+      "label": "Grease Pencil",
+      "op": "object.convert",
+      "props": {
+       "target": "GREASEPENCIL"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Replace Objects",
+    "op": "object.make_links_data",
+    "props": {
+     "type": "OBDATA"
+    }
+   },
+   {
+    "label": "Search and Replace Names",
+    "op": "wm.batch_rename"
+   }
+  ],
+  "Display": [
+   {
+    "label": "Grid",
+    "prop": "view3d.overlay.show_floor"
+   },
+   {
+    "label": "Heads Up Display",
+    "submenu": [
+     {
+      "label": "Camera Names",
+      "prop": "wm.mayaskin_hud_camera"
+     },
+     {
+      "label": "View Axis",
+      "prop": "wm.mayaskin_hud_axis"
+     },
+     {
+      "label": "Poly Count",
+      "prop": "wm.mayaskin_hud_poly"
+     },
+     {
+      "label": "Object Details",
+      "prop": "wm.mayaskin_hud_object"
+     },
+     {
+      "label": "Focal Length",
+      "prop": "wm.mayaskin_hud_focal"
+     },
+     {
+      "label": "Current Frame",
+      "prop": "wm.mayaskin_hud_frame"
+     },
+     {
+      "label": "Frame Rate",
+      "prop": "wm.mayaskin_hud_fps"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Hide",
+    "submenu": [
+     {
+      "label": "Hide Selection  (Ctrl+H)",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_SEL"
+      }
+     },
+     {
+      "label": "Hide Unselected Objects",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_UNSEL"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Hide Geometry",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_TYPE",
+       "kind": "GEOMETRY"
+      }
+     },
+     {
+      "label": "Hide Lights",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_TYPE",
+       "kind": "LIGHTS"
+      }
+     },
+     {
+      "label": "Hide Cameras",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_TYPE",
+       "kind": "CAMERAS"
+      }
+     },
+     {
+      "label": "Hide Joints",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "HIDE_TYPE",
+       "kind": "JOINTS"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Hide Selected Components",
+      "op": "mesh.hide",
+      "props": {
+       "unselected": false
+      }
+     }
+    ]
+   },
+   {
+    "label": "Show",
+    "submenu": [
+     {
+      "label": "Show All",
+      "op": "object.hide_view_clear",
+      "props": {
+       "select": false
+      }
+     },
+     {
+      "label": "Show Last Hidden",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "SHOW_LAST"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Show Geometry",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "SHOW_TYPE",
+       "kind": "GEOMETRY"
+      }
+     },
+     {
+      "label": "Show Lights",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "SHOW_TYPE",
+       "kind": "LIGHTS"
+      }
+     },
+     {
+      "label": "Show Cameras",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "SHOW_TYPE",
+       "kind": "CAMERAS"
+      }
+     },
+     {
+      "label": "Show Joints",
+      "op": "mayaskin.visibility",
+      "props": {
+       "action": "SHOW_TYPE",
+       "kind": "JOINTS"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Show All Components",
+      "op": "mesh.reveal"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Wireframe Color...",
+    "op": "mayaskin.wire_color"
+   },
+   {
+    "label": "Object Display",
+    "submenu": [
+     {
+      "label": "Template",
+      "op": "mayaskin.object_display",
+      "props": {
+       "action": "TEMPLATE"
+      }
+     },
+     {
+      "label": "Untemplate",
+      "op": "mayaskin.object_display",
+      "props": {
+       "action": "UNTEMPLATE"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Bounding Box",
+      "op": "mayaskin.object_display",
+      "props": {
+       "action": "BOUNDS"
+      }
+     },
+     {
+      "label": "No Bounding Box",
+      "op": "mayaskin.object_display",
+      "props": {
+       "action": "NO_BOUNDS"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Wireframe on Shaded",
+      "prop": "view3d.overlay.show_wireframes"
+     },
+     {
+      "label": "X-Ray",
+      "prop": "view3d.shading.show_xray"
+     }
+    ]
+   },
+   {
+    "label": "Transform Display",
+    "submenu": [
+     {
+      "label": "Local Rotation Axes",
+      "op": "mayaskin.object_display",
+      "props": {
+       "action": "AXES"
+      }
+     },
+     {
+      "label": "Rotate Pivots",
+      "prop": "view3d.overlay.show_object_origins"
+     },
+     {
+      "label": "Relationship Lines",
+      "prop": "view3d.overlay.show_relationship_lines"
+     }
+    ]
+   },
+   {
+    "label": "Polygons",
+    "submenu": [
+     {
+      "label": "Backface Culling",
+      "prop": "view3d.shading.show_backface_culling"
+     },
+     {
+      "label": "Face Normals",
+      "prop": "view3d.overlay.show_face_normals"
+     },
+     {
+      "label": "Vertex Normals",
+      "prop": "view3d.overlay.show_vertex_normals"
+     },
+     {
+      "label": "Soft/Hard Edges",
+      "prop": "view3d.overlay.show_edge_sharp"
+     }
+    ]
+   },
+   {
+    "label": "Animation",
+    "submenu": [
+     {
+      "label": "Motion Paths",
+      "prop": "view3d.overlay.show_motion_paths"
+     },
+     {
+      "label": "Calculate Motion Paths",
+      "op": "object.paths_calculate"
+     },
+     {
+      "label": "Clear Motion Paths",
+      "op": "object.paths_clear"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Frame All in All Views",
+    "op": "mayaskin.frame_views",
+    "props": {
+     "selected": false
+    }
+   },
+   {
+    "label": "Frame Selection in All Views",
+    "op": "mayaskin.frame_views",
+    "props": {
+     "selected": true
+    }
+   }
+  ],
+  "Windows": [
+   {
+    "label": "Home",
+    "op": "screen.back_to_previous"
+   },
+   {
+    "label": "Workspaces",
+    "submenu": [
+     {
+      "label": "Maya Classic",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Maya Classic"
+      }
+     },
+     {
+      "label": "Modeling - Standard",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Modeling - Standard"
+      }
+     },
+     {
+      "label": "Modeling - Expert",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Modeling - Expert"
+      }
+     },
+     {
+      "label": "Sculpting",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Sculpting"
+      }
+     },
+     {
+      "label": "UV Editing",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "UV Editing"
+      }
+     },
+     {
+      "label": "Animation",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Animation"
+      }
+     },
+     {
+      "label": "Rendering",
+      "op": "mayaskin.workspace",
+      "props": {
+       "name": "Rendering"
+      }
+     }
+    ]
+   },
+   {
+    "label": "General Editors",
+    "submenu": [
+     {
+      "label": "Attribute Spread Sheet",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "SPREADSHEET"
+      }
+     },
+     {
+      "label": "Component Editor",
+      "op": "mayaskin.component_editor"
+     },
+     {
+      "label": "Script Editor",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "TEXT_EDITOR"
+      }
+     },
+     {
+      "label": "Output Window (Console)",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "CONSOLE"
+      }
+     },
+     {
+      "label": "Info (Script Editor History)",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "INFO"
+      }
+     },
+     {
+      "label": "Content Browser (File Browser)",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "FILES"
+      }
+     },
+     {
+      "label": "Node Editor",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "ShaderNodeTree"
+      }
+     },
+     {
+      "label": "Modeling Toolkit",
+      "op": "mayaskin.toggle_modtoolkit"
+     }
+    ]
+   },
+   {
+    "label": "Modeling Editors",
+    "submenu": [
+     {
+      "label": "UV Editor",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "UV"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Animation Editors",
+    "submenu": [
+     {
+      "label": "Graph Editor",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "FCURVES"
+      }
+     },
+     {
+      "label": "Dope Sheet",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "DOPESHEET"
+      }
+     },
+     {
+      "label": "Time Editor (NLA)",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "NLA_EDITOR"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Rendering Editors",
+    "submenu": [
+     {
+      "label": "Hypershade (Shader Editor)",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "ShaderNodeTree"
+      }
+     },
+     {
+      "label": "Render View",
+      "op": "mayaskin.render_view"
+     },
+     {
+      "label": "Render Settings (Properties)",
+      "op": "mayaskin.render_settings"
+     },
+     {
+      "label": "Compositor",
+      "op": "mayaskin.open_editor",
+      "props": {
+       "ui_type": "CompositorNodeTree"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Settings/Preferences",
+    "submenu": [
+     {
+      "label": "Preferences",
+      "op": "screen.userpref_show"
+     },
+     {
+      "label": "Hotkey Editor",
+      "op": "mayaskin.hotkey_editor"
+     },
+     {
+      "label": "Marking Menu Editor",
+      "op": "mayaskin.marking_menu_editor"
+     },
+     {
+      "label": "Shelf Editor",
+      "op": "mayaskin.shelf_editor"
+     },
+     {
+      "label": "Color Settings",
+      "op": "screen.userpref_show",
+      "props": {
+       "section": "THEMES"
+      }
+     },
+     {
+      "label": "Plug-in Manager",
+      "op": "screen.userpref_show",
+      "props": {
+       "section": "ADDONS"
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Attribute Editor",
+    "op": "mayaskin.toggle_attr_editor",
+    "props": {
+     "force": true
+    }
+   },
+   {
+    "label": "Outliner",
+    "op": "mayaskin.toggle_outliner"
+   },
+   {
+    "label": "Channel Box / Layer Editor",
+    "prop": "view3d.show_region_ui"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Playblast",
+    "op": "mayaskin.playblast",
+    "props": {},
+    "options": true
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Toggle Fullscreen Area",
+    "op": "screen.screen_full_area"
+   },
+   {
+    "label": "Toggle Maximize Area",
+    "op": "screen.screen_full_area",
+    "props": {
+     "use_hide_panels": true
+    }
+   },
+   {
+    "label": "New Window",
+    "op": "wm.window_new"
+   }
+  ],
+  "Cache": [
+   {
+    "label": "Export Alembic Cache",
+    "op": "wm.alembic_export"
+   },
+   {
+    "label": "Import Alembic Cache",
+    "op": "wm.alembic_import"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Bake All Dynamics",
+    "op": "ptcache.bake_all"
+   },
+   {
+    "label": "Free All Bakes",
+    "op": "ptcache.free_bake_all"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Mesh Cache Modifier",
+    "op": "object.modifier_add",
+    "props": {
+     "type": "MESH_CACHE"
+    }
+   },
+   {
+    "label": "Mesh Sequence Cache Modifier",
+    "op": "object.modifier_add",
+    "props": {
+     "type": "MESH_SEQUENCE_CACHE"
+    }
+   },
+   {
+    "label": "Load Cache File",
+    "op": "cachefile.open"
+   }
+  ],
+  "Help": [
+   {
+    "label": "Maya Help (Manual)",
+    "op": "wm.url_open_preset",
+    "props": {
+     "type": "MANUAL"
+    }
+   },
+   {
+    "label": "Find Menu (Operator Search)",
+    "op": "wm.search_operator"
+   },
+   {
+    "label": "Python API Reference",
+    "op": "wm.url_open_preset",
+    "props": {
+     "type": "API"
+    }
+   },
+   {
+    "label": "Tutorials",
+    "op": "wm.url_open",
+    "props": {
+     "url": "https://www.youtube.com/@BlenderOfficial"
+    }
+   },
+   {
+    "label": "Release Notes (What's New)",
+    "op": "wm.url_open_preset",
+    "props": {
+     "type": "RELEASE_NOTES"
+    }
+   },
+   {
+    "label": "About",
+    "op": "wm.splash_about"
+   }
+  ]
+ },
+ "sets": {
+  "Modeling": {
+   "Mesh": [
+    {
+     "heading": "Combine / Separate"
+    },
+    {
+     "label": "Combine",
+     "op": "object.join"
+    },
+    {
+     "label": "Separate",
+     "op": "mesh.separate",
+     "props": {
+      "type": "SELECTED"
+     },
+     "options": true
+    },
+    {
+     "label": "Extract",
+     "op": "mesh.split"
+    },
+    {
+     "label": "Booleans",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "BOOLEAN"
+     }
+    },
+    {
+     "heading": "Smoothing"
+    },
+    {
+     "label": "Smooth",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SUBSURF"
+     }
+    },
+    {
+     "label": "Average Vertices",
+     "op": "mesh.vertices_smooth",
+     "options": true
+    },
+    {
+     "label": "Smooth Shading",
+     "op": "object.shade_smooth"
+    },
+    {
+     "label": "Flat Shading",
+     "op": "object.shade_flat"
+    },
+    {
+     "label": "Auto Smooth by Angle",
+     "op": "object.shade_auto_smooth"
+    },
+    {
+     "heading": "Remesh / Reduce"
+    },
+    {
+     "label": "Remesh",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "REMESH"
+     }
+    },
+    {
+     "label": "Reduce",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "DECIMATE"
+     }
+    },
+    {
+     "label": "Triangulate",
+     "op": "mesh.quads_convert_to_tris"
+    },
+    {
+     "label": "Quadrangulate",
+     "op": "mesh.tris_convert_to_quads"
+    },
+    {
+     "heading": "Clean Up"
+    },
+    {
+     "label": "Cleanup",
+     "op": "mesh.dissolve_degenerate",
+     "options": true
+    },
+    {
+     "label": "Fill Hole",
+     "op": "mesh.fill_holes",
+     "options": true
+    },
+    {
+     "label": "Remove Doubles (Merge)",
+     "op": "mesh.remove_doubles",
+     "options": true
+    },
+    {
+     "heading": "Symmetry"
+    },
+    {
+     "label": "Mirror",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "MIRROR"
+     }
+    },
+    {
+     "label": "Mirror Geometry (Symmetrize)",
+     "op": "mesh.symmetrize",
+     "options": true
+    },
+    {
+     "label": "Symmetry Snap",
+     "op": "mesh.symmetry_snap"
+    },
+    {
+     "heading": "Normals"
+    },
+    {
+     "label": "Conform (Flip Normals)",
+     "op": "mesh.flip_normals"
+    },
+    {
+     "label": "Recalculate Normals",
+     "op": "mesh.normals_make_consistent"
+    }
+   ],
+   "Edit Mesh": [
+    {
+     "heading": "Add"
+    },
+    {
+     "label": "Add Divisions (Subdivide)",
+     "op": "mesh.subdivide",
+     "options": true
+    },
+    {
+     "label": "Extrude",
+     "op": "mayaskin.poly_extrude",
+     "options": true
+    },
+    {
+     "label": "Bevel",
+     "op": "mayaskin.poly_bevel",
+     "options": true
+    },
+    {
+     "label": "Bridge",
+     "op": "mayaskin.poly_bridge",
+     "options": true
+    },
+    {
+     "label": "Inset Face",
+     "op": "mesh.inset",
+     "options": true
+    },
+    {
+     "label": "Poke Face",
+     "op": "mesh.poke",
+     "options": true
+    },
+    {
+     "label": "Spin",
+     "op": "mesh.spin",
+     "options": true
+    },
+    {
+     "label": "Insert Edge Loop",
+     "op": "mayaskin.insert_loop"
+    },
+    {
+     "label": "Offset Edge Loop",
+     "op": "mesh.offset_edge_loops_slide",
+     "options": true
+    },
+    {
+     "heading": "Remove"
+    },
+    {
+     "label": "Collapse",
+     "op": "mesh.merge",
+     "props": {
+      "type": "COLLAPSE"
+     }
+    },
+    {
+     "label": "Delete Edge/Vertex",
+     "op": "mesh.dissolve_mode"
+    },
+    {
+     "label": "Merge",
+     "op": "mesh.merge",
+     "options": true
+    },
+    {
+     "label": "Merge to Center",
+     "op": "mesh.merge",
+     "props": {
+      "type": "CENTER"
+     }
+    },
+    {
+     "heading": "Separate"
+    },
+    {
+     "label": "Detach Component (Rip)",
+     "op": "mesh.rip_move"
+    },
+    {
+     "label": "Duplicate Face",
+     "op": "mesh.duplicate_move"
+    },
+    {
+     "label": "Extract (Split)",
+     "op": "mesh.split"
+    },
+    {
+     "heading": "Modify"
+    },
+    {
+     "label": "Slide Edge",
+     "op": "transform.edge_slide"
+    },
+    {
+     "label": "Spin Edge Forward",
+     "op": "mesh.edge_rotate"
+    },
+    {
+     "label": "Spin Edge Backward",
+     "op": "mesh.edge_rotate",
+     "props": {
+      "use_ccw": true
+     }
+    },
+    {
+     "label": "Transform Component",
+     "op": "transform.translate"
+    }
+   ],
+   "Mesh Tools": [
+    {
+     "label": "Multi-Cut",
+     "op": "mayaskin.multicut"
+    },
+    {
+     "label": "Knife Project",
+     "op": "mesh.knife_project"
+    },
+    {
+     "label": "Create Polygon",
+     "op": "mesh.edge_face_add"
+    },
+    {
+     "label": "Append to Polygon",
+     "op": "mesh.fill"
+    },
+    {
+     "label": "Target Weld",
+     "op": "mayaskin.target_weld"
+    },
+    {
+     "label": "Connect",
+     "op": "mesh.vert_connect_path"
+    },
+    {
+     "label": "Slide Edge Tool",
+     "op": "transform.edge_slide"
+    },
+    {
+     "label": "Quad Draw",
+     "op": "mayaskin.quad_draw"
+    },
+    {
+     "label": "Sculpt (Smooth)",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "SCULPT"
+     }
+    },
+    {
+     "label": "Bevel Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.bevel"
+     }
+    },
+    {
+     "label": "Extrude Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.extrude_region"
+     }
+    },
+    {
+     "label": "Inset Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.inset_faces"
+     }
+    },
+    {
+     "label": "Loop Cut Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.loop_cut"
+     }
+    },
+    {
+     "label": "Knife Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.knife"
+     }
+    },
+    {
+     "label": "Spin Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.spin"
+     }
+    },
+    {
+     "label": "Shrink/Fatten Tool",
+     "op": "transform.shrink_fatten"
+    },
+    {
+     "label": "Push/Pull Tool",
+     "op": "transform.push_pull"
+    },
+    {
+     "label": "Randomize",
+     "op": "transform.vertex_random"
+    }
+   ],
+   "Mesh Display": [
+    {
+     "label": "Soften Edge",
+     "op": "mesh.mark_sharp",
+     "props": {
+      "clear": true
+     }
+    },
+    {
+     "label": "Harden Edge",
+     "op": "mesh.mark_sharp"
+    },
+    {
+     "label": "Soften/Harden Normals",
+     "op": "mesh.set_normals_from_faces"
+    },
+    {
+     "label": "Reverse",
+     "op": "mesh.flip_normals"
+    },
+    {
+     "label": "Set Normal Direction",
+     "op": "mesh.normals_make_consistent"
+    },
+    {
+     "label": "Lock Normals",
+     "op": "mesh.average_normals"
+    },
+    {
+     "label": "Unlock Normals",
+     "op": "mesh.normals_tools",
+     "props": {
+      "mode": "RESET"
+     }
+    },
+    {
+     "label": "Mark Seam",
+     "op": "mesh.mark_seam"
+    },
+    {
+     "label": "Clear Seam",
+     "op": "mesh.mark_seam",
+     "props": {
+      "clear": true
+     }
+    },
+    {
+     "label": "Mark Crease",
+     "op": "transform.edge_crease"
+    },
+    {
+     "label": "Toggle Face Normals",
+     "prop": "view3d.overlay.show_face_normals"
+    },
+    {
+     "label": "Toggle Vertex Normals",
+     "prop": "view3d.overlay.show_vertex_normals"
+    }
+   ],
+   "Curves": [
+    {
+     "label": "Bezier Curve Tool",
+     "op": "curve.primitive_bezier_curve_add"
+    },
+    {
+     "label": "CV Curve Tool",
+     "op": "curve.primitive_nurbs_curve_add"
+    },
+    {
+     "label": "EP Curve Tool",
+     "op": "curve.primitive_nurbs_path_add"
+    },
+    {
+     "label": "Pencil Curve Tool",
+     "op": "wm.tool_set_by_id",
+     "props": {
+      "name": "builtin.draw"
+     }
+    },
+    {
+     "label": "Arc Tool",
+     "op": "curve.primitive_bezier_circle_add"
+    },
+    {
+     "label": "Add Points Tool (Extrude)",
+     "op": "curve.extrude_move"
+    },
+    {
+     "label": "Attach Curves (Join)",
+     "op": "curve.make_segment"
+    },
+    {
+     "label": "Detach Curves",
+     "op": "curve.separate"
+    },
+    {
+     "label": "Cut Curve",
+     "op": "curve.subdivide"
+    },
+    {
+     "label": "Open/Close Curves",
+     "op": "curve.cyclic_toggle"
+    },
+    {
+     "label": "Reverse Curve Direction",
+     "op": "curve.switch_direction"
+    },
+    {
+     "label": "Smooth Curve",
+     "op": "curve.smooth"
+    },
+    {
+     "label": "Rebuild Curve",
+     "op": "curve.spline_type_set"
+    },
+    {
+     "label": "Duplicate Surface Curves",
+     "op": "object.convert",
+     "props": {
+      "target": "CURVE"
+     }
+    },
+    {
+     "label": "Curve to Mesh",
+     "op": "object.convert",
+     "props": {
+      "target": "MESH"
+     }
+    }
+   ],
+   "Surfaces": [
+    {
+     "label": "Revolve (Screw)",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SCREW"
+     }
+    },
+    {
+     "label": "NURBS Patch (Surface)",
+     "op": "surface.primitive_nurbs_surface_surface_add"
+    },
+    {
+     "label": "Extrude (Curve)",
+     "op": "curve.extrude_move"
+    },
+    {
+     "label": "Bevel Plus",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "BEVEL"
+     }
+    },
+    {
+     "label": "Attach Surfaces (Join)",
+     "op": "object.join"
+    },
+    {
+     "label": "Detach Surfaces",
+     "op": "curve.separate"
+    },
+    {
+     "label": "Insert Isoparms (Subdivide)",
+     "op": "curve.subdivide"
+    },
+    {
+     "label": "Open/Close Surfaces",
+     "op": "curve.cyclic_toggle"
+    },
+    {
+     "label": "Reverse Surface Direction",
+     "op": "curve.switch_direction"
+    },
+    {
+     "label": "Surface to Mesh",
+     "op": "object.convert",
+     "props": {
+      "target": "MESH"
+     }
+    }
+   ],
+   "Deform": [
+    {
+     "label": "Blend Shape",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "BLENDSHAPE"
+     }
+    },
+    {
+     "label": "Lattice",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "LATTICE"
+     },
+     "options": true
+    },
+    {
+     "label": "Cluster",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "CLUSTER"
+     }
+    },
+    {
+     "label": "Nonlinear",
+     "submenu": [
+      {
+       "label": "Bend",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "BEND"
+       },
+       "options": true
+      },
+      {
+       "label": "Flare",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "FLARE"
+       },
+       "options": true
+      },
+      {
+       "label": "Sine",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SINE"
+       },
+       "options": true
+      },
+      {
+       "label": "Squash",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SQUASH"
+       },
+       "options": true
+      },
+      {
+       "label": "Twist",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "TWIST"
+       },
+       "options": true
+      },
+      {
+       "label": "Wave",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "WAVE"
+       },
+       "options": true
+      }
+     ]
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Delta Mush",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "DELTAMUSH"
+     }
+    },
+    {
+     "label": "Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "WRAP"
+     }
+    },
+    {
+     "label": "Shrink Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "SHRINKWRAP"
+     }
+    },
+    {
+     "label": "Texture",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "TEXTURE"
+     }
+    },
+    {
+     "label": "Curve Deformer",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "CURVE"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Paint Deformer Weights",
+     "op": "mayaskin.deformer_weights"
+    },
+    {
+     "label": "Shape Editor",
+     "op": "mayaskin.shape_editor"
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Transfer Weights",
+     "op": "object.data_transfer"
+    }
+   ],
+   "UV": [
+    {
+     "label": "Unwrap",
+     "op": "uv.unwrap",
+     "options": true
+    },
+    {
+     "label": "Smart UV Project",
+     "op": "uv.smart_project",
+     "options": true
+    },
+    {
+     "label": "Cylindrical Mapping",
+     "op": "uv.cylinder_project",
+     "options": true
+    },
+    {
+     "label": "Spherical Mapping",
+     "op": "uv.sphere_project",
+     "options": true
+    },
+    {
+     "label": "Planar Mapping (Project from View)",
+     "op": "uv.project_from_view"
+    },
+    {
+     "label": "Cube Projection",
+     "op": "uv.cube_project",
+     "options": true
+    },
+    {
+     "label": "Automatic Mapping",
+     "op": "uv.lightmap_pack"
+    },
+    {
+     "label": "Pack UVs (Layout)",
+     "op": "uv.pack_islands",
+     "options": true
+    },
+    {
+     "label": "Average Islands Scale",
+     "op": "uv.average_islands_scale"
+    },
+    {
+     "label": "Cut UV Edges (Seam)",
+     "op": "uv.seams_from_islands"
+    },
+    {
+     "label": "Sew UVs",
+     "op": "uv.stitch"
+    },
+    {
+     "label": "Pin UVs",
+     "op": "uv.pin"
+    },
+    {
+     "label": "Unpin UVs",
+     "op": "uv.pin",
+     "props": {
+      "clear": true
+     }
+    },
+    {
+     "label": "Select Shell",
+     "op": "uv.select_linked"
+    },
+    {
+     "label": "Mark Seam",
+     "op": "mesh.mark_seam"
+    },
+    {
+     "label": "Clear Seam",
+     "op": "mesh.mark_seam",
+     "props": {
+      "clear": true
+     }
+    },
+    {
+     "label": "UV Editor",
+     "op": "wm.context_set_enum",
+     "props": {
+      "data_path": "area.type",
+      "value": "IMAGE_EDITOR"
+     }
+    }
+   ],
+   "Generate": [
+    {
+     "label": "Subdivision Surface",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SUBSURF"
+     }
+    },
+    {
+     "label": "Array",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "ARRAY"
+     }
+    },
+    {
+     "label": "Solidify",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SOLIDIFY"
+     }
+    },
+    {
+     "label": "Mirror",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "MIRROR"
+     }
+    },
+    {
+     "label": "Bevel",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "BEVEL"
+     }
+    },
+    {
+     "label": "Boolean",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "BOOLEAN"
+     }
+    },
+    {
+     "label": "Decimate",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "DECIMATE"
+     }
+    },
+    {
+     "label": "Remesh",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "REMESH"
+     }
+    },
+    {
+     "label": "Skin",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SKIN"
+     }
+    },
+    {
+     "label": "Screw",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SCREW"
+     }
+    },
+    {
+     "label": "Weld",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "WELD"
+     }
+    },
+    {
+     "label": "Triangulate",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "TRIANGULATE"
+     }
+    },
+    {
+     "label": "Geometry Nodes",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "NODES"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Apply All Modifiers",
+     "op": "object.convert",
+     "props": {
+      "target": "MESH"
+     }
+    }
+   ]
+  },
+  "Rigging": {
+   "Skeleton": [
+    {
+     "label": "Joint Tool",
+     "op": "mayaskin.joint_tool"
+    },
+    {
+     "label": "Create Bone",
+     "op": "armature.bone_primitive_add"
+    },
+    {
+     "label": "Insert Joint",
+     "op": "armature.subdivide",
+     "options": true
+    },
+    {
+     "label": "Remove Joint",
+     "op": "armature.delete"
+    },
+    {
+     "label": "Reroot Skeleton",
+     "op": "armature.parent_set"
+    },
+    {
+     "label": "Mirror Joint",
+     "op": "mayaskin.mirror_joint",
+     "options": true
+    },
+    {
+     "label": "Orient Joint",
+     "op": "armature.calculate_roll",
+     "options": true
+    },
+    {
+     "label": "Disconnect Joint",
+     "op": "armature.parent_clear"
+    },
+    {
+     "label": "Connect Joint",
+     "op": "armature.parent_set",
+     "props": {
+      "type": "CONNECTED"
+     }
+    },
+    {
+     "label": "Extrude Joint",
+     "op": "armature.extrude_move"
+    },
+    {
+     "label": "Pose Mode",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "POSE"
+     }
+    },
+    {
+     "label": "Edit Mode (Joint Edit)",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "EDIT"
+     }
+    },
+    {
+     "label": "IK Handle Tool",
+     "op": "mayaskin.ik_handle"
+    },
+    {
+     "label": "Remove IK",
+     "op": "pose.ik_clear"
+    }
+   ],
+   "Skin": [
+    {
+     "label": "Bind Skin",
+     "op": "mayaskin.bind_skin",
+     "options": true
+    },
+    {
+     "label": "Bind Skin (Empty Groups)",
+     "op": "object.parent_set",
+     "props": {
+      "type": "ARMATURE_NAME"
+     }
+    },
+    {
+     "label": "Go to Bind Pose",
+     "op": "mayaskin.go_to_bind_pose"
+    },
+    {
+     "label": "Bind Skin (Envelope Weights)",
+     "op": "object.parent_set",
+     "props": {
+      "type": "ARMATURE_ENVELOPE"
+     }
+    },
+    {
+     "label": "Unbind Skin",
+     "op": "mayaskin.unbind_skin",
+     "options": true
+    },
+    {
+     "label": "Paint Skin Weights Tool",
+     "op": "mayaskin.paint_weights"
+    },
+    {
+     "label": "Normalize Weights",
+     "op": "mayaskin.normalize_weights"
+    },
+    {
+     "label": "Limit Weights",
+     "op": "object.vertex_group_limit_total"
+    },
+    {
+     "label": "Prune Small Weights",
+     "op": "mayaskin.prune_weights",
+     "options": true
+    },
+    {
+     "label": "Hammer Skin Weights",
+     "op": "mayaskin.hammer_weights"
+    },
+    {
+     "label": "Remove Unused Influences",
+     "op": "mayaskin.remove_unused_influences"
+    },
+    {
+     "label": "Mirror Skin Weights",
+     "op": "mayaskin.mirror_skin_weights",
+     "options": true
+    },
+    {
+     "label": "Copy Skin Weights",
+     "op": "mayaskin.copy_skin_weights"
+    },
+    {
+     "label": "Add Influence",
+     "op": "object.vertex_group_add"
+    },
+    {
+     "label": "Remove Influence",
+     "op": "object.vertex_group_remove"
+    },
+    {
+     "label": "Assign Weights",
+     "op": "object.vertex_group_assign"
+    },
+    {
+     "label": "Remove From Group",
+     "op": "object.vertex_group_remove_from"
+    },
+    {
+     "label": "Smooth Weights",
+     "op": "object.vertex_group_smooth"
+    },
+    {
+     "label": "Transfer Weights",
+     "op": "object.data_transfer"
+    }
+   ],
+   "Deform": [
+    {
+     "label": "Blend Shape",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "BLENDSHAPE"
+     }
+    },
+    {
+     "label": "Lattice",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "LATTICE"
+     },
+     "options": true
+    },
+    {
+     "label": "Cluster",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "CLUSTER"
+     }
+    },
+    {
+     "label": "Nonlinear",
+     "submenu": [
+      {
+       "label": "Bend",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "BEND"
+       },
+       "options": true
+      },
+      {
+       "label": "Flare",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "FLARE"
+       },
+       "options": true
+      },
+      {
+       "label": "Sine",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SINE"
+       },
+       "options": true
+      },
+      {
+       "label": "Squash",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SQUASH"
+       },
+       "options": true
+      },
+      {
+       "label": "Twist",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "TWIST"
+       },
+       "options": true
+      },
+      {
+       "label": "Wave",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "WAVE"
+       },
+       "options": true
+      }
+     ]
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Delta Mush",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "DELTAMUSH"
+     }
+    },
+    {
+     "label": "Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "WRAP"
+     }
+    },
+    {
+     "label": "Shrink Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "SHRINKWRAP"
+     }
+    },
+    {
+     "label": "Texture",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "TEXTURE"
+     }
+    },
+    {
+     "label": "Curve Deformer",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "CURVE"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Paint Deformer Weights",
+     "op": "mayaskin.deformer_weights"
+    },
+    {
+     "label": "Shape Editor",
+     "op": "mayaskin.shape_editor"
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Mesh Deform",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "MESH_DEFORM"
+     }
+    },
+    {
+     "label": "Armature Deform",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "ARMATURE"
+     }
+    },
+    {
+     "label": "Cast",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "CAST"
+     }
+    }
+   ],
+   "Constrain": [
+    {
+     "label": "Parent",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "PARENT",
+      "maintain_offset": true
+     },
+     "options": true
+    },
+    {
+     "label": "Point",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "POINT",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Orient",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "ORIENT",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Scale",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "SCALE",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Aim",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "AIM"
+     },
+     "options": true
+    },
+    {
+     "label": "Pole Vector",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "POLE"
+     },
+     "options": true
+    },
+    {
+     "label": "Geometry",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "GEOMETRY"
+     },
+     "options": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Remove Target",
+     "op": "mayaskin.constrain_remove",
+     "props": {
+      "mode": "TARGET"
+     }
+    },
+    {
+     "label": "Delete Constraints",
+     "op": "mayaskin.constrain_remove",
+     "props": {
+      "mode": "ALL"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Floor",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "FLOOR"
+     }
+    },
+    {
+     "label": "Limit Location",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "LIMIT_LOCATION"
+     }
+    },
+    {
+     "label": "Limit Rotation",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "LIMIT_ROTATION"
+     }
+    },
+    {
+     "label": "Limit Scale",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "LIMIT_SCALE"
+     }
+    },
+    {
+     "label": "Inverse Kinematics",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "IK"
+     }
+    },
+    {
+     "label": "Follow Path",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "FOLLOW_PATH"
+     }
+    },
+    {
+     "label": "Pose Constraint (Add with Targets)",
+     "op": "object.constraint_add_with_targets",
+     "props": {
+      "type": "COPY_TRANSFORMS"
+     }
+    }
+   ],
+   "Control": [
+    {
+     "label": "Create Controller (Empty)",
+     "op": "object.empty_add",
+     "props": {
+      "type": "CIRCLE"
+     }
+    },
+    {
+     "label": "Controller Cube",
+     "op": "object.empty_add",
+     "props": {
+      "type": "CUBE"
+     }
+    },
+    {
+     "label": "Controller Sphere",
+     "op": "object.empty_add",
+     "props": {
+      "type": "SPHERE"
+     }
+    },
+    {
+     "label": "Controller Arrows",
+     "op": "object.empty_add",
+     "props": {
+      "type": "ARROWS"
+     }
+    },
+    {
+     "label": "Select Bone Controls",
+     "op": "pose.select_all"
+    },
+    {
+     "label": "Bone Shape (Custom Shape)",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "POSE"
+     }
+    },
+    {
+     "label": "Bone Collection",
+     "op": "armature.collection_add"
+    },
+    {
+     "label": "Assign to Bone Collection",
+     "op": "armature.collection_assign"
+    },
+    {
+     "label": "Pose Library",
+     "op": "poselib.create_pose_asset"
+    },
+    {
+     "label": "Clear Pose Transform",
+     "op": "pose.transforms_clear"
+    },
+    {
+     "label": "Copy Pose",
+     "op": "pose.copy"
+    },
+    {
+     "label": "Paste Pose",
+     "op": "pose.paste"
+    },
+    {
+     "label": "Paste Flipped Pose",
+     "op": "pose.paste",
+     "props": {
+      "flipped": true
+     }
+    }
+   ]
+  },
+  "Animation": {
+   "Key": [
+    {
+     "label": "Set Key",
+     "op": "anim.keyframe_insert"
+    },
+    {
+     "label": "Set Breakdown",
+     "op": "action.keyframe_type",
+     "props": {
+      "type": "BREAKDOWN"
+     }
+    },
+    {
+     "label": "Set Key on Location",
+     "op": "anim.keyframe_insert_by_name",
+     "props": {
+      "type": "Location"
+     }
+    },
+    {
+     "label": "Set Key on Rotation",
+     "op": "anim.keyframe_insert_by_name",
+     "props": {
+      "type": "Rotation"
+     }
+    },
+    {
+     "label": "Set Key on Scale",
+     "op": "anim.keyframe_insert_by_name",
+     "props": {
+      "type": "Scaling"
+     }
+    },
+    {
+     "label": "Set Key on Visual Transform",
+     "op": "anim.keyframe_insert_by_name",
+     "props": {
+      "type": "BUILTIN_KSI_VisualLocRot"
+     }
+    },
+    {
+     "label": "Set Driven Key",
+     "submenu": [
+      {
+       "label": "Set...",
+       "op": "mayaskin.sdk",
+       "props": {
+        "op": "OPEN"
+       }
+      },
+      {
+       "label": "Key Driven",
+       "op": "mayaskin.sdk",
+       "props": {
+        "op": "KEY"
+       }
+      },
+      {
+       "label": "Delete Driven Key",
+       "op": "mayaskin.sdk",
+       "props": {
+        "op": "DELETE"
+       }
+      },
+      {
+       "label": "Driver Editor",
+       "op": "mayaskin.open_editor",
+       "props": {
+        "ui_type": "DRIVERS"
+       }
+      },
+      {
+       "label": "Add Driver (Blender)",
+       "op": "anim.driver_button_add"
+      }
+     ]
+    },
+    {
+     "label": "Delete Key",
+     "op": "anim.keyframe_delete"
+    },
+    {
+     "label": "Clear Keys",
+     "op": "anim.keyframe_clear_v3d"
+    },
+    {
+     "label": "Copy Keys",
+     "op": "action.copy"
+    },
+    {
+     "label": "Paste Keys",
+     "op": "action.paste"
+    },
+    {
+     "label": "Remove Driver",
+     "op": "anim.driver_button_remove"
+    },
+    {
+     "label": "Cycle",
+     "op": "graph.fmodifier_add",
+     "props": {
+      "type": "CYCLES"
+     }
+    },
+    {
+     "label": "Euler Filter",
+     "op": "graph.euler_filter"
+    },
+    {
+     "label": "Bake Animation",
+     "op": "nla.bake"
+    },
+    {
+     "label": "Bake Simulation",
+     "op": "ptcache.bake_all"
+    },
+    {
+     "label": "Clean Keys",
+     "op": "action.clean"
+    },
+    {
+     "label": "Decimate Keys",
+     "op": "graph.decimate"
+    },
+    {
+     "label": "Interpolation Constant",
+     "op": "action.interpolation_type",
+     "props": {
+      "type": "CONSTANT"
+     }
+    },
+    {
+     "label": "Interpolation Linear",
+     "op": "action.interpolation_type",
+     "props": {
+      "type": "LINEAR"
+     }
+    },
+    {
+     "label": "Interpolation Bezier",
+     "op": "action.interpolation_type",
+     "props": {
+      "type": "BEZIER"
+     }
+    }
+   ],
+   "Playback": [
+    {
+     "label": "Play Forwards",
+     "op": "screen.animation_play"
+    },
+    {
+     "label": "Play Backwards",
+     "op": "screen.animation_play",
+     "props": {
+      "reverse": true
+     }
+    },
+    {
+     "label": "Stop",
+     "op": "screen.animation_cancel"
+    },
+    {
+     "label": "Step Forward One Frame",
+     "op": "screen.frame_offset",
+     "props": {
+      "delta": 1
+     }
+    },
+    {
+     "label": "Step Back One Frame",
+     "op": "screen.frame_offset",
+     "props": {
+      "delta": -1
+     }
+    },
+    {
+     "label": "Next Key",
+     "op": "screen.keyframe_jump"
+    },
+    {
+     "label": "Previous Key",
+     "op": "screen.keyframe_jump",
+     "props": {
+      "next": false
+     }
+    },
+    {
+     "label": "Go to Start",
+     "op": "screen.frame_jump",
+     "props": {
+      "end": false
+     }
+    },
+    {
+     "label": "Go to End",
+     "op": "screen.frame_jump",
+     "props": {
+      "end": true
+     }
+    },
+    {
+     "label": "Set Preview Range",
+     "op": "anim.previewrange_set"
+    },
+    {
+     "label": "Clear Preview Range",
+     "op": "anim.previewrange_clear"
+    },
+    {
+     "label": "Set Range to Selected Keys",
+     "op": "action.view_all"
+    }
+   ],
+   "Audio": [
+    {
+     "label": "Import Audio",
+     "op": "sequencer.sound_strip_add"
+    },
+    {
+     "label": "Mute Audio",
+     "prop": "scene.use_audio"
+    },
+    {
+     "label": "Scrub Audio",
+     "prop": "scene.use_audio_scrub"
+    },
+    {
+     "label": "Mixdown Audio",
+     "op": "sound.mixdown"
+    },
+    {
+     "label": "Pack Audio",
+     "op": "sound.pack"
+    },
+    {
+     "label": "Open Sound",
+     "op": "sound.open"
+    }
+   ],
+   "Visualize": [
+    {
+     "label": "Ghost Selected",
+     "op": "mayaskin.ghost",
+     "props": {
+      "action": "GHOST"
+     },
+     "options": true
+    },
+    {
+     "label": "Unghost Selected",
+     "op": "mayaskin.ghost",
+     "props": {
+      "action": "UNGHOST"
+     }
+    },
+    {
+     "label": "Unghost All",
+     "op": "mayaskin.ghost",
+     "props": {
+      "action": "UNGHOST_ALL"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Create Motion Trail",
+     "op": "mayaskin.motion_trail",
+     "props": {
+      "action": "CREATE"
+     },
+     "options": true
+    },
+    {
+     "label": "Update Motion Trail",
+     "op": "mayaskin.motion_trail",
+     "props": {
+      "action": "UPDATE"
+     }
+    },
+    {
+     "label": "Delete Motion Trail",
+     "op": "mayaskin.motion_trail",
+     "props": {
+      "action": "DELETE"
+     }
+    },
+    {
+     "label": "Update Motion Paths (All)",
+     "op": "object.paths_update_visible"
+    },
+    {
+     "label": "Pose Motion Paths",
+     "op": "pose.paths_calculate"
+    },
+    {
+     "label": "Clear Pose Paths",
+     "op": "pose.paths_clear"
+    },
+    {
+     "label": "Playblast",
+     "op": "mayaskin.playblast",
+     "props": {},
+     "options": true
+    },
+    {
+     "label": "Snapshot (Render Still)",
+     "op": "render.opengl"
+    },
+    {
+     "label": "View Animation",
+     "op": "render.play_rendered_anim"
+    }
+   ],
+   "Deform": [
+    {
+     "label": "Blend Shape",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "BLENDSHAPE"
+     }
+    },
+    {
+     "label": "Lattice",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "LATTICE"
+     },
+     "options": true
+    },
+    {
+     "label": "Cluster",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "CLUSTER"
+     }
+    },
+    {
+     "label": "Nonlinear",
+     "submenu": [
+      {
+       "label": "Bend",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "BEND"
+       },
+       "options": true
+      },
+      {
+       "label": "Flare",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "FLARE"
+       },
+       "options": true
+      },
+      {
+       "label": "Sine",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SINE"
+       },
+       "options": true
+      },
+      {
+       "label": "Squash",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "SQUASH"
+       },
+       "options": true
+      },
+      {
+       "label": "Twist",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "TWIST"
+       },
+       "options": true
+      },
+      {
+       "label": "Wave",
+       "op": "mayaskin.deformer",
+       "props": {
+        "kind": "WAVE"
+       },
+       "options": true
+      }
+     ]
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Delta Mush",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "DELTAMUSH"
+     }
+    },
+    {
+     "label": "Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "WRAP"
+     }
+    },
+    {
+     "label": "Shrink Wrap",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "SHRINKWRAP"
+     }
+    },
+    {
+     "label": "Texture",
+     "op": "mayaskin.deformer",
+     "props": {
+      "kind": "TEXTURE"
+     }
+    },
+    {
+     "label": "Curve Deformer",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "CURVE"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Paint Deformer Weights",
+     "op": "mayaskin.deformer_weights"
+    },
+    {
+     "label": "Shape Editor",
+     "op": "mayaskin.shape_editor"
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Shape Key from Mix",
+     "op": "object.shape_key_add",
+     "props": {
+      "from_mix": true
+     }
+    },
+    {
+     "label": "Mirror Shape Key",
+     "op": "object.shape_key_mirror"
+    },
+    {
+     "label": "Clear Shape Keys",
+     "op": "object.shape_key_clear"
+    }
+   ],
+   "Constrain": [
+    {
+     "label": "Parent",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "PARENT",
+      "maintain_offset": true
+     },
+     "options": true
+    },
+    {
+     "label": "Point",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "POINT",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Orient",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "ORIENT",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Scale",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "SCALE",
+      "maintain_offset": false
+     },
+     "options": true
+    },
+    {
+     "label": "Aim",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "AIM"
+     },
+     "options": true
+    },
+    {
+     "label": "Pole Vector",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "POLE"
+     },
+     "options": true
+    },
+    {
+     "label": "Geometry",
+     "op": "mayaskin.constrain",
+     "props": {
+      "kind": "GEOMETRY"
+     },
+     "options": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Remove Target",
+     "op": "mayaskin.constrain_remove",
+     "props": {
+      "mode": "TARGET"
+     }
+    },
+    {
+     "label": "Delete Constraints",
+     "op": "mayaskin.constrain_remove",
+     "props": {
+      "mode": "ALL"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Motion Path (Follow Path)",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "FOLLOW_PATH"
+     }
+    },
+    {
+     "label": "Inverse Kinematics",
+     "op": "object.constraint_add",
+     "props": {
+      "type": "IK"
+     }
+    }
+   ]
+  },
+  "FX": {
+   "nParticles": [
+    {
+     "label": "Create Particle System",
+     "op": "object.particle_system_add"
+    },
+    {
+     "label": "Particle Settings (Add Slot)",
+     "op": "object.particle_system_add"
+    },
+    {
+     "label": "Remove Particle System",
+     "op": "object.particle_system_remove"
+    },
+    {
+     "label": "Make Particles Instance",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "PARTICLE_INSTANCE"
+     }
+    },
+    {
+     "label": "Convert Particles to Mesh",
+     "op": "object.duplicates_make_real"
+    },
+    {
+     "label": "Particle Tool (Edit)",
+     "op": "particle.particle_edit_toggle"
+    },
+    {
+     "label": "Brush Select",
+     "op": "particle.select_all"
+    },
+    {
+     "label": "Copy Particle Settings",
+     "op": "particle.copy_particle_systems"
+    },
+    {
+     "label": "New Particle Target",
+     "op": "particle.new_target"
+    },
+    {
+     "label": "Disconnect Hair",
+     "op": "particle.disconnect_hair"
+    },
+    {
+     "label": "Connect Hair",
+     "op": "particle.connect_hair"
+    }
+   ],
+   "Fluids": [
+    {
+     "label": "Quick Smoke (Fluid)",
+     "op": "object.quick_smoke"
+    },
+    {
+     "label": "Quick Liquid",
+     "op": "object.quick_liquid"
+    },
+    {
+     "label": "Fluid Modifier",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "FLUID"
+     }
+    },
+    {
+     "label": "Bake Fluid Data",
+     "op": "fluid.bake_data"
+    },
+    {
+     "label": "Bake Fluid Mesh",
+     "op": "fluid.bake_mesh"
+    },
+    {
+     "label": "Bake Fluid Particles",
+     "op": "fluid.bake_particles"
+    },
+    {
+     "label": "Free Fluid Cache",
+     "op": "fluid.free_data"
+    },
+    {
+     "label": "Free Fluid Mesh",
+     "op": "fluid.free_mesh"
+    },
+    {
+     "label": "Free Fluid Particles",
+     "op": "fluid.free_particles"
+    },
+    {
+     "label": "Ocean Modifier",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "OCEAN"
+     }
+    },
+    {
+     "label": "Volume Add",
+     "op": "object.volume_add"
+    }
+   ],
+   "nCloth": [
+    {
+     "label": "Create nCloth (Cloth Modifier)",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "CLOTH"
+     }
+    },
+    {
+     "label": "Create Passive Collider (Collision)",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "COLLISION"
+     }
+    },
+    {
+     "label": "Soft Body",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SOFT_BODY"
+     }
+    },
+    {
+     "label": "Pin Group (Assign Vertex Group)",
+     "op": "object.vertex_group_assign_new"
+    },
+    {
+     "label": "Clear Cloth Cache",
+     "op": "ptcache.free_bake_all"
+    },
+    {
+     "label": "Remove Cloth",
+     "op": "object.modifier_remove"
+    },
+    {
+     "label": "Apply Cloth Result",
+     "op": "object.modifier_apply"
+    }
+   ],
+   "nHair": [
+    {
+     "label": "Create Hair",
+     "op": "object.particle_system_add"
+    },
+    {
+     "label": "Hair Curves (New)",
+     "op": "object.curves_empty_hair_add"
+    },
+    {
+     "label": "Hair Sculpt Mode",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "SCULPT_CURVES"
+     }
+    },
+    {
+     "label": "Convert to Curves",
+     "op": "curves.convert_from_particle_system"
+    },
+    {
+     "label": "Convert to Particle System",
+     "op": "curves.convert_to_particle_system"
+    },
+    {
+     "label": "Snap to Surface",
+     "op": "curves.snap_curves_to_surface"
+    },
+    {
+     "label": "Add Hair Guides",
+     "op": "object.curves_empty_hair_add"
+    },
+    {
+     "label": "Hair Dynamics (Surface Deform)",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "SURFACE_DEFORM"
+     }
+    }
+   ],
+   "nConstraint": [
+    {
+     "label": "Rigid Body Constraint",
+     "op": "rigidbody.constraint_add"
+    },
+    {
+     "label": "Rigid Body Connect",
+     "op": "rigidbody.connect"
+    },
+    {
+     "label": "Remove Rigid Body Constraint",
+     "op": "rigidbody.constraint_remove"
+    },
+    {
+     "label": "Add Rigid Body (Active)",
+     "op": "rigidbody.object_add",
+     "props": {
+      "type": "ACTIVE"
+     }
+    },
+    {
+     "label": "Add Rigid Body (Passive)",
+     "op": "rigidbody.object_add",
+     "props": {
+      "type": "PASSIVE"
+     }
+    },
+    {
+     "label": "Remove Rigid Body",
+     "op": "rigidbody.object_remove"
+    },
+    {
+     "label": "Change Rigid Body Shape",
+     "op": "rigidbody.shape_change"
+    }
+   ],
+   "nCache": [
+    {
+     "label": "Bake All Dynamics",
+     "op": "ptcache.bake_all"
+    },
+    {
+     "label": "Bake Selected Cache",
+     "op": "ptcache.bake"
+    },
+    {
+     "label": "Free Bake",
+     "op": "ptcache.free_bake"
+    },
+    {
+     "label": "Free All Bakes",
+     "op": "ptcache.free_bake_all"
+    },
+    {
+     "label": "Add Cache",
+     "op": "ptcache.add"
+    },
+    {
+     "label": "Remove Cache",
+     "op": "ptcache.remove"
+    },
+    {
+     "label": "Add Mesh Cache Modifier",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "MESH_CACHE"
+     }
+    },
+    {
+     "label": "Add Mesh Sequence Cache",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "MESH_SEQUENCE_CACHE"
+     }
+    },
+    {
+     "label": "Export Alembic Cache",
+     "op": "wm.alembic_export"
+    },
+    {
+     "label": "Import Alembic Cache",
+     "op": "wm.alembic_import"
+    },
+    {
+     "label": "Load Cache",
+     "op": "cachefile.open"
+    }
+   ],
+   "Fields/Solvers": [
+    {
+     "label": "Add Force Field",
+     "op": "object.effector_add"
+    },
+    {
+     "label": "Wind",
+     "op": "object.effector_add",
+     "props": {
+      "type": "WIND"
+     }
+    },
+    {
+     "label": "Vortex",
+     "op": "object.effector_add",
+     "props": {
+      "type": "VORTEX"
+     }
+    },
+    {
+     "label": "Turbulence",
+     "op": "object.effector_add",
+     "props": {
+      "type": "TURBULENCE"
+     }
+    },
+    {
+     "label": "Drag",
+     "op": "object.effector_add",
+     "props": {
+      "type": "DRAG"
+     }
+    },
+    {
+     "label": "Force",
+     "op": "object.effector_add",
+     "props": {
+      "type": "FORCE"
+     }
+    },
+    {
+     "label": "Harmonic",
+     "op": "object.effector_add",
+     "props": {
+      "type": "HARMONIC"
+     }
+    },
+    {
+     "label": "Charge",
+     "op": "object.effector_add",
+     "props": {
+      "type": "CHARGE"
+     }
+    },
+    {
+     "label": "Magnetic",
+     "op": "object.effector_add",
+     "props": {
+      "type": "MAGNET"
+     }
+    },
+    {
+     "label": "Lennard-Jones",
+     "op": "object.effector_add",
+     "props": {
+      "type": "LENNARDJ"
+     }
+    },
+    {
+     "label": "Boid",
+     "op": "object.effector_add",
+     "props": {
+      "type": "BOID"
+     }
+    },
+    {
+     "label": "Texture Field",
+     "op": "object.effector_add",
+     "props": {
+      "type": "TEXTURE"
+     }
+    },
+    {
+     "label": "Curve Guide",
+     "op": "object.effector_add",
+     "props": {
+      "type": "GUIDE"
+     }
+    },
+    {
+     "label": "Rigid Body World",
+     "op": "rigidbody.world_add"
+    },
+    {
+     "label": "Remove Rigid Body World",
+     "op": "rigidbody.world_remove"
+    }
+   ],
+   "Effects": [
+    {
+     "label": "Quick Explode",
+     "op": "object.quick_explode"
+    },
+    {
+     "label": "Quick Fur",
+     "op": "object.quick_fur"
+    },
+    {
+     "label": "Quick Smoke",
+     "op": "object.quick_smoke"
+    },
+    {
+     "label": "Quick Liquid",
+     "op": "object.quick_liquid"
+    },
+    {
+     "label": "Explode Modifier",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "EXPLODE"
+     }
+    },
+    {
+     "label": "Ocean",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "OCEAN"
+     }
+    },
+    {
+     "label": "Particle Instance",
+     "op": "object.modifier_add",
+     "props": {
+      "type": "PARTICLE_INSTANCE"
+     }
+    }
+   ]
+  },
+  "Rendering": {
+   "Lighting/Shading": [
+    {
+     "label": "Point Light",
+     "op": "object.light_add",
+     "props": {
+      "type": "POINT"
+     }
+    },
+    {
+     "label": "Directional Light",
+     "op": "object.light_add",
+     "props": {
+      "type": "SUN"
+     }
+    },
+    {
+     "label": "Spot Light",
+     "op": "object.light_add",
+     "props": {
+      "type": "SPOT"
+     }
+    },
+    {
+     "label": "Area Light",
+     "op": "object.light_add",
+     "props": {
+      "type": "AREA"
+     }
+    },
+    {
+     "label": "Light Probe (Sphere)",
+     "op": "object.lightprobe_add",
+     "props": {
+      "type": "SPHERE"
+     }
+    },
+    {
+     "label": "Light Probe (Volume)",
+     "op": "object.lightprobe_add",
+     "props": {
+      "type": "VOLUME"
+     }
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Assign New Material",
+     "op": "object.material_slot_add"
+    },
+    {
+     "label": "New Material",
+     "op": "material.new"
+    },
+    {
+     "label": "Assign Material to Selection",
+     "op": "object.material_slot_assign"
+    },
+    {
+     "label": "Remove Material Slot",
+     "op": "object.material_slot_remove"
+    },
+    {
+     "label": "Select Material Faces",
+     "op": "object.material_slot_select"
+    },
+    {
+     "label": "Deselect Material Faces",
+     "op": "object.material_slot_deselect"
+    },
+    {
+     "label": "Copy Materials",
+     "op": "object.make_links_data",
+     "props": {
+      "type": "MATERIAL"
+     }
+    },
+    {
+     "label": "Material Preview Shading",
+     "op": "wm.context_set_enum",
+     "props": {
+      "data_path": "space_data.shading.type",
+      "value": "MATERIAL"
+     }
+    },
+    {
+     "label": "Rendered Shading",
+     "op": "wm.context_set_enum",
+     "props": {
+      "data_path": "space_data.shading.type",
+      "value": "RENDERED"
+     }
+    },
+    {
+     "label": "Shader Editor (Hypershade)",
+     "op": "wm.context_set_enum",
+     "props": {
+      "data_path": "area.type",
+      "value": "NODE_EDITOR"
+     }
+    },
+    {
+     "label": "World Environment",
+     "op": "world.new"
+    },
+    {
+     "label": "Bake Lighting",
+     "op": "object.bake"
+    },
+    {
+     "label": "Bake Lightmap",
+     "op": "object.bake_image"
+    }
+   ],
+   "Texturing": [
+    {
+     "label": "New Image Texture",
+     "op": "image.new"
+    },
+    {
+     "label": "Open Image",
+     "op": "image.open"
+    },
+    {
+     "label": "Save Image",
+     "op": "image.save"
+    },
+    {
+     "label": "Save Image As",
+     "op": "image.save_as"
+    },
+    {
+     "label": "Reload Image",
+     "op": "image.reload"
+    },
+    {
+     "label": "Pack Image",
+     "op": "image.pack"
+    },
+    {
+     "label": "Texture Paint Mode",
+     "op": "object.mode_set",
+     "props": {
+      "mode": "TEXTURE_PAINT"
+     }
+    },
+    {
+     "label": "Add Paint Slot",
+     "op": "paint.add_texture_paint_slot"
+    },
+    {
+     "label": "Project Paint (Quick Edit)",
+     "op": "image.project_edit"
+    },
+    {
+     "label": "Apply Camera Image",
+     "op": "image.project_apply"
+    },
+    {
+     "label": "UV Editor",
+     "op": "wm.context_set_enum",
+     "props": {
+      "data_path": "area.type",
+      "value": "IMAGE_EDITOR"
+     }
+    },
+    {
+     "label": "Add Texture",
+     "op": "texture.new"
+    },
+    {
+     "label": "Unwrap UVs",
+     "op": "uv.unwrap"
+    },
+    {
+     "label": "Bake Textures",
+     "op": "object.bake"
+    }
+   ],
+   "Render": [
+    {
+     "label": "Render Current Frame",
+     "op": "mayaskin.render"
+    },
+    {
+     "label": "Batch Render (Animation)",
+     "op": "render.render",
+     "props": {
+      "animation": true,
+      "use_viewport": true
+     }
+    },
+    {
+     "label": "View Render",
+     "op": "mayaskin.render_view"
+    },
+    {
+     "label": "Cancel Render",
+     "op": "render.view_cancel"
+    },
+    {
+     "label": "View Animation",
+     "op": "render.play_rendered_anim"
+    },
+    {
+     "label": "Render Settings",
+     "op": "mayaskin.render_settings"
+    },
+    {
+     "label": "Playblast (Viewport Render)",
+     "op": "mayaskin.playblast",
+     "props": {},
+     "options": true
+    },
+    {
+     "label": "Viewport Render Still",
+     "op": "render.opengl"
+    },
+    {
+     "label": "Set Active Camera",
+     "op": "view3d.object_as_camera"
+    },
+    {
+     "label": "Camera to View",
+     "op": "view3d.camera_to_view"
+    },
+    {
+     "label": "Look Through Camera",
+     "op": "view3d.view_camera"
+    },
+    {
+     "label": "Add Camera",
+     "op": "object.camera_add"
+    },
+    {
+     "label": "Create Render Layer (View Layer)",
+     "op": "scene.view_layer_add"
+    },
+    {
+     "label": "Remove View Layer",
+     "op": "scene.view_layer_remove"
+    },
+    {
+     "label": "Add Render Preset",
+     "op": "wm.call_menu",
+     "props": {
+      "name": "RENDER_MT_presets"
+     }
+    },
+    {
+     "label": "Add Scene",
+     "op": "scene.new"
+    },
+    {
+     "label": "Overscan (Border)",
+     "op": "view3d.render_border"
+    },
+    {
+     "label": "Clear Render Border",
+     "op": "view3d.clear_render_border"
+    }
+   ],
+   "Stereo": [
+    {
+     "label": "Stereoscopy On",
+     "prop": "scene.render.use_multiview"
+    },
+    {
+     "label": "Add Camera",
+     "op": "object.camera_add"
+    },
+    {
+     "label": "Set Active Camera",
+     "op": "view3d.object_as_camera"
+    },
+    {
+     "label": "Camera to View",
+     "op": "view3d.camera_to_view"
+    },
+    {
+     "label": "Look Through Camera",
+     "op": "view3d.view_camera"
+    },
+    {
+     "label": "Add Multiview View",
+     "op": "scene.render_view_add"
+    },
+    {
+     "label": "Remove Multiview View",
+     "op": "scene.render_view_remove"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1671 @@
+{
+ "graph": {
+  "Edit": [
+   {
+    "label": "Undo",
+    "op": "ed.undo"
+   },
+   {
+    "label": "Redo",
+    "op": "ed.redo"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Copy",
+    "op": "graph.copy"
+   },
+   {
+    "label": "Paste",
+    "op": "graph.paste"
+   },
+   {
+    "label": "Delete",
+    "op": "graph.delete"
+   },
+   {
+    "label": "Duplicate",
+    "op": "graph.duplicate_move"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Clean (Remove Redundant Keys)",
+    "op": "graph.clean"
+   }
+  ],
+  "View": [
+   {
+    "label": "Frame All",
+    "op": "graph.view_all"
+   },
+   {
+    "label": "Frame Selection",
+    "op": "graph.view_selected"
+   },
+   {
+    "label": "Frame Playback Range",
+    "op": "anim.scene_range_frame"
+   },
+   {
+    "label": "Center Current Time",
+    "op": "graph.view_frame"
+   },
+   {
+    "label": "Isolate Curve Display",
+    "op": "mayaskin.anim_isolate"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Normalized View",
+    "prop": "space_data.use_normalization"
+   },
+   {
+    "label": "Show Tangent Handles",
+    "prop": "space_data.show_handles"
+   },
+   {
+    "label": "Show Only Selected Keys' Handles",
+    "prop": "space_data.use_only_selected_keyframe_handles"
+   },
+   {
+    "label": "Show Infinity",
+    "prop": "space_data.show_extrapolation"
+   },
+   {
+    "label": "Show Buffer Curves",
+    "prop": "window_manager.mayaskin_show_buffer"
+   },
+   {
+    "label": "Show Current Time Cursor",
+    "prop": "space_data.show_cursor"
+   },
+   {
+    "label": "Show Seconds",
+    "prop": "space_data.show_seconds"
+   }
+  ],
+  "Select": [
+   {
+    "label": "All",
+    "op": "graph.select_all",
+    "props": {
+     "action": "SELECT"
+    }
+   },
+   {
+    "label": "None",
+    "op": "graph.select_all",
+    "props": {
+     "action": "DESELECT"
+    }
+   },
+   {
+    "label": "Invert",
+    "op": "graph.select_all",
+    "props": {
+     "action": "INVERT"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Columns on Selected Keys",
+    "op": "graph.select_column",
+    "props": {
+     "mode": "KEYS"
+    }
+   },
+   {
+    "label": "Column on Current Frame",
+    "op": "graph.select_column",
+    "props": {
+     "mode": "CFRA"
+    }
+   },
+   {
+    "label": "Before Current Frame",
+    "op": "graph.select_leftright",
+    "props": {
+     "mode": "LEFT"
+    }
+   },
+   {
+    "label": "After Current Frame",
+    "op": "graph.select_leftright",
+    "props": {
+     "mode": "RIGHT"
+    }
+   }
+  ],
+  "Curves": [
+   {
+    "label": "Buffer Curve Snapshot",
+    "op": "mayaskin.anim_buffer",
+    "props": {
+     "action": "SNAPSHOT"
+    }
+   },
+   {
+    "label": "Swap Buffer Curve",
+    "op": "mayaskin.anim_buffer",
+    "props": {
+     "action": "SWAP"
+    }
+   },
+   {
+    "label": "Clear Buffer Curves",
+    "op": "mayaskin.anim_buffer",
+    "props": {
+     "action": "CLEAR"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Pre / Post Infinity",
+    "submenu": [
+     {
+      "label": "Constant",
+      "op": "graph.extrapolation_type",
+      "props": {
+       "type": "CONSTANT"
+      }
+     },
+     {
+      "label": "Linear",
+      "op": "graph.extrapolation_type",
+      "props": {
+       "type": "LINEAR"
+      }
+     },
+     {
+      "label": "Cycle",
+      "op": "graph.extrapolation_type",
+      "props": {
+       "type": "MAKE_CYCLIC"
+      }
+     },
+     {
+      "label": "Cycle Off",
+      "op": "graph.extrapolation_type",
+      "props": {
+       "type": "CLEAR_CYCLIC"
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Bake Channel",
+    "op": "anim.channels_bake"
+   },
+   {
+    "label": "Simplify Curve",
+    "op": "graph.decimate",
+    "props": {
+     "mode": "RATIO"
+    }
+   },
+   {
+    "label": "Euler Filter",
+    "op": "graph.euler_filter"
+   },
+   {
+    "label": "Smooth (Butterworth)",
+    "op": "graph.butterworth_smooth"
+   },
+   {
+    "label": "Add Noise/Modifier",
+    "op": "graph.fmodifier_add",
+    "props": {
+     "only_active": false
+    }
+   }
+  ],
+  "Keys": [
+   {
+    "label": "Insert Keys",
+    "op": "graph.keyframe_insert",
+    "props": {
+     "type": "SEL"
+    }
+   },
+   {
+    "label": "Insert Keys Tool",
+    "op": "mayaskin.anim_insert_tool"
+   },
+   {
+    "label": "Convert to Breakdown",
+    "op": "mayaskin.anim_keytype",
+    "props": {
+     "type": "BREAKDOWN"
+    }
+   },
+   {
+    "label": "Convert to Key",
+    "op": "mayaskin.anim_keytype",
+    "props": {
+     "type": "KEYFRAME"
+    }
+   },
+   {
+    "label": "Jump to Selected",
+    "op": "graph.frame_jump"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Snap",
+    "submenu": [
+     {
+      "label": "To Current Time",
+      "op": "graph.snap",
+      "props": {
+       "type": "CFRA"
+      }
+     },
+     {
+      "label": "To Nearest Frame",
+      "op": "graph.snap",
+      "props": {
+       "type": "NEAREST_FRAME"
+      }
+     },
+     {
+      "label": "To Nearest Second",
+      "op": "graph.snap",
+      "props": {
+       "type": "NEAREST_SECOND"
+      }
+     },
+     {
+      "label": "To Nearest Marker",
+      "op": "graph.snap",
+      "props": {
+       "type": "NEAREST_MARKER"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Mirror",
+    "submenu": [
+     {
+      "label": "Over Current Frame",
+      "op": "graph.mirror",
+      "props": {
+       "type": "CFRA"
+      }
+     },
+     {
+      "label": "Over Vertical Axis",
+      "op": "graph.mirror",
+      "props": {
+       "type": "XAXIS"
+      }
+     }
+    ]
+   }
+  ],
+  "Tangents": [
+   {
+    "label": "Auto",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "AUTO"
+    }
+   },
+   {
+    "label": "Spline",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "SPLINE"
+    }
+   },
+   {
+    "label": "Clamped",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "CLAMPED"
+    }
+   },
+   {
+    "label": "Linear",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "LINEAR"
+    }
+   },
+   {
+    "label": "Flat",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "FLAT"
+    }
+   },
+   {
+    "label": "Step",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "STEP"
+    }
+   },
+   {
+    "label": "Plateau",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "PLATEAU"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Fixed (Unify Tangents)",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "UNIFY"
+    }
+   },
+   {
+    "label": "Break Tangents",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "BREAK"
+    }
+   },
+   {
+    "label": "Free Tangent (Vector)",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "VECTOR"
+    }
+   }
+  ],
+  "List": [
+   {
+    "label": "Expand Channels",
+    "op": "anim.channels_expand"
+   },
+   {
+    "label": "Collapse Channels",
+    "op": "anim.channels_collapse"
+   },
+   {
+    "label": "Delete Channels",
+    "op": "anim.channels_delete"
+   }
+  ],
+  "Show": [
+   {
+    "label": "Selected Objects Only",
+    "prop": "space_data.dopesheet.show_only_selected"
+   },
+   {
+    "label": "Hidden Objects",
+    "prop": "space_data.dopesheet.show_hidden"
+   },
+   {
+    "label": "Only Show Errors",
+    "prop": "space_data.dopesheet.show_only_errors"
+   }
+  ]
+ },
+ "dopesheet": {
+  "Edit": [
+   {
+    "label": "Undo",
+    "op": "ed.undo"
+   },
+   {
+    "label": "Redo",
+    "op": "ed.redo"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Copy",
+    "op": "action.copy"
+   },
+   {
+    "label": "Paste",
+    "op": "action.paste"
+   },
+   {
+    "label": "Delete",
+    "op": "action.delete"
+   },
+   {
+    "label": "Duplicate",
+    "op": "action.duplicate_move"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Clean (Remove Redundant Keys)",
+    "op": "action.clean"
+   }
+  ],
+  "View": [
+   {
+    "label": "Frame All",
+    "op": "action.view_all"
+   },
+   {
+    "label": "Frame Selection",
+    "op": "action.view_selected"
+   },
+   {
+    "label": "Frame Playback Range",
+    "op": "anim.scene_range_frame"
+   },
+   {
+    "label": "Center Current Time",
+    "op": "action.view_frame"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Show Seconds",
+    "prop": "space_data.show_seconds"
+   },
+   {
+    "label": "Show Interpolation",
+    "prop": "space_data.show_interpolation"
+   }
+  ],
+  "Select": [
+   {
+    "label": "All",
+    "op": "action.select_all",
+    "props": {
+     "action": "SELECT"
+    }
+   },
+   {
+    "label": "None",
+    "op": "action.select_all",
+    "props": {
+     "action": "DESELECT"
+    }
+   },
+   {
+    "label": "Invert",
+    "op": "action.select_all",
+    "props": {
+     "action": "INVERT"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Columns on Selected Keys",
+    "op": "action.select_column",
+    "props": {
+     "mode": "KEYS"
+    }
+   },
+   {
+    "label": "Column on Current Frame",
+    "op": "action.select_column",
+    "props": {
+     "mode": "CFRA"
+    }
+   },
+   {
+    "label": "Before Current Frame",
+    "op": "action.select_leftright",
+    "props": {
+     "mode": "LEFT"
+    }
+   },
+   {
+    "label": "After Current Frame",
+    "op": "action.select_leftright",
+    "props": {
+     "mode": "RIGHT"
+    }
+   }
+  ],
+  "Keys": [
+   {
+    "label": "Insert Keys",
+    "op": "action.keyframe_insert",
+    "props": {
+     "type": "SEL"
+    }
+   },
+   {
+    "label": "Jump to Selected",
+    "op": "action.frame_jump"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Snap",
+    "submenu": [
+     {
+      "label": "To Current Time",
+      "op": "action.snap",
+      "props": {
+       "type": "CFRA"
+      }
+     },
+     {
+      "label": "To Nearest Frame",
+      "op": "action.snap",
+      "props": {
+       "type": "NEAREST_FRAME"
+      }
+     },
+     {
+      "label": "To Nearest Second",
+      "op": "action.snap",
+      "props": {
+       "type": "NEAREST_SECOND"
+      }
+     },
+     {
+      "label": "To Nearest Marker",
+      "op": "action.snap",
+      "props": {
+       "type": "NEAREST_MARKER"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Mirror",
+    "submenu": [
+     {
+      "label": "Over Current Frame",
+      "op": "action.mirror",
+      "props": {
+       "type": "CFRA"
+      }
+     },
+     {
+      "label": "Over Vertical Axis",
+      "op": "action.mirror",
+      "props": {
+       "type": "XAXIS"
+      }
+     },
+     {
+      "label": "Over Selected Marker",
+      "op": "action.mirror",
+      "props": {
+       "type": "MARKER"
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Pre / Post Infinity",
+    "submenu": [
+     {
+      "label": "Constant",
+      "op": "action.extrapolation_type",
+      "props": {
+       "type": "CONSTANT"
+      }
+     },
+     {
+      "label": "Linear",
+      "op": "action.extrapolation_type",
+      "props": {
+       "type": "LINEAR"
+      }
+     },
+     {
+      "label": "Cycle",
+      "op": "action.extrapolation_type",
+      "props": {
+       "type": "MAKE_CYCLIC"
+      }
+     },
+     {
+      "label": "Cycle Off",
+      "op": "action.extrapolation_type",
+      "props": {
+       "type": "CLEAR_CYCLIC"
+      }
+     }
+    ]
+   }
+  ],
+  "Tangents": [
+   {
+    "label": "Auto",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "AUTO"
+    }
+   },
+   {
+    "label": "Spline",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "SPLINE"
+    }
+   },
+   {
+    "label": "Clamped",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "CLAMPED"
+    }
+   },
+   {
+    "label": "Linear",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "LINEAR"
+    }
+   },
+   {
+    "label": "Step",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "STEP"
+    }
+   },
+   {
+    "label": "Plateau",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "PLATEAU"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Fixed (Unify Tangents)",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "UNIFY"
+    }
+   },
+   {
+    "label": "Break Tangents",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "BREAK"
+    }
+   },
+   {
+    "label": "Free Tangent (Vector)",
+    "op": "mayaskin.anim_tangent",
+    "props": {
+     "kind": "VECTOR"
+    }
+   }
+  ],
+  "List": [
+   {
+    "label": "Expand Channels",
+    "op": "anim.channels_expand"
+   },
+   {
+    "label": "Collapse Channels",
+    "op": "anim.channels_collapse"
+   },
+   {
+    "label": "Delete Channels",
+    "op": "anim.channels_delete"
+   }
+  ],
+  "Show": [
+   {
+    "label": "Selected Objects Only",
+    "prop": "space_data.dopesheet.show_only_selected"
+   },
+   {
+    "label": "Hidden Objects",
+    "prop": "space_data.dopesheet.show_hidden"
+   },
+   {
+    "label": "Only Show Errors",
+    "prop": "space_data.dopesheet.show_only_errors"
+   }
+  ]
+ },
+ "uv": {
+  "Edit": [
+   {
+    "label": "Undo",
+    "op": "ed.undo"
+   },
+   {
+    "label": "Redo",
+    "op": "ed.redo"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Delete UVs (Reset)",
+    "op": "uv.reset"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Hide Selected UVs",
+    "op": "uv.hide",
+    "props": {
+     "unselected": false
+    }
+   },
+   {
+    "label": "Show Hidden UVs",
+    "op": "uv.reveal"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Pin UVs",
+    "op": "uv.pin"
+   },
+   {
+    "label": "Unpin UVs",
+    "op": "uv.pin",
+    "props": {
+     "clear": true
+    }
+   },
+   {
+    "label": "Select Pinned",
+    "op": "uv.select_pinned"
+   }
+  ],
+  "Create": [
+   {
+    "label": "Planar (From View)",
+    "op": "uv.project_from_view"
+   },
+   {
+    "label": "Cylindrical",
+    "op": "uv.cylinder_project"
+   },
+   {
+    "label": "Spherical",
+    "op": "uv.sphere_project"
+   },
+   {
+    "label": "Cubic",
+    "op": "uv.cube_project"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Automatic",
+    "op": "uv.smart_project"
+   },
+   {
+    "label": "Best Plane (Follow Active Quads)",
+    "op": "uv.follow_active_quads"
+   },
+   {
+    "label": "Lightmap Pack",
+    "op": "uv.lightmap_pack"
+   }
+  ],
+  "Select": [
+   {
+    "label": "Select All",
+    "op": "uv.select_all",
+    "props": {
+     "action": "SELECT"
+    }
+   },
+   {
+    "label": "Select None",
+    "op": "uv.select_all",
+    "props": {
+     "action": "DESELECT"
+    }
+   },
+   {
+    "label": "Invert Selection",
+    "op": "uv.select_all",
+    "props": {
+     "action": "INVERT"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Select Shell",
+    "op": "uv.select_linked"
+   },
+   {
+    "label": "Select Border (Split)",
+    "op": "uv.select_split"
+   },
+   {
+    "label": "Grow Selection",
+    "op": "uv.select_more"
+   },
+   {
+    "label": "Shrink Selection",
+    "op": "uv.select_less"
+   },
+   {
+    "label": "Select Overlapping",
+    "op": "uv.select_overlap"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Convert Selection",
+    "submenu": [
+     {
+      "label": "To UVs",
+      "op": "uv.select_mode",
+      "props": {
+       "type": "VERTEX"
+      }
+     },
+     {
+      "label": "To Edges",
+      "op": "uv.select_mode",
+      "props": {
+       "type": "EDGE"
+      }
+     },
+     {
+      "label": "To Faces",
+      "op": "uv.select_mode",
+      "props": {
+       "type": "FACE"
+      }
+     },
+     {
+      "label": "To Shell",
+      "op": "uv.select_linked"
+     }
+    ]
+   }
+  ],
+  "Modify": [
+   {
+    "label": "Flip U",
+    "op": "transform.resize",
+    "props": {
+     "value": [
+      -1,
+      1,
+      1
+     ],
+     "orient_type": "GLOBAL",
+     "constraint_axis": [
+      true,
+      false,
+      false
+     ]
+    }
+   },
+   {
+    "label": "Flip V",
+    "op": "transform.resize",
+    "props": {
+     "value": [
+      1,
+      -1,
+      1
+     ],
+     "orient_type": "GLOBAL",
+     "constraint_axis": [
+      false,
+      true,
+      false
+     ]
+    }
+   },
+   {
+    "label": "Rotate 90 Degrees",
+    "op": "transform.rotate",
+    "props": {
+     "value": -1.5707963,
+     "orient_axis": "Z"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Align",
+    "submenu": [
+     {
+      "label": "Straighten",
+      "op": "uv.align",
+      "props": {
+       "axis": "ALIGN_S"
+      }
+     },
+     {
+      "label": "Align U (Vertical)",
+      "op": "uv.align",
+      "props": {
+       "axis": "ALIGN_U"
+      }
+     },
+     {
+      "label": "Align V (Horizontal)",
+      "op": "uv.align",
+      "props": {
+       "axis": "ALIGN_T"
+      }
+     },
+     {
+      "label": "Auto Align",
+      "op": "uv.align",
+      "props": {
+       "axis": "ALIGN_AUTO"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Normalize (Average Island Scale)",
+    "op": "uv.average_islands_scale"
+   },
+   {
+    "label": "Snap",
+    "submenu": [
+     {
+      "label": "Selected to Pixels",
+      "op": "uv.snap_selected",
+      "props": {
+       "target": "PIXELS"
+      }
+     },
+     {
+      "label": "Selected to Cursor",
+      "op": "uv.snap_selected",
+      "props": {
+       "target": "CURSOR"
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Layout",
+    "op": "uv.pack_islands"
+   },
+   {
+    "label": "Arrange Islands",
+    "op": "uv.arrange_islands"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Unfold",
+    "op": "uv.unwrap",
+    "props": {
+     "method": "ANGLE_BASED"
+    }
+   },
+   {
+    "label": "Unfold (Conformal)",
+    "op": "uv.unwrap",
+    "props": {
+     "method": "CONFORMAL"
+    }
+   },
+   {
+    "label": "Optimize",
+    "op": "uv.minimize_stretch"
+   }
+  ],
+  "Tools": [
+   {
+    "label": "Cut (Mark Seam)",
+    "op": "mesh.mark_seam"
+   },
+   {
+    "label": "Clear Cut (Clear Seam)",
+    "op": "mesh.mark_seam",
+    "props": {
+     "clear": true
+    }
+   },
+   {
+    "label": "Cut from Shell Borders",
+    "op": "uv.seams_from_islands"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Sew",
+    "op": "uv.stitch"
+   },
+   {
+    "label": "Move and Sew (Weld)",
+    "op": "uv.weld"
+   },
+   {
+    "label": "Merge by Distance",
+    "op": "uv.remove_doubles"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Rip (Detach)",
+    "op": "uv.rip_move"
+   },
+   {
+    "label": "Split Selection",
+    "op": "uv.select_split"
+   }
+  ],
+  "View": [
+   {
+    "label": "Frame All",
+    "op": "image.view_all"
+   },
+   {
+    "label": "Frame Selected",
+    "op": "image.view_selected"
+   },
+   {
+    "label": "Fit to Window",
+    "op": "image.view_all",
+    "props": {
+     "fit_view": true
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Grid",
+    "prop": "space_data.overlay.show_grid_background"
+   },
+   {
+    "label": "Show UV Faces (Shaded)",
+    "prop": "space_data.uv_editor.show_faces"
+   },
+   {
+    "label": "Show Stretch (Distortion)",
+    "prop": "space_data.uv_editor.show_stretch"
+   },
+   {
+    "label": "Show Pixel Coordinates",
+    "prop": "space_data.uv_editor.show_pixel_coords"
+   },
+   {
+    "label": "Show Texture Border",
+    "prop": "space_data.uv_editor.show_metadata"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Zoom 1:1",
+    "op": "image.view_zoom_ratio",
+    "props": {
+     "ratio": 1.0
+    }
+   },
+   {
+    "label": "Zoom 2:1",
+    "op": "image.view_zoom_ratio",
+    "props": {
+     "ratio": 2.0
+    }
+   },
+   {
+    "label": "Zoom 1:2",
+    "op": "image.view_zoom_ratio",
+    "props": {
+     "ratio": 0.5
+    }
+   }
+  ],
+  "Image": [
+   {
+    "label": "New Image",
+    "op": "image.new"
+   },
+   {
+    "label": "Checker Image (UV Grid)",
+    "op": "image.new",
+    "props": {
+     "generated_type": "UV_GRID"
+    }
+   },
+   {
+    "label": "Open Image",
+    "op": "image.open"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Save Image As",
+    "op": "image.save_as"
+   },
+   {
+    "label": "Reload Image",
+    "op": "image.reload"
+   }
+  ],
+  "Textures": [
+   {
+    "label": "Add Material Slot",
+    "op": "object.material_slot_add"
+   },
+   {
+    "label": "New Material",
+    "op": "material.new"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Image Opacity (Blend)",
+    "prop": "space_data.uv_editor.uv_opacity"
+   },
+   {
+    "label": "Display Channels",
+    "prop": "space_data.display_channels"
+   }
+  ],
+  "UV Sets": [
+   {
+    "label": "New UV Set",
+    "op": "mesh.uv_texture_add"
+   },
+   {
+    "label": "Delete Current UV Set",
+    "op": "mesh.uv_texture_remove"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Copy Mirrored UVs",
+    "op": "uv.copy_mirrored_faces"
+   }
+  ],
+  "Help": [
+   {
+    "label": "Blender Manual: UV Editing",
+    "op": "wm.url_open",
+    "props": {
+     "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+    }
+   }
+  ]
+ },
+ "hypershade": {
+  "Edit": [
+   {
+    "label": "Undo",
+    "op": "ed.undo"
+   },
+   {
+    "label": "Redo",
+    "op": "ed.redo"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Copy",
+    "op": "node.clipboard_copy"
+   },
+   {
+    "label": "Paste",
+    "op": "node.clipboard_paste"
+   },
+   {
+    "label": "Delete",
+    "op": "node.delete"
+   },
+   {
+    "label": "Duplicate Shading Network",
+    "op": "node.duplicate_move"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Group Nodes",
+    "op": "node.group_make"
+   },
+   {
+    "label": "Mute / Unmute",
+    "op": "node.mute_toggle"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Assign Material to Viewport Selection",
+    "op": "mayaskin.assign_material",
+    "props": {
+     "kind": "EXISTING"
+    }
+   }
+  ],
+  "Select": [
+   {
+    "label": "Select All",
+    "op": "node.select_all",
+    "props": {
+     "action": "SELECT"
+    }
+   },
+   {
+    "label": "Select None",
+    "op": "node.select_all",
+    "props": {
+     "action": "DESELECT"
+    }
+   },
+   {
+    "label": "Invert Selection",
+    "op": "node.select_all",
+    "props": {
+     "action": "INVERT"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Select Upstream Nodes",
+    "op": "node.select_linked_from"
+   },
+   {
+    "label": "Select Downstream Nodes",
+    "op": "node.select_linked_to"
+   }
+  ],
+  "View": [
+   {
+    "label": "Frame All",
+    "op": "node.view_all"
+   },
+   {
+    "label": "Frame Selected",
+    "op": "node.view_selected"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Simple Node View (1)",
+    "op": "mayaskin.node_view",
+    "props": {
+     "mode": "1"
+    }
+   },
+   {
+    "label": "Connected Node View (2)",
+    "op": "mayaskin.node_view",
+    "props": {
+     "mode": "2"
+    }
+   },
+   {
+    "label": "Full Node View (3)",
+    "op": "mayaskin.node_view",
+    "props": {
+     "mode": "3"
+    }
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Show Backdrop",
+    "prop": "space_data.show_backdrop"
+   }
+  ],
+  "Create": [
+   {
+    "label": "Materials",
+    "submenu": [
+     {
+      "label": "Standard Surface",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfPrincipled",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Lambert",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfDiffuse",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Blinn / Phong",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfAnisotropic",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Surface Shader (Emission)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeEmission",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Glass",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfGlass",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Translucent",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfTranslucent",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Toon",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBsdfToon",
+       "use_transform": true
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Material Output (Shading Group)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeOutputMaterial",
+       "use_transform": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Textures",
+    "submenu": [
+     {
+      "label": "File",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexImage",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Ramp",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeValToRGB",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Noise",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexNoise",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Checker",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexChecker",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Gradient",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexGradient",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Brick",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexBrick",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Voronoi (Cellular)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexVoronoi",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Environment",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexEnvironment",
+       "use_transform": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Utilities",
+    "submenu": [
+     {
+      "label": "Place2dTexture (Texture Coordinate)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeTexCoord",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Place2dTexture (Mapping)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeMapping",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Bump2d",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBump",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Normal Map",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeNormalMap",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Multiply / Divide (Vector Math)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeVectorMath",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Math (Multiply Divide)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeMath",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Blend Colors (Mix)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeMix",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Reverse (Invert)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeInvert",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Hue Saturation Value",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeHueSaturation",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Contrast",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeBrightContrast",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Set Range (Map Range)",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeMapRange",
+       "use_transform": true
+      }
+     },
+     {
+      "label": "Displacement",
+      "op": "node.add_node",
+      "props": {
+       "type": "ShaderNodeDisplacement",
+       "use_transform": true
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Search Nodes (Tab)",
+    "op": "wm.search_single_menu",
+    "props": {
+     "menu_idname": "NODE_MT_add"
+    }
+   }
+  ],
+  "Graph": [
+   {
+    "label": "Graph Network (Frame All)",
+    "op": "node.view_all"
+   },
+   {
+    "label": "Graph Selected Nodes",
+    "op": "node.view_selected"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Add Reroute",
+    "op": "node.add_reroute"
+   },
+   {
+    "label": "Toggle Previews (Swatches)",
+    "op": "node.preview_toggle"
+   }
+  ],
+  "Window": [
+   {
+    "label": "Maximize Hypershade",
+    "op": "screen.screen_full_area"
+   },
+   {
+    "label": "New Window",
+    "op": "wm.window_new"
+   }
+  ],
+  "Options": [
+   {
+    "label": "Node Previews",
+    "prop": "space_data.overlay.show_previews"
+   },
+   {
+    "label": "Show Timing",
+    "prop": "space_data.overlay.show_timing"
+   },
+   {
+    "label": "Show Wire Colors",
+    "prop": "space_data.overlay.show_wire_color"
+   },
+   {
+    "label": "Show Overlays",
+    "prop": "space_data.overlay.show_overlays"
+   }
+  ],
+  "Help": [
+   {
+    "label": "Blender Manual: Shader Editor",
+    "op": "wm.url_open",
+    "props": {
+     "url": "https://docs.blender.org/manual/en/latest/editors/shader_editor.html"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "tap_seconds": 0.2,
+  "dim_alpha": 0.0,
+  "row_height": 30,
+  "pad": 10,
+  "row_gap": 8,
+  "recent": [
+    {
+      "label": "Recent Commands",
+      "op": "screen.repeat_history"
+    }
+  ],
+  "panel": [
+    {
+      "label": "View",
+      "menu": "MAYASKIN_MT_panel_View"
+    },
+    {
+      "label": "Shading",
+      "menu": "MAYASKIN_MT_panel_Shading"
+    },
+    {
+      "label": "Lighting",
+      "menu": "MAYASKIN_MT_panel_Lighting"
+    },
+    {
+      "label": "Show",
+      "menu": "MAYASKIN_MT_panel_Show"
+    },
+    {
+      "label": "Renderer",
+      "menu": "MAYASKIN_MT_panel_Renderer"
+    },
+    {
+      "label": "Panels",
+      "menu": "MAYASKIN_MT_panel_Panels"
+    }
+  ],
+  "show_menu_sets": [
+    "Modeling",
+    "Rigging",
+    "Animation",
+    "FX",
+    "Rendering"
+  ]
+}

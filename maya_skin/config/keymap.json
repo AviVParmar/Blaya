@@ -1,0 +1,1410 @@
+[
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "Pose",
+   "Curve",
+   "Armature",
+   "Lattice",
+   "Metaball",
+   "Curves",
+   "3D View"
+  ],
+  "idname": "wm.tool_set_by_id",
+  "type": "Q",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.select_box"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "wm.tool_set_by_id",
+  "type": "W",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.move"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "wm.tool_set_by_id",
+  "type": "E",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.rotate"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "wm.tool_set_by_id",
+  "type": "R",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.scale"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "wm.tool_set_by_id",
+  "type": "T",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.transform"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.last_tool",
+  "type": "Y",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Screen",
+  "idname": "screen.repeat_last",
+  "type": "G",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.view_selected",
+  "type": "F",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.view_all",
+  "type": "A",
+  "value": "PRESS"
+ },
+ {
+  "keymap": [
+   "Object Non-modal",
+   "3D View"
+  ],
+  "idname": "view3d.toggle_shading",
+  "type": "FOUR",
+  "value": "PRESS",
+  "properties": {
+   "type": "WIREFRAME"
+  }
+ },
+ {
+  "keymap": [
+   "Object Non-modal",
+   "3D View"
+  ],
+  "idname": "view3d.toggle_shading",
+  "type": "FIVE",
+  "value": "PRESS",
+  "properties": {
+   "type": "SOLID"
+  }
+ },
+ {
+  "keymap": [
+   "Object Non-modal",
+   "3D View"
+  ],
+  "idname": "view3d.toggle_shading",
+  "type": "SIX",
+  "value": "PRESS",
+  "properties": {
+   "type": "MATERIAL"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "object.mode_set",
+  "type": "F8",
+  "value": "PRESS",
+  "properties": {
+   "mode": "EDIT",
+   "toggle": true
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mayaskin.poly_extrude",
+  "type": "E",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F9",
+  "value": "PRESS",
+  "properties": {
+   "type": "VERT"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F10",
+  "value": "PRESS",
+  "properties": {
+   "type": "EDGE"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F11",
+  "value": "PRESS",
+  "properties": {
+   "type": "FACE"
+  }
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.menu_set",
+  "type": "F2",
+  "value": "PRESS",
+  "properties": {
+   "name": "Modeling"
+  }
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.menu_set",
+  "type": "F3",
+  "value": "PRESS",
+  "properties": {
+   "name": "Rigging"
+  }
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.menu_set",
+  "type": "F4",
+  "value": "PRESS",
+  "properties": {
+   "name": "Animation"
+  }
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.menu_set",
+  "type": "F5",
+  "value": "PRESS",
+  "properties": {
+   "name": "FX"
+  }
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.menu_set",
+  "type": "F6",
+  "value": "PRESS",
+  "properties": {
+   "name": "Rendering"
+  }
+ },
+ {
+  "keymap": "Screen",
+  "idname": "screen.screen_full_area",
+  "type": "SPACE",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.duplicate_with_transform",
+  "type": "D",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "repeat": false
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.group",
+  "type": "G",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.parent_set",
+  "type": "P",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.parent_clear",
+  "type": "P",
+  "value": "PRESS",
+  "shift": true,
+  "properties": {
+   "type": "CLEAR_KEEP_TRANSFORM"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_hierarchy",
+  "type": "UP_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "PARENT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_hierarchy",
+  "type": "DOWN_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "CHILD"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_grouped",
+  "type": "LEFT_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "type": "SIBLINGS"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_grouped",
+  "type": "RIGHT_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "type": "SIBLINGS"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mayaskin.pickwalk_component",
+  "type": "UP_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "UP"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mayaskin.pickwalk_component",
+  "type": "DOWN_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "DOWN"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mayaskin.pickwalk_component",
+  "type": "LEFT_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "LEFT"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mayaskin.pickwalk_component",
+  "type": "RIGHT_ARROW",
+  "value": "PRESS",
+  "properties": {
+   "direction": "RIGHT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.toggle_attr_editor",
+  "type": "A",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.toggle_attr_editor",
+  "type": "A",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "ZERO",
+  "value": "PRESS",
+  "properties": {
+   "level": 1
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "ONE",
+  "value": "PRESS",
+  "properties": {
+   "level": 1
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "TWO",
+  "value": "PRESS",
+  "properties": {
+   "level": 2
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "THREE",
+  "value": "PRESS",
+  "properties": {
+   "level": 3
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "PAGE_UP",
+  "value": "PRESS",
+  "properties": {
+   "delta": 1
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.smooth_preview",
+  "type": "PAGE_DOWN",
+  "value": "PRESS",
+  "properties": {
+   "delta": -1
+  }
+ },
+ {
+  "keymap": [
+   "Object Non-modal",
+   "3D View"
+  ],
+  "idname": "view3d.toggle_shading",
+  "type": "SEVEN",
+  "value": "PRESS",
+  "properties": {
+   "type": "RENDERED"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "X",
+  "value": "PRESS",
+  "properties": {
+   "mode": "GRID"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "C",
+  "value": "PRESS",
+  "properties": {
+   "mode": "CURVE"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "V",
+  "value": "PRESS",
+  "properties": {
+   "mode": "POINT"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "J",
+  "value": "PRESS",
+  "properties": {
+   "mode": "STEP"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "B",
+  "value": "PRESS",
+  "properties": {
+   "mode": "SOFT"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "K",
+  "value": "PRESS",
+  "properties": {
+   "mode": "TIME"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.hold",
+  "type": "D",
+  "value": "PRESS",
+  "properties": {
+   "mode": "PIVOT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "wm.context_toggle",
+  "type": "INSERT",
+  "value": "PRESS",
+  "properties": {
+   "data_path": "tool_settings.use_transform_data_origin"
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.view_history",
+  "type": "LEFT_BRACKET",
+  "value": "PRESS",
+  "properties": {
+   "step": -1
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "mayaskin.view_history",
+  "type": "RIGHT_BRACKET",
+  "value": "PRESS",
+  "properties": {
+   "step": 1
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "ed.undo",
+  "type": "Z",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "3D View",
+  "idname": "ed.redo",
+  "type": "Z",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Screen",
+  "idname": "ed.redo",
+  "type": "Y",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.view_selected",
+  "type": "F",
+  "value": "PRESS",
+  "shift": true,
+  "properties": {
+   "use_all_regions": true
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.zoom_border",
+  "type": "LEFTMOUSE",
+  "value": "PRESS",
+  "ctrl": true,
+  "alt": true
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.walk",
+  "type": "X",
+  "value": "PRESS",
+  "alt": true
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.cycle_background",
+  "type": "B",
+  "value": "PRESS",
+  "alt": true
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "view3d.localview",
+  "type": "ONE",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "Screen",
+  "idname": "screen.screen_full_area",
+  "type": "SPACE",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "use_hide_panels": true
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.hide_view_clear",
+  "type": "H",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.hide_view_set",
+  "type": "H",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "unselected": true
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.visibility",
+  "type": "H",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "action": "HIDE_SEL"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.reveal",
+  "type": "H",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.hide",
+  "type": "H",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "unselected": true
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.reveal",
+  "type": "H",
+  "value": "PRESS",
+  "ctrl": true,
+  "alt": true
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_all",
+  "type": "A",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "action": "SELECT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_all",
+  "type": "D",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "action": "DESELECT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_all",
+  "type": "I",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "action": "INVERT"
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_more",
+  "type": "PERIOD",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.select_less",
+  "type": "COMMA",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_all",
+  "type": "A",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "action": "SELECT"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_all",
+  "type": "D",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "action": "DESELECT"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_all",
+  "type": "I",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "action": "INVERT"
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_more",
+  "type": "PERIOD",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_less",
+  "type": "COMMA",
+  "value": "PRESS",
+  "shift": true
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.loop_select",
+  "type": "LEFTMOUSE",
+  "value": "DOUBLE_CLICK",
+  "properties": {
+   "extend": false,
+   "ring": false
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.loop_select",
+  "type": "LEFTMOUSE",
+  "value": "DOUBLE_CLICK",
+  "shift": true,
+  "properties": {
+   "extend": true,
+   "ring": false
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.edgering_select",
+  "type": "LEFTMOUSE",
+  "value": "DOUBLE_CLICK",
+  "ctrl": true,
+  "properties": {
+   "extend": false
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.mode_set_with_submode",
+  "type": "F9",
+  "value": "PRESS",
+  "properties": {
+   "mode": "EDIT",
+   "mesh_select_mode": [
+    "VERT"
+   ]
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F9",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "type": "VERT",
+   "use_expand": true
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.mode_set_with_submode",
+  "type": "F10",
+  "value": "PRESS",
+  "properties": {
+   "mode": "EDIT",
+   "mesh_select_mode": [
+    "EDGE"
+   ]
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F10",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "type": "EDGE",
+   "use_expand": true
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "object.mode_set_with_submode",
+  "type": "F11",
+  "value": "PRESS",
+  "properties": {
+   "mode": "EDIT",
+   "mesh_select_mode": [
+    "FACE"
+   ]
+  }
+ },
+ {
+  "keymap": "Mesh",
+  "idname": "mesh.select_mode",
+  "type": "F11",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "type": "FACE",
+   "use_expand": true
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.select",
+  "type": "LEFTMOUSE",
+  "value": "CLICK",
+  "ctrl": true,
+  "properties": {
+   "deselect": true
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "view3d.select",
+  "type": "LEFTMOUSE",
+  "value": "CLICK",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "extend": true
+  }
+ },
+ {
+  "keymap": "3D View Tool: Tweak",
+  "idname": "view3d.select",
+  "type": "LEFTMOUSE",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "deselect": true
+  }
+ },
+ {
+  "keymap": "3D View Tool: Tweak",
+  "idname": "view3d.select",
+  "type": "LEFTMOUSE",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "extend": true
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Box",
+  "idname": "view3d.select_box",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "shift": true,
+  "properties": {
+   "mode": "XOR"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Box",
+  "idname": "view3d.select_box",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Box (fallback)",
+  "idname": "view3d.select_box",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "shift": true,
+  "properties": {
+   "mode": "XOR"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Box (fallback)",
+  "idname": "view3d.select_box",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "Frames",
+  "idname": "screen.frame_offset",
+  "type": "PERIOD",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "delta": 1
+  }
+ },
+ {
+  "keymap": "Frames",
+  "idname": "screen.frame_offset",
+  "type": "COMMA",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "delta": -1
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "screen.keyframe_jump",
+  "type": "PERIOD",
+  "value": "PRESS",
+  "properties": {
+   "next": true
+  }
+ },
+ {
+  "keymap": [
+   "Object Mode",
+   "Mesh",
+   "3D View"
+  ],
+  "idname": "screen.keyframe_jump",
+  "type": "COMMA",
+  "value": "PRESS",
+  "properties": {
+   "next": false
+  }
+ },
+ {
+  "keymap": "Frames",
+  "idname": "screen.animation_play",
+  "type": "V",
+  "value": "PRESS",
+  "alt": true
+ },
+ {
+  "keymap": "Frames",
+  "idname": "screen.frame_jump",
+  "type": "V",
+  "value": "PRESS",
+  "shift": true,
+  "alt": true,
+  "properties": {
+   "end": false
+  }
+ },
+ {
+  "keymap": "Object Mode",
+  "idname": "mayaskin.duplicate_with_transform",
+  "type": "D",
+  "value": "PRESS",
+  "shift": true,
+  "properties": {
+   "repeat": true
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Lasso",
+  "idname": "view3d.select_lasso",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "shift": true,
+  "properties": {
+   "mode": "XOR"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Lasso",
+  "idname": "view3d.select_lasso",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Lasso (fallback)",
+  "idname": "view3d.select_lasso",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "shift": true,
+  "properties": {
+   "mode": "XOR"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Lasso (fallback)",
+  "idname": "view3d.select_lasso",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Circle",
+  "idname": "view3d.select_circle",
+  "type": "LEFTMOUSE",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "wait_for_input": false,
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "3D View Tool: Select Circle (fallback)",
+  "idname": "view3d.select_circle",
+  "type": "LEFTMOUSE",
+  "value": "CLICK_DRAG",
+  "ctrl": true,
+  "shift": true,
+  "properties": {
+   "wait_for_input": false,
+   "mode": "ADD"
+  }
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "mayaskin.anim_mmb_move",
+  "type": "MIDDLEMOUSE",
+  "value": "CLICK_DRAG"
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "mayaskin.anim_mmb_move",
+  "type": "MIDDLEMOUSE",
+  "value": "CLICK_DRAG",
+  "shift": true,
+  "properties": {
+   "constrain": true
+  }
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "graph.view_selected",
+  "type": "F",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "graph.view_all",
+  "type": "A",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "transform.translate",
+  "type": "W",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "transform.resize",
+  "type": "R",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "mayaskin.anim_tangent",
+  "type": "D",
+  "value": "PRESS",
+  "properties": {
+   "kind": "AUTO"
+  }
+ },
+ {
+  "keymap": "Graph Editor",
+  "idname": "graph.keyframe_insert",
+  "type": "I",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "type": "SEL"
+  }
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "action.view_selected",
+  "type": "F",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "action.view_all",
+  "type": "A",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "transform.transform",
+  "type": "W",
+  "value": "PRESS",
+  "properties": {
+   "mode": "TIME_TRANSLATE"
+  }
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "transform.transform",
+  "type": "R",
+  "value": "PRESS",
+  "properties": {
+   "mode": "TIME_SCALE"
+  }
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "mayaskin.anim_tangent",
+  "type": "D",
+  "value": "PRESS",
+  "properties": {
+   "kind": "AUTO"
+  }
+ },
+ {
+  "keymap": "Dopesheet",
+  "idname": "action.keyframe_insert",
+  "type": "I",
+  "value": "PRESS",
+  "alt": true,
+  "properties": {
+   "type": "SEL"
+  }
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "node.view_selected",
+  "type": "F",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "node.view_all",
+  "type": "A",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "wm.search_single_menu",
+  "type": "TAB",
+  "value": "PRESS",
+  "properties": {
+   "menu_idname": "NODE_MT_add"
+  }
+ },
+ {
+  "keymap": "Image",
+  "idname": "image.view_selected",
+  "type": "F",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Image",
+  "idname": "image.view_all",
+  "type": "A",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "UV Editor",
+  "idname": "wm.tool_set_by_id",
+  "type": "W",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.move"
+  }
+ },
+ {
+  "keymap": "UV Editor",
+  "idname": "wm.tool_set_by_id",
+  "type": "E",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.rotate"
+  }
+ },
+ {
+  "keymap": "UV Editor",
+  "idname": "wm.tool_set_by_id",
+  "type": "R",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.scale"
+  }
+ },
+ {
+  "keymap": "UV Editor",
+  "idname": "wm.tool_set_by_id",
+  "type": "Q",
+  "value": "PRESS",
+  "properties": {
+   "name": "builtin.select_box"
+  }
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "mayaskin.node_view",
+  "type": "ONE",
+  "value": "PRESS",
+  "properties": {
+   "mode": "1"
+  }
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "mayaskin.node_view",
+  "type": "TWO",
+  "value": "PRESS",
+  "properties": {
+   "mode": "2"
+  }
+ },
+ {
+  "keymap": "Node Editor",
+  "idname": "mayaskin.node_view",
+  "type": "THREE",
+  "value": "PRESS",
+  "properties": {
+   "mode": "3"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.pan_zoom_2d",
+  "type": "BACK_SLASH",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.project_open",
+  "type": "O",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "Window",
+  "idname": "mayaskin.project_save_as",
+  "type": "S",
+  "value": "PRESS",
+  "ctrl": true,
+  "shift": true
+ },
+ {
+  "keymap": [
+   "Sculpt",
+   "Weight Paint",
+   "Vertex Paint",
+   "Image Paint"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "B",
+  "value": "PRESS",
+  "properties": {
+   "mode": "SIZE"
+  }
+ },
+ {
+  "keymap": [
+   "Sculpt",
+   "Weight Paint",
+   "Vertex Paint",
+   "Image Paint"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "M",
+  "value": "PRESS",
+  "properties": {
+   "mode": "STRENGTH"
+  }
+ },
+ {
+  "keymap": [
+   "Sculpt",
+   "Weight Paint",
+   "Vertex Paint",
+   "Image Paint"
+  ],
+  "idname": "mayaskin.hold",
+  "type": "N",
+  "value": "PRESS",
+  "properties": {
+   "mode": "VALUE"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.mmb_manipulate",
+  "type": "MIDDLEMOUSE",
+  "value": "PRESS"
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.mmb_manipulate",
+  "type": "MIDDLEMOUSE",
+  "value": "PRESS",
+  "ctrl": true,
+  "properties": {
+   "plane": true
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.gizmo_size",
+  "type": "EQUAL",
+  "value": "PRESS",
+  "properties": {
+   "delta": 10
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.gizmo_size",
+  "type": "EQUAL",
+  "value": "PRESS",
+  "shift": true,
+  "properties": {
+   "delta": 10
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.gizmo_size",
+  "type": "NUMPAD_PLUS",
+  "value": "PRESS",
+  "properties": {
+   "delta": 10
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.gizmo_size",
+  "type": "MINUS",
+  "value": "PRESS",
+  "properties": {
+   "delta": -10
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.gizmo_size",
+  "type": "NUMPAD_MINUS",
+  "value": "PRESS",
+  "properties": {
+   "delta": -10
+  }
+ }
+]

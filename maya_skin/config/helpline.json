@@ -1,0 +1,50 @@
+{
+ "tools": {
+  "builtin.select": "Select Tool: Click to select an object or component. Shift+click to toggle. Drag to marquee select.",
+  "builtin.select_box": "Select Tool: Click or drag a marquee to select objects or components. Shift to add, Ctrl to remove.",
+  "builtin.select_circle": "Paint Selection Tool: Drag to paint-select objects or components. Shift to add, Ctrl to remove.",
+  "builtin.select_lasso": "Lasso Tool: Drag a freeform loop around objects or components to select them.",
+  "builtin.move": "Move Tool: Use manipulator to move object(s). Ctrl+middle-drag to move components along normals.",
+  "builtin.rotate": "Rotate Tool: Use manipulator to rotate object(s). Drag the outer ring to rotate in view space.",
+  "builtin.scale": "Scale Tool: Use manipulator to scale object(s). Drag the centre box to scale uniformly.",
+  "builtin.transform": "Universal Manipulator: Move, rotate and scale object(s) with a single manipulator.",
+  "builtin.cursor": "Pivot Cursor: Click to place the 3D cursor.",
+  "builtin.annotate": "Grease Pencil: Draw annotations in the view.",
+  "builtin.measure": "Measure Tool: Drag to measure a distance in the view.",
+  "builtin.extrude_region": "Extrude Tool: Drag the manipulator to extrude the selected components.",
+  "builtin.inset_faces": "Inset Faces: Drag to inset the selected faces.",
+  "builtin.bevel": "Bevel: Drag to bevel the selected edges or vertices.",
+  "builtin.loop_cut": "Insert Edge Loop Tool: Hover an edge and click to insert an edge loop.",
+  "builtin.knife": "Cut Faces Tool: Click to cut across faces.",
+  "builtin.poly_build": "Create Polygon Tool: Click to add vertices and build faces."
+ },
+ "modes": {
+  "OBJECT": "Object",
+  "EDIT_MESH": "Component",
+  "EDIT_CURVE": "Component",
+  "EDIT_ARMATURE": "Joint",
+  "PAINT_WEIGHT": "Weight Paint",
+  "SCULPT": "Sculpt",
+  "POSE": "Pose"
+ },
+ "default": "Select an object or press a tool shortcut: Q Select, W Move, E Rotate, R Scale",
+ "mode_tools": {
+  "PAINT_WEIGHT": {
+   "default": "Paint Skin Weights Tool: paint influence of the selected joint on the mesh. LMB paint, B+drag brush size, Ctrl+LMB subtract.",
+   "builtin_brush.Draw": "Paint Skin Weights Tool: paint influence of the selected joint on the mesh. LMB paint, B+drag brush size, Ctrl+LMB subtract.",
+   "builtin_brush.Blur": "Paint Skin Weights Tool (Smooth): smooth the influence weights under the brush.",
+   "builtin.gradient": "Gradient: drag to apply a weight gradient for the selected joint."
+  },
+  "SCULPT": {
+   "default": "Sculpt Tool: drag on the surface to sculpt. B+drag changes brush size, Shift to smooth.",
+   "builtin_brush.Smooth": "Sculpt Smooth Tool: drag to smooth the surface.",
+   "builtin_brush.Grab": "Sculpt Grab Tool: drag to pull the surface."
+  },
+  "POSE": {
+   "default": "Pose: select a joint and rotate (E) or move (W) it to pose the skeleton. Set keys with S.",
+   "builtin.rotate": "Pose Rotate: use manipulator to rotate the selected joint(s). Set a key with S.",
+   "builtin.move": "Pose Move: use manipulator to move the selected joint(s). Set a key with S.",
+   "builtin.scale": "Pose Scale: use manipulator to scale the selected joint(s). Set a key with S."
+  }
+ }
+}

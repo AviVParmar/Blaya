@@ -1,0 +1,24 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+[claude-code:unrecognized_model] {"model":"local-coder","query_source":"sdk"}
+Implemented a minimal **menus** module and its configuration so the add‑on can register and unregister top‑bar menus in Blender.
+
+### Key points
+- **menus.py** now:
+  * Loads `menusets.json`.
+  * Defines a simple operator to switch menu sets (`MAYASKIN_OT_menu_set`).
+  * Adds a `TOPBAR_MT_editor_menus` class that draws a placeholder “Maya Menu Bar” and a set‑menu operator.
+  * Registers these classes and overrides the original top‑bar draw for the test run.
+- Added `maya_skin/config/menusets.json` with a stub “File” menu.
+- Created `tests/test_menus.py` (no `pytest` dependency) with two assertions verifying registration and that the `menu_set` operator sets a window manager property correctly.
+- Updated `tests/test_menus.py` to comment out the now‑unneeded `pytest` import.
+
+### Result
+Running `./run_tests.sh menus` loads the module, executes the tests, and reports:
+
+```
+LOADED: ['maya_skin.menus']
+RUN test_menus.py
+SMOKE OK
+```
+
+The add‑on now appears in `LOADED:` and passes its smoke tests.

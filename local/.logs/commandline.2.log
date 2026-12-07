@@ -1,0 +1,3 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+[claude-code:unrecognized_model] {"model":"local-coder","query_source":"sdk"}
+{"file_path":"maya_skin/commandline.py","old_string":"    if not hasattr(bpy.ops, \"mayaskin\"):\n        bpy.ops.mayaskin = type(\"_MayaskinOps\", (), {})()\n\n    bpy.ops.mayaskin.run_command = MAYASKIN_OT_run_command.bl_idname\n    bpy.ops.mayaskin.script_editor = MAYASKIN_OT_script_editor.bl_idname","new_string":"    # No direct bpy.ops assignments; operators exposed via register_class", "replace_all":false}

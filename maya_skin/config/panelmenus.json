@@ -1,0 +1,684 @@
+{
+ "menus": {
+  "View": [
+   {
+    "label": "Select Camera",
+    "op": "object.select_camera"
+   },
+   {
+    "label": "Look Through Selected",
+    "op": "view3d.object_as_camera"
+   },
+   {
+    "label": "Camera Settings",
+    "submenu": [
+     {
+      "label": "Look Through Camera (Camera View)",
+      "op": "view3d.view_camera"
+     },
+     {
+      "label": "Toggle Perspective / Orthographic",
+      "op": "view3d.view_persportho"
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Focal Length",
+      "prop": "space_data.lens"
+     },
+     {
+      "label": "Near Clip Plane",
+      "prop": "space_data.clip_start"
+     },
+     {
+      "label": "Far Clip Plane",
+      "prop": "space_data.clip_end"
+     },
+     {
+      "label": "Lock Camera to View",
+      "prop": "space_data.lock_camera"
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Previous View",
+    "op": "mayaskin.view_history",
+    "props": {
+     "step": -1
+    }
+   },
+   {
+    "label": "Next View",
+    "op": "mayaskin.view_history",
+    "props": {
+     "step": 1
+    }
+   },
+   {
+    "label": "Default View",
+    "op": "mayaskin.view_home"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Look at Selection",
+    "op": "mayaskin.look_at_selection"
+   },
+   {
+    "label": "Frame All",
+    "op": "view3d.view_all"
+   },
+   {
+    "label": "Frame Selection",
+    "op": "view3d.view_selected"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Predefined Bookmarks",
+    "submenu": [
+     {
+      "label": "Perspective",
+      "op": "mayaskin.view_home"
+     },
+     {
+      "label": "Front",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "FRONT"
+      }
+     },
+     {
+      "label": "Back",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "BACK"
+      }
+     },
+     {
+      "label": "Side",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "RIGHT"
+      }
+     },
+     {
+      "label": "Left",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "LEFT"
+      }
+     },
+     {
+      "label": "Top",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "TOP"
+      }
+     },
+     {
+      "label": "Bottom",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "BOTTOM"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bookmarks",
+    "menu": "MAYASKIN_MT_bookmarks"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Camera Tools",
+    "submenu": [
+     {
+      "label": "Tumble",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "TUMBLE"
+      }
+     },
+     {
+      "label": "Track",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "TRACK"
+      }
+     },
+     {
+      "label": "Dolly",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "DOLLY"
+      }
+     },
+     {
+      "label": "Zoom",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "ZOOM"
+      }
+     },
+     {
+      "label": "2D Pan/Zoom",
+      "op": "mayaskin.pan_zoom_2d",
+      "props": {
+       "sticky": true
+      }
+     },
+     {
+      "label": "Roll",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "ROLL"
+      }
+     },
+     {
+      "label": "Azimuth Elevation",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "AZ_EL"
+      }
+     },
+     {
+      "label": "Yaw-Pitch",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "YAW_PITCH"
+      }
+     },
+     {
+      "label": "Fly",
+      "op": "view3d.fly"
+     },
+     {
+      "label": "Walk",
+      "op": "view3d.walk"
+     },
+     {
+      "label": "Orbit",
+      "op": "mayaskin.camera_tool",
+      "props": {
+       "kind": "ORBIT"
+      }
+     },
+     {
+      "separator": true
+     },
+     {
+      "label": "Dolly Toward",
+      "op": "view3d.zoom",
+      "props": {
+       "delta": 1
+      }
+     },
+     {
+      "label": "Dolly Away",
+      "op": "view3d.zoom",
+      "props": {
+       "delta": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "2D Pan/Zoom",
+    "op": "mayaskin.pan_zoom_2d",
+    "props": {
+     "sticky": true
+    }
+   },
+   {
+    "label": "Reset 2D Pan/Zoom",
+    "op": "mayaskin.pan_zoom_2d_reset"
+   }
+  ],
+  "Shading": [
+   {
+    "label": "Wireframe",
+    "prop": "space_data.shading.type",
+    "value": "WIREFRAME"
+   },
+   {
+    "label": "Smooth Shade All",
+    "prop": "space_data.shading.type",
+    "value": "SOLID"
+   },
+   {
+    "label": "Default Material / Textured",
+    "prop": "space_data.shading.type",
+    "value": "MATERIAL"
+   },
+   {
+    "label": "Rendered",
+    "prop": "space_data.shading.type",
+    "value": "RENDERED"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Wireframe on Shaded",
+    "prop": "space_data.overlay.show_wireframes"
+   },
+   {
+    "label": "X-Ray",
+    "prop": "space_data.shading.show_xray"
+   },
+   {
+    "label": "Backface Culling",
+    "prop": "space_data.shading.show_backface_culling"
+   },
+   {
+    "label": "Object Outline",
+    "prop": "space_data.shading.show_object_outline"
+   }
+  ],
+  "Lighting": [
+   {
+    "label": "Use Default Lighting",
+    "prop": "space_data.shading.light",
+    "value": "STUDIO"
+   },
+   {
+    "label": "Use Flat Lighting",
+    "prop": "space_data.shading.light",
+    "value": "FLAT"
+   },
+   {
+    "label": "Use MatCap Lighting",
+    "prop": "space_data.shading.light",
+    "value": "MATCAP"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Use All Lights",
+    "prop": "space_data.shading.use_scene_lights"
+   },
+   {
+    "label": "Use Scene World",
+    "prop": "space_data.shading.use_scene_world"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Shadows",
+    "prop": "space_data.shading.show_shadows"
+   },
+   {
+    "label": "Ambient Occlusion (Cavity)",
+    "prop": "space_data.shading.show_cavity"
+   },
+   {
+    "label": "Specular Highlights",
+    "prop": "space_data.shading.show_specular_highlight"
+   }
+  ],
+  "Show": [
+   {
+    "label": "Isolate Select",
+    "op": "view3d.localview"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Grid",
+    "prop": "space_data.overlay.show_floor"
+   },
+   {
+    "label": "Axes",
+    "prop": "space_data.overlay.show_axis_x"
+   },
+   {
+    "label": "Gizmos",
+    "prop": "space_data.show_gizmo"
+   },
+   {
+    "label": "Overlays",
+    "prop": "space_data.overlay.show_overlays"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Object Types",
+    "submenu": [
+     {
+      "label": "Polygons",
+      "prop": "space_data.show_object_viewport_mesh"
+     },
+     {
+      "label": "NURBS Curves",
+      "prop": "space_data.show_object_viewport_curve"
+     },
+     {
+      "label": "NURBS Surfaces",
+      "prop": "space_data.show_object_viewport_surf"
+     },
+     {
+      "label": "Lights",
+      "prop": "space_data.show_object_viewport_light"
+     },
+     {
+      "label": "Cameras",
+      "prop": "space_data.show_object_viewport_camera"
+     },
+     {
+      "label": "Joints",
+      "prop": "space_data.show_object_viewport_armature"
+     },
+     {
+      "label": "Deformers",
+      "prop": "space_data.show_object_viewport_lattice"
+     },
+     {
+      "label": "Locators",
+      "prop": "space_data.show_object_viewport_empty"
+     },
+     {
+      "label": "Fonts",
+      "prop": "space_data.show_object_viewport_font"
+     },
+     {
+      "label": "Volumes",
+      "prop": "space_data.show_object_viewport_volume"
+     }
+    ]
+   },
+   {
+    "label": "Heads Up Display",
+    "submenu": [
+     {
+      "label": "Poly Count",
+      "prop": "window_manager.mayaskin_hud_poly"
+     },
+     {
+      "label": "Object Details",
+      "prop": "window_manager.mayaskin_hud_object"
+     },
+     {
+      "label": "Focal Length",
+      "prop": "window_manager.mayaskin_hud_focal"
+     },
+     {
+      "label": "Current Frame",
+      "prop": "window_manager.mayaskin_hud_frame"
+     },
+     {
+      "label": "Frame Rate",
+      "prop": "window_manager.mayaskin_hud_fps"
+     },
+     {
+      "label": "Camera Names",
+      "prop": "window_manager.mayaskin_hud_camera"
+     },
+     {
+      "label": "View Axis",
+      "prop": "window_manager.mayaskin_hud_axis"
+     }
+    ]
+   }
+  ],
+  "Renderer": [
+   {
+    "label": "Viewport 2.0 (EEVEE)",
+    "prop": "scene.render.engine",
+    "value": "BLENDER_EEVEE"
+   },
+   {
+    "label": "Workbench",
+    "prop": "scene.render.engine",
+    "value": "BLENDER_WORKBENCH"
+   },
+   {
+    "label": "Cycles",
+    "prop": "scene.render.engine",
+    "value": "CYCLES"
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Render Current Frame",
+    "op": "render.render"
+   },
+   {
+    "label": "Render Settings",
+    "popover": "RENDER_PT_format"
+   }
+  ],
+  "Panels": [
+   {
+    "label": "Perspective",
+    "submenu": [
+     {
+      "label": "Perspective",
+      "prop": "space_data.region_3d.view_perspective",
+      "value": "PERSP"
+     },
+     {
+      "label": "Orthographic",
+      "prop": "space_data.region_3d.view_perspective",
+      "value": "ORTHO"
+     },
+     {
+      "separator": true
+     },
+     {
+      "cameras": true
+     }
+    ]
+   },
+   {
+    "label": "Orthographic",
+    "submenu": [
+     {
+      "label": "Front",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "FRONT"
+      }
+     },
+     {
+      "label": "Side",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "RIGHT"
+      }
+     },
+     {
+      "label": "Top",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "TOP"
+      }
+     },
+     {
+      "label": "Back",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "BACK"
+      }
+     },
+     {
+      "label": "Left",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "LEFT"
+      }
+     },
+     {
+      "label": "Bottom",
+      "op": "view3d.view_axis",
+      "props": {
+       "type": "BOTTOM"
+      }
+     }
+    ]
+   },
+   {
+    "separator": true
+   },
+   {
+    "label": "Layouts",
+    "submenu": [
+     {
+      "label": "Single Perspective View",
+      "op": "mayaskin.quick_layout",
+      "props": {
+       "kind": "single"
+      }
+     },
+     {
+      "label": "Four View",
+      "op": "mayaskin.quick_layout",
+      "props": {
+       "kind": "four"
+      }
+     },
+     {
+      "label": "Persp / Outliner",
+      "op": "mayaskin.quick_layout",
+      "props": {
+       "kind": "persp_outliner"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Toggle Outliner",
+    "op": "mayaskin.toggle_outliner"
+   }
+  ]
+ },
+ "toolbar": [
+  [
+   {
+    "label": "Select Camera",
+    "op": "object.select_camera",
+    "icon": "OUTLINER_OB_CAMERA"
+   },
+   {
+    "label": "Camera Attributes",
+    "op": "view3d.view_camera",
+    "icon": "CAMERA_DATA"
+   }
+  ],
+  [
+   {
+    "label": "Bookmarks",
+    "op": "mayaskin.bookmark_editor",
+    "icon": "BOOKMARKS"
+   },
+   {
+    "label": "2D Pan/Zoom",
+    "op": "mayaskin.pan_zoom_2d",
+    "props": {
+     "sticky": true
+    },
+    "icon": "VIEW_PAN"
+   }
+  ],
+  [
+   {
+    "label": "Grid",
+    "prop": "space_data.overlay.show_floor",
+    "icon": "GRID"
+   }
+  ],
+  [
+   {
+    "label": "Wireframe",
+    "prop": "space_data.shading.type",
+    "value": "WIREFRAME",
+    "icon": "SHADING_WIRE"
+   },
+   {
+    "label": "Smooth Shade All",
+    "prop": "space_data.shading.type",
+    "value": "SOLID",
+    "icon": "SHADING_SOLID"
+   },
+   {
+    "label": "Wireframe on Shaded",
+    "prop": "space_data.overlay.show_wireframes",
+    "icon": "MOD_WIREFRAME"
+   },
+   {
+    "label": "Textured",
+    "prop": "space_data.shading.type",
+    "value": "MATERIAL",
+    "icon": "SHADING_TEXTURE"
+   }
+  ],
+  [
+   {
+    "label": "Use All Lights",
+    "prop": "space_data.shading.use_scene_lights",
+    "icon": "LIGHT"
+   },
+   {
+    "label": "Shadows",
+    "prop": "space_data.shading.show_shadows",
+    "icon": "LIGHT_SUN"
+   }
+  ],
+  [
+   {
+    "label": "Ambient Occlusion",
+    "prop": "space_data.shading.show_cavity",
+    "icon": "SHADING_BBOX"
+   },
+   {
+    "label": "X-Ray",
+    "prop": "space_data.shading.show_xray",
+    "icon": "XRAY"
+   }
+  ],
+  [
+   {
+    "label": "Isolate Select",
+    "op": "view3d.localview",
+    "icon": "RESTRICT_VIEW_OFF"
+   }
+  ],
+  [
+   {
+    "label": "Frame All",
+    "op": "view3d.view_all",
+    "icon": "VIEWZOOM"
+   },
+   {
+    "label": "Frame Selection",
+    "op": "view3d.view_selected",
+    "icon": "ZOOM_SELECTED"
+   },
+   {
+    "label": "Perspective / Orthographic",
+    "op": "view3d.view_persportho",
+    "icon": "VIEW_PERSPECTIVE"
+   }
+  ],
+  [
+   {
+    "label": "Overlays",
+    "prop": "space_data.overlay.show_overlays",
+    "icon": "OVERLAY"
+   }
+  ]
+ ]
+}

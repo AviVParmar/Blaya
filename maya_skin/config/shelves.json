@@ -1,0 +1,841 @@
+{
+ "Poly Modeling": [
+  {
+   "label": "Cube",
+   "icon": "MESH_CUBE",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "CUBE"
+   }
+  },
+  {
+   "label": "Sphere",
+   "icon": "MESH_UVSPHERE",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "SPHERE"
+   }
+  },
+  {
+   "label": "Cylinder",
+   "icon": "MESH_CYLINDER",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "CYLINDER"
+   }
+  },
+  {
+   "label": "Cone",
+   "icon": "MESH_CONE",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "CONE"
+   }
+  },
+  {
+   "label": "Plane",
+   "icon": "MESH_PLANE",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "PLANE"
+   }
+  },
+  {
+   "label": "Torus",
+   "icon": "MESH_TORUS",
+   "op": "mayaskin.create_primitive",
+   "props": {
+    "kind": "TORUS"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Extrude",
+   "icon": "ORIENTATION_NORMAL",
+   "op": "mayaskin.poly_extrude",
+   "props": {}
+  },
+  {
+   "label": "Bevel",
+   "icon": "MOD_BEVEL",
+   "op": "mayaskin.poly_bevel",
+   "props": {}
+  },
+  {
+   "label": "Bridge Edge Loops",
+   "icon": "SNAP_EDGE",
+   "op": "mayaskin.poly_bridge",
+   "props": {}
+  },
+  {
+   "label": "Multi-Cut",
+   "icon": "SCULPTMODE_HLT",
+   "op": "mesh.knife_tool",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Combine",
+   "icon": "SNAP_VOLUME",
+   "op": "object.join",
+   "props": {}
+  },
+  {
+   "label": "Separate",
+   "icon": "UNLINKED",
+   "op": "mesh.separate",
+   "props": {
+    "type": "SELECTED"
+   }
+  },
+  {
+   "label": "Smooth",
+   "icon": "MOD_SMOOTH",
+   "op": "object.shade_smooth",
+   "props": {}
+  },
+  {
+   "label": "Mirror",
+   "icon": "MOD_MIRROR",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "MIRROR"
+   }
+  }
+ ],
+ "Curves/Surfaces": [
+  {
+   "label": "Bezier Curve",
+   "icon": "CURVE_BEZCURVE",
+   "op": "curve.primitive_bezier_curve_add",
+   "props": {}
+  },
+  {
+   "label": "Bezier Circle",
+   "icon": "CURVE_BEZCIRCLE",
+   "op": "curve.primitive_bezier_circle_add",
+   "props": {}
+  },
+  {
+   "label": "NURBS Curve",
+   "icon": "CURVE_NCURVE",
+   "op": "curve.primitive_nurbs_curve_add",
+   "props": {}
+  },
+  {
+   "label": "NURBS Circle",
+   "icon": "CURVE_NCIRCLE",
+   "op": "curve.primitive_nurbs_circle_add",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "NURBS Surface",
+   "icon": "SURFACE_NSURFACE",
+   "op": "surface.primitive_nurbs_surface_surface_add",
+   "props": {}
+  },
+  {
+   "label": "NURBS Sphere",
+   "icon": "SURFACE_NSPHERE",
+   "op": "surface.primitive_nurbs_surface_sphere_add",
+   "props": {}
+  },
+  {
+   "label": "NURBS Cylinder",
+   "icon": "SURFACE_NCYLINDER",
+   "op": "surface.primitive_nurbs_surface_cylinder_add",
+   "props": {}
+  },
+  {
+   "label": "NURBS Torus",
+   "icon": "SURFACE_NTORUS",
+   "op": "surface.primitive_nurbs_surface_torus_add",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Text",
+   "icon": "FONT_DATA",
+   "op": "object.text_add",
+   "props": {}
+  },
+  {
+   "label": "Convert to Mesh",
+   "icon": "OUTLINER_OB_MESH",
+   "op": "object.convert",
+   "props": {
+    "target": "MESH"
+   }
+  }
+ ],
+ "Sculpting": [
+  {
+   "label": "Sculpt Mode",
+   "icon": "SCULPTMODE_HLT",
+   "op": "object.mode_set",
+   "props": {
+    "mode": "SCULPT"
+   }
+  },
+  {
+   "label": "Object Mode",
+   "icon": "OBJECT_DATAMODE",
+   "op": "object.mode_set",
+   "props": {
+    "mode": "OBJECT"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Sculpt",
+   "icon_text": "Sc",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Sculpt"
+   }
+  },
+  {
+   "label": "Smooth",
+   "icon_text": "Sm",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Smooth"
+   }
+  },
+  {
+   "label": "Relax",
+   "icon_text": "Rx",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Relax"
+   }
+  },
+  {
+   "label": "Grab",
+   "icon_text": "Gr",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Grab"
+   }
+  },
+  {
+   "label": "Pinch",
+   "icon_text": "Pn",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Pinch"
+   }
+  },
+  {
+   "label": "Flatten",
+   "icon_text": "Fl",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Flatten"
+   }
+  },
+  {
+   "label": "Foamy",
+   "icon_text": "Fo",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Foamy"
+   }
+  },
+  {
+   "label": "Spray",
+   "icon_text": "Sp",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Spray"
+   }
+  },
+  {
+   "label": "Repeat",
+   "icon_text": "Rp",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Repeat"
+   }
+  },
+  {
+   "label": "Imprint",
+   "icon_text": "Im",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Imprint"
+   }
+  },
+  {
+   "label": "Wax",
+   "icon_text": "Wx",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Wax"
+   }
+  },
+  {
+   "label": "Scrape",
+   "icon_text": "Sr",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Scrape"
+   }
+  },
+  {
+   "label": "Fill",
+   "icon_text": "Fi",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Fill"
+   }
+  },
+  {
+   "label": "Knife",
+   "icon_text": "Kn",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Knife"
+   }
+  },
+  {
+   "label": "Smear",
+   "icon_text": "Se",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Smear"
+   }
+  },
+  {
+   "label": "Bulge",
+   "icon_text": "Bu",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Bulge"
+   }
+  },
+  {
+   "label": "Amplify",
+   "icon_text": "Am",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Amplify"
+   }
+  },
+  {
+   "label": "Freeze",
+   "icon_text": "Fz",
+   "op": "mayaskin.sculpt_brush",
+   "props": {
+    "tool": "Freeze"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Subdivide",
+   "icon": "MOD_SUBSURF",
+   "op": "object.subdivision_set",
+   "props": {
+    "level": 2
+   }
+  },
+  {
+   "label": "Voxel Remesh",
+   "icon": "MOD_REMESH",
+   "op": "object.voxel_remesh",
+   "props": {}
+  },
+  {
+   "label": "Quad Remesh",
+   "icon": "MOD_REMESH",
+   "op": "object.quadriflow_remesh",
+   "props": {}
+  },
+  {
+   "label": "Dyntopo",
+   "icon": "MOD_DYNAMICPAINT",
+   "op": "sculpt.dynamic_topology_toggle",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Mask Clear",
+   "icon": "MOD_MASK",
+   "op": "paint.mask_flood_fill",
+   "props": {
+    "mode": "VALUE",
+    "value": 0.0
+   }
+  },
+  {
+   "label": "Mask Invert",
+   "icon": "INVERSESQUARECURVE",
+   "op": "paint.mask_flood_fill",
+   "props": {
+    "mode": "INVERT"
+   }
+  },
+  {
+   "label": "Face Sets",
+   "icon": "FACESEL",
+   "op": "sculpt.face_sets_create",
+   "props": {}
+  },
+  {
+   "label": "Symmetrize",
+   "icon": "MOD_MIRROR",
+   "op": "sculpt.symmetrize",
+   "props": {}
+  }
+ ],
+ "UV Editing": [
+  {
+   "label": "Unwrap",
+   "icon": "UV",
+   "op": "uv.unwrap",
+   "props": {}
+  },
+  {
+   "label": "Smart UV Project",
+   "icon": "UV_DATA",
+   "op": "uv.smart_project",
+   "props": {}
+  },
+  {
+   "label": "Cube Projection",
+   "icon": "MESH_CUBE",
+   "op": "uv.cube_project",
+   "props": {}
+  },
+  {
+   "label": "Cylinder Projection",
+   "icon": "MESH_CYLINDER",
+   "op": "uv.cylinder_project",
+   "props": {}
+  },
+  {
+   "label": "Sphere Projection",
+   "icon": "MESH_UVSPHERE",
+   "op": "uv.sphere_project",
+   "props": {}
+  },
+  {
+   "label": "Project From View",
+   "icon": "VIEW3D",
+   "op": "uv.project_from_view",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Mark Seam",
+   "icon": "EDGESEL",
+   "op": "mesh.mark_seam",
+   "props": {}
+  },
+  {
+   "label": "Clear Seam",
+   "icon": "X",
+   "op": "mesh.mark_seam",
+   "props": {
+    "clear": true
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Pack Islands",
+   "icon": "PACKAGE",
+   "op": "uv.pack_islands",
+   "props": {}
+  },
+  {
+   "label": "Reset UVs",
+   "icon": "LOOP_BACK",
+   "op": "uv.reset",
+   "props": {}
+  }
+ ],
+ "Rigging": [
+  {
+   "label": "Joint Tool",
+   "icon": "OUTLINER_OB_ARMATURE",
+   "op": "mayaskin.joint_tool",
+   "props": {}
+  },
+  {
+   "label": "Pose Mode",
+   "icon": "POSE_HLT",
+   "op": "object.mode_set",
+   "props": {
+    "mode": "POSE"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Bind Skin",
+   "icon": "MOD_ARMATURE",
+   "op": "mayaskin.bind_skin",
+   "props": {}
+  },
+  {
+   "label": "Parent",
+   "icon": "LINKED",
+   "op": "object.parent_set",
+   "props": {
+    "type": "OBJECT"
+   }
+  },
+  {
+   "label": "Clear Parent",
+   "icon": "UNLINKED",
+   "op": "object.parent_clear",
+   "props": {
+    "type": "CLEAR"
+   }
+  },
+  {
+   "label": "Empty (Locator)",
+   "icon": "EMPTY_AXIS",
+   "op": "object.empty_add",
+   "props": {
+    "type": "PLAIN_AXES"
+   }
+  },
+  {
+   "label": "Add Lattice",
+   "icon": "LATTICE_DATA",
+   "op": "object.add",
+   "props": {
+    "type": "LATTICE"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Paint Weights",
+   "icon": "WPAINT_HLT",
+   "op": "mayaskin.paint_weights",
+   "props": {}
+  },
+  {
+   "label": "IK Handle",
+   "icon": "CON_KINEMATIC",
+   "op": "mayaskin.ik_handle",
+   "props": {}
+  },
+  {
+   "label": "Point Constraint",
+   "icon": "CONSTRAINT",
+   "op": "object.constraint_add_with_targets",
+   "props": {
+    "type": "COPY_LOCATION"
+   }
+  },
+  {
+   "label": "Orient Constraint",
+   "icon": "CONSTRAINT",
+   "op": "object.constraint_add_with_targets",
+   "props": {
+    "type": "COPY_ROTATION"
+   }
+  },
+  {
+   "label": "Parent Constraint",
+   "icon": "LINKED",
+   "op": "object.constraint_add_with_targets",
+   "props": {
+    "type": "CHILD_OF"
+   }
+  },
+  {
+   "label": "Group",
+   "icon": "OUTLINER_COLLECTION",
+   "op": "object.move_to_collection",
+   "props": {
+    "is_new": true
+   }
+  }
+ ],
+ "Animation": [
+  {
+   "label": "Key Location",
+   "icon": "KEY_HLT",
+   "op": "anim.keyframe_insert_by_name",
+   "props": {
+    "type": "Location"
+   }
+  },
+  {
+   "label": "Key Rotation",
+   "icon": "KEY_HLT",
+   "op": "anim.keyframe_insert_by_name",
+   "props": {
+    "type": "Rotation"
+   }
+  },
+  {
+   "label": "Key Scale",
+   "icon": "KEY_HLT",
+   "op": "anim.keyframe_insert_by_name",
+   "props": {
+    "type": "Scaling"
+   }
+  },
+  {
+   "label": "Clear Keyframes",
+   "icon": "KEY_DEHLT",
+   "op": "anim.keyframe_clear_v3d",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Play",
+   "icon": "PLAY",
+   "op": "screen.animation_play",
+   "props": {}
+  },
+  {
+   "label": "First Frame",
+   "icon": "REW",
+   "op": "screen.frame_jump",
+   "props": {
+    "end": false
+   }
+  },
+  {
+   "label": "Last Frame",
+   "icon": "FF",
+   "op": "screen.frame_jump",
+   "props": {
+    "end": true
+   }
+  },
+  {
+   "label": "Next Key",
+   "icon": "NEXT_KEYFRAME",
+   "op": "screen.keyframe_jump",
+   "props": {
+    "next": true
+   }
+  },
+  {
+   "label": "Previous Key",
+   "icon": "PREV_KEYFRAME",
+   "op": "screen.keyframe_jump",
+   "props": {
+    "next": false
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Auto Key",
+   "icon": "RECORD_ON",
+   "op": "anim.keyframe_insert",
+   "props": {}
+  },
+  {
+   "label": "Bake Action",
+   "icon": "ACTION",
+   "op": "nla.bake",
+   "props": {}
+  }
+ ],
+ "Rendering": [
+  {
+   "label": "Render Image",
+   "icon": "RENDER_STILL",
+   "op": "render.render",
+   "props": {}
+  },
+  {
+   "label": "Render Animation",
+   "icon": "RENDER_ANIMATION",
+   "op": "render.render",
+   "props": {
+    "animation": true
+   }
+  },
+  {
+   "label": "Viewport Render",
+   "icon": "RESTRICT_RENDER_OFF",
+   "op": "render.opengl",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Point Light",
+   "icon": "LIGHT_POINT",
+   "op": "object.light_add",
+   "props": {
+    "type": "POINT"
+   }
+  },
+  {
+   "label": "Sun Light",
+   "icon": "LIGHT_SUN",
+   "op": "object.light_add",
+   "props": {
+    "type": "SUN"
+   }
+  },
+  {
+   "label": "Spot Light",
+   "icon": "LIGHT_SPOT",
+   "op": "object.light_add",
+   "props": {
+    "type": "SPOT"
+   }
+  },
+  {
+   "label": "Area Light",
+   "icon": "LIGHT_AREA",
+   "op": "object.light_add",
+   "props": {
+    "type": "AREA"
+   }
+  },
+  {
+   "label": "Camera",
+   "icon": "CAMERA_DATA",
+   "op": "object.camera_add",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "New Material",
+   "icon": "MATERIAL",
+   "op": "material.new",
+   "props": {}
+  },
+  {
+   "label": "Camera to View",
+   "icon": "VIEW_CAMERA",
+   "op": "view3d.camera_to_view",
+   "props": {}
+  }
+ ],
+ "FX": [
+  {
+   "label": "Add Fluid",
+   "icon": "MOD_FLUIDSIM",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "FLUID"
+   }
+  },
+  {
+   "label": "Add Cloth",
+   "icon": "MOD_CLOTH",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "CLOTH"
+   }
+  },
+  {
+   "label": "Add Particles",
+   "icon": "PARTICLES",
+   "op": "object.particle_system_add",
+   "props": {}
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Rigid Body",
+   "icon": "RIGID_BODY",
+   "op": "rigidbody.object_add",
+   "props": {}
+  },
+  {
+   "label": "Soft Body",
+   "icon": "MOD_SOFT",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "SOFT_BODY"
+   }
+  },
+  {
+   "label": "Collision",
+   "icon": "MOD_PHYSICS",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "COLLISION"
+   }
+  },
+  {
+   "separator": true
+  },
+  {
+   "label": "Force Field",
+   "icon": "FORCE_FORCE",
+   "op": "object.effector_add",
+   "props": {
+    "type": "FORCE"
+   }
+  },
+  {
+   "label": "Smoke",
+   "icon": "MOD_FLUID",
+   "op": "object.quick_smoke",
+   "props": {}
+  },
+  {
+   "label": "Explode",
+   "icon": "MOD_EXPLODE",
+   "op": "object.modifier_add",
+   "props": {
+    "type": "EXPLODE"
+   }
+  },
+  {
+   "label": "Bake Physics",
+   "icon": "PHYSICS",
+   "op": "ptcache.bake_all",
+   "props": {
+    "bake": true
+   }
+  }
+ ],
+ "Custom": [
+  {
+   "label": "Print Selected",
+   "icon": "CONSOLE",
+   "python": "print([o.name for o in bpy.context.selected_objects])"
+  },
+  {
+   "label": "MEL Hello",
+   "icon_text": "MEL",
+   "tip": "Text-label button (icon_text)",
+   "python": "print('hello from a text-label shelf button')"
+  }
+ ]
+}

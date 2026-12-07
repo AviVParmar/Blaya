@@ -1,0 +1,3 @@
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+[claude-code:unrecognized_model] {"model":"local-coder","query_source":"sdk"}
+{"file_path":"/Users/aviparmar/Documents/Claude code/Maya Blender/maya_skin/config","limit":200}
