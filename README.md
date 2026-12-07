@@ -5,7 +5,7 @@
 ### Use Blender the way you use Maya.
 
 Maya's menus, shelves, Channel Box, Hotbox, marking menus, hotkeys and modelling tools,<br>
-running on Blender.
+running on Blender. A weekend project.
 
 <br>
 
@@ -181,7 +181,7 @@ Maya node names, a material swatch browser, and right-click <i>Assign New Materi
 
 ## 💬 Feature requests and bugs
 
-Missing a Maya feature you use every day? Found something broken? **Tell us.**
+Missing a Maya feature you use every day? Found something broken? **Let me know.** This is a one-person weekend project, so I can't promise to build everything, but requests help me decide what to work on next.
 
 <div align="center">
 
