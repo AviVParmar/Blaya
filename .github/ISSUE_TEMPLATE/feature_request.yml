@@ -1,0 +1,49 @@
+name: Feature request
+description: Ask for a Maya feature or behaviour that Maya Skin is missing or gets wrong.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A few lines is plenty. Screenshots or a short clip of how Maya does it help a lot.
+  - type: input
+    id: feature
+    attributes:
+      label: What Maya feature or habit?
+      placeholder: e.g. Ctrl+G to group, the Hypergraph, tear-off menus
+    validations:
+      required: true
+  - type: textarea
+    id: maya
+    attributes:
+      label: How does it work in Maya?
+      description: Where it lives (menu, hotkey, shelf) and what happens when you use it.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens in Maya Skin right now?
+      placeholder: Missing, wrong hotkey, behaves differently...
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Interface / menus / shelves
+        - Hotkeys / marking menus
+        - Modelling
+        - UVs
+        - Animation
+        - Rigging
+        - Materials / rendering
+        - Other
+  - type: dropdown
+    id: importance
+    attributes:
+      label: How much does it get in your way?
+      options:
+        - Nice to have
+        - I miss it often
+        - It stops me using Maya Skin
