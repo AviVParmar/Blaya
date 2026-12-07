@@ -405,6 +405,29 @@ class MAYASKIN_OT_reset_transform(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class MAYASKIN_OT_report_issue(bpy.types.Operator):
+    """Open a pre-filled GitHub feature request or bug report for Maya Skin in your browser"""
+    bl_idname = "mayaskin.report_issue"
+    bl_label = "Request a Feature / Report a Bug"
+    kind: EnumProperty(items=[('FEATURE', "Feature", ""), ('BUG', "Bug", "")], default='FEATURE')
+
+    def execute(self, context):
+        import platform
+        from urllib.parse import urlencode
+        from . import bl_info
+        repo = load_config("links.json").get("repo", "").rstrip("/")
+        if not repo:
+            self.report({'WARNING'}, "Set your GitHub repo URL in maya_skin/config/links.json")
+            return {'CANCELLED'}
+        ver = "Blender %s, Maya Skin %s, %s" % (bpy.app.version_string, ".".join(map(str, bl_info["version"])),
+                                                platform.platform(terse=True))
+        q = {"template": "feature_request.yml" if self.kind == 'FEATURE' else "bug_report.yml"}
+        if self.kind == 'BUG':
+            q["versions"] = ver  # issue forms pre-fill fields from query params by field id
+        bpy.ops.wm.url_open(url=repo + "/issues/new?" + urlencode(q))
+        return {'FINISHED'}
+
+
 class MAYASKIN_MT_menu_sets(bpy.types.Menu):
     bl_label = "Menu Set"
 
@@ -423,7 +446,7 @@ def register():
             _make_menu([sname, name], name, items)
     _classes.extend([MAYASKIN_OT_menu_set, MAYASKIN_OT_menu_run, MAYASKIN_OT_option_box, MAYASKIN_MT_menu_sets,
                      MAYASKIN_OT_visibility, MAYASKIN_OT_object_display, MAYASKIN_OT_wire_color, MAYASKIN_OT_frame_views,
-                     MAYASKIN_OT_match_transform, MAYASKIN_OT_reset_transform])
+                     MAYASKIN_OT_match_transform, MAYASKIN_OT_reset_transform, MAYASKIN_OT_report_issue])
     for c in _classes:
         bpy.utils.register_class(c)
     bpy.types.WindowManager.mayaskin_menu_set = StringProperty(default="Modeling")

@@ -1488,6 +1488,23 @@
     }
    },
    {
+    "heading": "Maya Skin"
+   },
+   {
+    "label": "Request a Feature…",
+    "op": "mayaskin.report_issue",
+    "props": {
+     "kind": "FEATURE"
+    }
+   },
+   {
+    "label": "Report a Bug…",
+    "op": "mayaskin.report_issue",
+    "props": {
+     "kind": "BUG"
+    }
+   },
+   {
     "label": "About",
     "op": "wm.splash_about"
    }
