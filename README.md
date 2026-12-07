@@ -17,7 +17,7 @@ running on Blender.
 
 <br>
 
-<img src="docs/images/hero.jpg" alt="Blender running Maya Skin: Maya menu bar, shelf, Channel Box, Layer Editor, Time Slider and HUD" width="100%">
+<img src="docs/images/hotbox.jpg" alt="Blender running Maya Skin with the Hotbox open over a scene: Maya menu bar, shelf, Channel Box and Layer Editor" width="100%">
 
 </div>
 
@@ -73,7 +73,7 @@ For development, `./install.sh` (macOS / Linux) links the add-on straight from y
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/images/hotbox.jpg" alt="Hotbox"><br>
+<img src="docs/images/hotbox-crop.jpg" alt="Hotbox"><br>
 <h3>Hotbox</h3>
 Hold <kbd>Space</kbd> for every menu under your cursor. Tap <kbd>Space</kbd> over a panel to maximise it, and tap again for four views.
 </td>
