@@ -133,6 +133,72 @@ def _rect(x0, y0, x1, y1, color):
     _shader.uniform_float('color', color)
     batch.draw(_shader)
 
+_maxed = {}  # area pointer -> (corner of the maximised panel, saved persp view)
+
+
+def _get_view(d):
+    return (d.view_perspective, d.view_rotation.copy(), d.view_location.copy(), d.view_distance, d.is_orthographic_side_view)
+
+
+def _set_view(d, v):
+    d.view_perspective, d.view_rotation, d.view_location, d.view_distance = v[:4]
+    d.is_orthographic_side_view = v[4]
+
+
+def _quads(area):
+    """Four-view panels keyed by corner: Blender's quad layout is Maya's (TL top, TR persp, BL front, BR side)."""
+    q = [r for r in area.regions if r.type == 'WINDOW' and r.alignment == 'QUAD_SPLIT']
+    if len(q) != 4:
+        return {}
+    xs, ys = [r.x for r in q], [r.y for r in q]
+    mx, my = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    return {("T" if r.y >= my else "B") + ("R" if r.x >= mx else "L"): r for r in q}
+
+
+def _tap_panel(context, event):
+    """Maya Space tap: in four-view, maximise the panel under the mouse keeping its view; tap again restores
+    the same four views in the same places (panels are never shuffled)."""
+    area = context.area
+    key = area.as_pointer()
+    quads = _quads(area)
+    if quads:  # four-view -> maximise hovered panel
+        corner, hit = next(((c, r) for c, r in quads.items()
+                            if r.x <= event.mouse_x < r.x + r.width and r.y <= event.mouse_y < r.y + r.height),
+                           ("TR", quads["TR"]))
+        view, persp = _get_view(hit.data), _get_view(quads["TR"].data)
+        with context.temp_override(area=area, region=hit):
+            bpy.ops.screen.region_quadview()
+        _set_view(area.spaces.active.region_3d, view)
+        _maxed[key] = (corner, persp)
+    else:  # single view -> back to the same four-view
+        corner, persp = _maxed.pop(key, ("TR", None))
+        main = area.spaces.active.region_3d
+        current = _get_view(main)
+        if corner != "TR" and persp:
+            _set_view(main, persp)  # Blender rebuilds the persp (TR) panel from the main view
+        bpy.ops.screen.region_quadview()
+        if corner != "TR":
+            tries = [0]
+
+            def restore():
+                # the four panels only get their layout after a redraw; retry until they exist
+                try:
+                    q = _quads(area)
+                except ReferenceError:
+                    return None
+                if len(q) < 4:
+                    tries[0] += 1
+                    return 0.05 if tries[0] < 40 else None
+                d = q[corner].data  # keep pans/zooms made while that ortho panel was maximised
+                d.view_location, d.view_distance = current[2], current[3]
+                if persp:
+                    _set_view(q["TR"].data, persp)
+                area.tag_redraw()
+                return None
+            bpy.app.timers.register(restore, first_interval=0.0)
+    area.tag_redraw()
+
+
 class MAYASKIN_OT_hotbox(bpy.types.Operator):
     """Maya-style hotbox operator."""
     bl_idname = "mayaskin.hotbox"
@@ -262,7 +328,7 @@ class MAYASKIN_OT_hotbox(bpy.types.Operator):
         elif event.type == 'SPACE' and event.value == 'RELEASE':
             self._end(context)
             if not self.shown:
-                bpy.ops.screen.region_quadview()
+                _tap_panel(context, event)
             return {'FINISHED'}
 
         # Escape key
