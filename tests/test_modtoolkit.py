@@ -205,3 +205,107 @@ bm.free()
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.mayaskin.make_live()  # nothing selected: clears
 assert bpy.context.scene.mayaskin_live == "" and not sph.hide_select
+
+# ---- Insert Edge Loop: equal distance, multiple, smoothing angle, partial, dashes ----
+import math
+wm = bpy.context.window_manager
+assert wm.mayaskin_il_mode == 'RELATIVE' and wm.mayaskin_il_auto and wm.mayaskin_il_angle == 180.0
+d = mt.dashes([V((0, 0, 0)), V((10, 0, 0))], 1.0)
+assert len(d) == 10 and abs(d[0].x) < 1e-5 and abs(d[1].x - 1) < 1e-5 and abs(d[2].x - 2) < 1e-5 and abs(d[-1].x - 9) < 1e-5, d
+
+def _taper():
+    """8-sided cylinder, 2 high, with the top ring scaled / lifted unevenly so the vertical ring edges all differ in length."""
+    if bpy.context.object:
+        bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, depth=2.0, radius=1.0)
+    bpy.ops.object.mode_set(mode='EDIT')
+    b = _bm.from_edit_mesh(bpy.context.object.data)
+    b.verts.ensure_lookup_table()
+    for v in b.verts:
+        if v.co.z > 0:
+            ang = math.atan2(v.co.y, v.co.x)
+            v.co.x *= 0.5 + 0.1 * math.cos(ang)
+            v.co.y *= 0.5 + 0.1 * math.cos(ang)
+            v.co.z += 0.3 * math.sin(2 * ang)
+    _bm.update_edit_mesh(bpy.context.object.data)
+    b.edges.ensure_lookup_table()
+    for g in (*b.faces, *b.edges, *b.verts):
+        g.select_set(False)
+    return b
+def _vert_edge(b):
+    return next(e for e in b.edges if abs(e.verts[0].co.x - e.verts[1].co.x) < 0.3 and abs(e.verts[0].co.z - e.verts[1].co.z) > 1.0)
+def _ctx():
+    return bpy.context
+def _cut_stub(edge, cuts):  # headless stand-in for the viewport-only loopcut_slide: split every ring edge at its middle, join across the faces
+    lst, closed, k = mt.ring_edges(edge)
+    faces = [next(f for f in lst[a][0].link_faces if f in lst[(a + 1) % len(lst)][0].link_faces) for a in range(len(lst) if closed else len(lst) - 1)]
+    new = [_bm.utils.edge_split(e, s, 0.5)[1] for e, s in lst]
+    for i, f in enumerate(faces):
+        _bm.utils.face_split(f, new[i], new[(i + 1) % len(new)])
+    bpy.ops.mesh.select_all(action='DESELECT')
+    for v in new:
+        v.select_set(True)
+mt._cut = _cut_stub
+for t in (0.25, 0.8):
+    b = _taper()
+    e = _vert_edge(b)
+    lst, closed, k = mt.ring_edges(e)
+    assert closed and len(lst) == 8
+    lens = sorted(round(x.calc_length(), 3) for x, _ in lst)
+    assert lens[-1] - lens[0] > 0.3, lens  # the ring edges really differ
+    ref = min(t, 1 - t) * e.calc_length()
+    pts, _ = mt.ring_points(e, t, 'EQUAL')
+    for (x, s), p in zip(lst, pts):  # preview: constant distance from the nearer end
+        near = s.co if t <= 0.5 else x.other_vert(s).co
+        assert abs((p - near).length - ref) < 1e-3
+    idx = e.index
+    mt.insert_loop(bpy.context, e, t, 1, False, 'EQUAL', 180.0)
+    b = _bm.from_edit_mesh(bpy.context.object.data)
+    new = [v for v in b.verts if v.select]
+    assert len(new) == 8 and len(b.verts) == 24, (len(new), len(b.verts))
+    # every new vertex: same distance from the nearer side's vertex on its ring edge
+    for v in new:
+        nb = [o.other_vert(v) for o in v.link_edges if o.other_vert(v) not in new]
+        da = min(nb, key=lambda w: w.co.z)  # (bottom neighbours are the aligned start side only for t <= .5)
+        dist = (v.co - (min(nb, key=lambda w: w.co.z) if t <= 0.5 else max(nb, key=lambda w: w.co.z)).co).length
+        assert abs(dist - ref) < 1e-3, (t, dist, ref)
+# multiple: preview loops evenly spaced along every ring edge
+b = _taper()
+e = _vert_edge(b)
+for n in (2, 3):
+    ps = [mt.ring_points(e, i / (n + 1))[0] for i in range(1, n + 1)]
+    for r in range(8):
+        zs = [(p[r] - e.verts[0].co if False else p[r]) for p in ps]
+        gaps = [(zs[i + 1] - zs[i]).length for i in range(n - 1)]
+        assert max(gaps) - min(gaps) < 1e-5
+# smoothing angle: a cube's loop sits on 90 degree faces -> hard below 90, soft above
+for ang, hard in ((45.0, True), (120.0, False)):
+    b = _cube_edit(lambda b: None)
+    b.edges.ensure_lookup_table()
+    mt.insert_loop(bpy.context, b.edges[0], 0.5, 1, False, 'RELATIVE', ang)
+    b = _bm.from_edit_mesh(bpy.context.object.data)
+    loop = [e for e in b.edges if all(v.select for v in e.verts)]
+    assert len(loop) == 4
+    assert all((not e.smooth) == hard for e in loop if len(e.link_faces) == 2 and abs(e.calc_face_angle(0) - math.pi / 2) < 1e-3), ang
+# partial: only between two edges of a 6x1 strip
+bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.object.select_all(action='DESELECT')
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=6, y_subdivisions=7, size=2.0)  # 6 x 7 quads
+bpy.ops.object.mode_set(mode='EDIT')
+b = _bm.from_edit_mesh(bpy.context.object.data)
+b.edges.ensure_lookup_table()
+ys = sorted({round(v.co.y, 4) for v in b.verts})
+col = lambda x: [e for e in b.edges if all(abs(v.co.x - x) < 1e-4 for v in e.verts)]
+xs = sorted({round(v.co.x, 4) for v in b.verts})
+rowedge = lambda yv, i: next(e for e in b.edges if all(abs(v.co.y - yv) < 1e-4 for v in e.verts) and abs(sum(v.co.x for v in e.verts) / 2 - (xs[i] + xs[i + 1]) / 2) < 1e-4)
+e0, e1 = rowedge(ys[1], 0), rowedge(ys[4], 0)  # horizontal edges of column 0: one ring of 7 edges
+n0 = len(b.verts)
+assert mt.insert_partial(bpy.context, e0, e1, 0.5)
+b = _bm.from_edit_mesh(bpy.context.object.data)
+assert len(b.verts) == n0 + 4, len(b.verts) - n0  # edges 1..4 of the ring (4 cuts), not all 7
+assert sorted(round(v.co.y, 3) for v in b.verts if v.select) == sorted(round(ys[i], 3) for i in range(1, 5))
+assert all(abs(v.co.x - (xs[0] + xs[1]) / 2) < 1e-4 for v in b.verts if v.select)
+b.faces.ensure_lookup_table()
+assert sorted(len(f.verts) for f in b.faces if len(f.verts) != 4) == [5, 5]
+bpy.ops.object.mode_set(mode='OBJECT')

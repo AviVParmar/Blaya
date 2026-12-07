@@ -14,7 +14,7 @@
   "builtin.extrude_region": "Extrude Tool: Drag the manipulator to extrude the selected components.",
   "builtin.inset_faces": "Inset Faces: Drag to inset the selected faces.",
   "builtin.bevel": "Bevel: Drag to bevel the selected edges or vertices.",
-  "builtin.loop_cut": "Insert Edge Loop Tool: Hover an edge and click to insert an edge loop.",
+  "builtin.loop_cut": "Insert Edge Loop Tool: Click and drag on an edge to insert a loop. Hover to preview.",
   "builtin.knife": "Cut Faces Tool: Click to cut across faces.",
   "builtin.poly_build": "Create Polygon Tool: Click to add vertices and build faces."
  },

@@ -140,19 +140,17 @@ def occluded(bvh, origin, target, eps=1e-3):
     return hit[0] is not None and hit[3] < dist * (1 - eps) - 1e-5
 
 
-def ring_points(edge, t):
-    """Points (local space) of the loop Insert Edge Loop would add through edge at fraction t (0 = edge.verts[0]) along it,
-    as (points, closed). Walks the quad ring both ways; every ring edge is oriented so its start vertex lines up with edge.verts[0]."""
+def ring_edges(edge):
+    """Quad ring through edge: ([(edge, start_vert)] in ring order, closed, index of the clicked edge). Every start_vert lines up with edge.verts[0]."""
     def walk(e, s, f):
         out, seen = [], {e.index}
         while f is not None and len(f.verts) == 4:
             e2 = next((x for x in f.edges if not (set(x.verts) & set(e.verts))), None)
             if e2 is None or e2.index in seen:
                 return out, e2 is not None and e2.index == edge.index
-            nxt = next(x.other_vert(s) for x in f.edges if s in x.verts and x is not e)
-            s = nxt
+            s = next(x.other_vert(s) for x in f.edges if s in x.verts and x is not e)
             seen.add(e2.index)
-            out.append(s.co.lerp(e2.other_vert(s).co, t))
+            out.append((e2, s))
             e = e2
             f = next((x for x in e2.link_faces if x is not f), None)
         return out, False
@@ -160,7 +158,49 @@ def ring_points(edge, t):
     fs = list(edge.link_faces)
     first, c1 = walk(edge, s0, fs[0]) if fs else ([], False)
     back, c2 = walk(edge, s0, fs[1]) if len(fs) > 1 and not c1 else ([], False)
-    return back[::-1] + [edge.verts[0].co.lerp(edge.verts[1].co, t)] + first, c1 or c2
+    return back[::-1] + [(edge, s0)] + first, c1 or c2, len(back)
+
+
+def ring_facs(lst, k, t, mode='RELATIVE'):
+    """Cut fraction (measured from each edge's start_vert) per ring edge. RELATIVE: t everywhere. EQUAL: the clicked edge's distance
+    from its nearer end, kept constant (world length) across the ring, so the loop hugs that side of the ring."""
+    if mode != 'EQUAL':
+        return [t] * len(lst)
+    d = min(t, 1 - t) * lst[k][0].calc_length()
+    out = []
+    for e, _ in lst:
+        f = min(1.0, d / max(e.calc_length(), 1e-9))
+        out.append(f if t <= 0.5 else 1 - f)
+    return out
+
+
+def ring_points(edge, t, mode='RELATIVE', span=None):
+    """Points (local space) of the loop Insert Edge Loop would add through edge at fraction t (0 = edge.verts[0]) along it,
+    as (points, closed). span = (first, last) ring-edge indices limits the walk (partial loop)."""
+    lst, closed, k = ring_edges(edge)
+    facs = ring_facs(lst, k, t, mode)
+    pts = [s.co.lerp(e.other_vert(s).co, f) for (e, s), f in zip(lst, facs)]
+    if span:
+        return pts[span[0]:span[1] + 1], False
+    return pts, closed
+
+
+def dashes(pts, length, closed=False):
+    """Split polyline pts into [p, q, p, q ...] dash segments (dash and gap both `length` long) for a LINES batch."""
+    if closed:
+        pts = list(pts) + [pts[0]]
+    out, phase = [], 0.0
+    for p, q in zip(pts, pts[1:]):
+        seg = (q - p).length
+        u = 0.0
+        while u < seg - 1e-9:
+            pos = phase % (2 * length)
+            e = min(seg, u + max((length - pos) if pos < length else (2 * length - pos), length * 1e-3))  # min step: float rounding must not stall
+            if pos < length:
+                out += [p.lerp(q, u / seg), p.lerp(q, e / seg)]
+            phase += e - u
+            u = e
+    return out
 
 
 def _proj(context):
@@ -188,7 +228,7 @@ def _occ_test(context, bm, ob=None, bvh=None):
     return lambda p: not occluded(bvh, inv @ (inv.inverted() @ p - fwd * 1000.0), p)
 
 
-def _edge_at(context, event):
+def _edge_at(context, event, bvh=None):
     """(edge, t) under the cursor or None. Edges hidden behind faces are skipped unless X-ray is on."""
     bm = bmesh.from_edit_mesh(context.edit_object.data)
     bm.edges.ensure_lookup_table()
@@ -204,33 +244,93 @@ def _edge_at(context, event):
     vis = None
     def ok(i):
         nonlocal vis
-        vis = vis or _occ_test(context, bm)
+        vis = vis or _occ_test(context, bm, bvh=bvh)
         return vis(mw @ ((es[i].verts[0].co + es[i].verts[1].co) / 2))
     r = pick_edge(segs, _mouse(event), depths=dep, ok=ok)
     return r and (es[r[0]], r[1], segs[r[0]])
 
 
-def insert_loop(context, edge, t, cuts=1, snap=False):
+def _mark_sharp(bm, angle):
+    """Maya smoothing angle: new loop edges (both ends selected) are hard when the face angle exceeds angle (degrees), else soft."""
+    import math
+    if angle >= 180.0:
+        return
+    for e in bm.edges:
+        if all(v.select for v in e.verts) and len(e.link_faces) == 2:
+            e.smooth = e.calc_face_angle(0.0) <= math.radians(angle)
+
+
+def _cut(edge, cuts):
+    """Blender's loop cut through edge (new loop selected, centred); needs a 3D viewport, so tests replace it."""
+    bpy.ops.mesh.loopcut_slide(MESH_OT_loopcut={"number_cuts": cuts, "edge_index": edge.index, "object_index": 0, "smoothness": 0.0},
+                               TRANSFORM_OT_edge_slide={"value": 0.0})
+
+
+def insert_loop(context, edge, t, cuts=1, snap=False, mode='RELATIVE', angle=180.0):
     """Edge loop through edge at fraction t (0 = edge.verts[0]) along it; cuts > 1: evenly spaced loops, no slide.
+    mode EQUAL: the loop sits at one constant world distance from the nearer side of the clicked edge along the whole ring.
     edge_slide's sign depends on the ring's orientation, so probe the direction with a test slide and restore."""
     me = context.edit_object.data
     a = edge.verts[0].co.copy()
     d = edge.verts[1].co - a
-    bpy.ops.mesh.loopcut_slide(MESH_OT_loopcut={"number_cuts": cuts, "edge_index": edge.index, "object_index": 0, "smoothness": 0.0},
-                               TRANSFORM_OT_edge_slide={"value": 0.0})
-    f = slide_factor(t, snap)
-    if cuts != 1 or abs(f) < 1e-3:
-        return
+    if snap:
+        t = round(t * 10) / 10
+    equal = mode == 'EQUAL' and cuts == 1 and abs(t - 0.5) > 1e-3
+    if equal:  # positions computed before the cut; matched to the new verts through the ring-edge midpoints
+        lst, _, k = ring_edges(edge)
+        goal = [(s.co.lerp(e.other_vert(s).co, 0.5), s.co.lerp(e.other_vert(s).co, f)) for (e, s), f in zip(lst, ring_facs(lst, k, t, 'EQUAL'))]
+    _cut(edge, cuts)
     bm = bmesh.from_edit_mesh(me)
     sel = [v for v in bm.verts if v.select]
-    on_edge = min(sel, key=lambda v: (v.co - a).cross(d).length)
-    saved = [(v, v.co.copy()) for v in sel]
-    bpy.ops.transform.edge_slide(value=0.5)
-    up = (on_edge.co - a).dot(d) > 0.5 * d.length_squared  # positive value moved towards edge.verts[1]
-    for v, co in saved:
-        v.co = co
-    bpy.ops.transform.edge_slide(value=max(-0.95, min(0.95, f if up else -f)))
+    if equal:
+        for mid, co in goal:
+            v = min(sel, key=lambda v: (v.co - mid).length_squared)
+            if (v.co - mid).length < 1e-4 * max(1.0, d.length):
+                v.co = co
+    elif cuts == 1 and abs(slide_factor(t)) >= 1e-3:
+        f = slide_factor(t)
+        on_edge = min(sel, key=lambda v: (v.co - a).cross(d).length)
+        saved = [(v, v.co.copy()) for v in sel]
+        bpy.ops.transform.edge_slide(value=0.5)
+        up = (on_edge.co - a).dot(d) > 0.5 * d.length_squared  # positive value moved towards edge.verts[1]
+        for v, co in saved:
+            v.co = co
+        bpy.ops.transform.edge_slide(value=max(-0.95, min(0.95, f if up else -f)))
+        bm = bmesh.from_edit_mesh(me)
+    _mark_sharp(bm, angle)
     bmesh.update_edit_mesh(me)
+
+
+def insert_partial(context, e0, e1, t, mode='RELATIVE', angle=180.0):
+    """Maya Auto complete off: one loop only across the ring edges from e0 to e1 (the shorter way round a closed ring).
+    False if e1 is not on e0's ring. The two outer faces next to the end edges become n-gons."""
+    me = context.edit_object.data
+    bm = bmesh.from_edit_mesh(me)
+    lst, closed, k = ring_edges(e0)
+    j = next((i for i, (e, _) in enumerate(lst) if e.index == e1.index), None)
+    if j is None:
+        return False
+    idx = _span(len(lst), k, j, closed)
+    facs = ring_facs(lst, k, t, mode)
+    faces = [next(f for f in lst[a][0].link_faces if f in lst[b][0].link_faces) for a, b in zip(idx, idx[1:])]
+    new = [bmesh.utils.edge_split(lst[i][0], lst[i][1], facs[i])[1] for i in idx]
+    for f, a, b in zip(faces, new, new[1:]):
+        bmesh.utils.face_split(f, a, b)
+    bpy.ops.mesh.select_all(action='DESELECT')
+    for v in new:
+        v.select_set(True)
+    bm.select_flush_mode()
+    _mark_sharp(bm, angle)
+    bmesh.update_edit_mesh(me, loop_triangles=True, destructive=True)
+    return True
+
+
+def _span(n, k, j, closed):
+    """Ring indices walked from k to j (inclusive); on a closed ring the shorter way."""
+    if not closed:
+        return list(range(k, j + 1)) if j >= k else list(range(k, j - 1, -1))
+    fwd = (j - k) % n
+    return [(k + i) % n for i in range(fwd + 1)] if fwd <= n - fwd else [(k - i) % n for i in range(n - fwd + 1)]
 
 
 def _polyline(pts, space, width=3.0, color=YELLOW):
@@ -371,26 +471,200 @@ class MAYASKIN_OT_multicut(_LoopDrag, _ModelTool, bpy.types.Operator):
         return None
 
 
-class MAYASKIN_OT_insert_loop(_LoopDrag, _ModelTool, bpy.types.Operator):
-    """Maya Insert Edge Loop: press an edge and drag to slide the loop (yellow preview), release to insert"""
+HOVER_RED = (1.0, 0.1, 0.1, 1.0)  # Maya's pre-selection highlight
+IL_LABEL = "Insert Edge Loop Tool: Click and drag on an edge to insert a loop. Hover to preview."
+
+
+def draw_il_settings(lay, wm):
+    """Maya Insert Edge Loop Tool settings (Modeling Toolkit and the option box)."""
+    lay.label(text="Insert Edge Loop")
+    lay.prop(wm, "mayaskin_il_mode", text="Maintain position")
+    if wm.mayaskin_il_mode == 'MULTIPLE':
+        lay.prop(wm, "mayaskin_loops", text="Number of edge loops")
+    lay.prop(wm, "mayaskin_il_auto")
+    lay.prop(wm, "mayaskin_il_angle")
+
+
+class MAYASKIN_OT_insert_loop(_ModelTool, bpy.types.Operator):
+    """Maya Insert Edge Loop: hover an edge to preview the loop (dashed yellow), press and drag to slide it, release to insert"""
     bl_idname = "mayaskin.insert_loop"
     bl_label = "Insert Edge Loop"
     bl_options = {'REGISTER', 'UNDO'}
-    number_of_loops: bpy.props.IntProperty(name="Number of edge loops", default=1, min=1, max=64)
-    label = "Insert Edge Loop: press an edge and drag to slide, release to insert (Shift snaps to 10%); Q / Esc to exit"
+    number_of_loops: bpy.props.IntProperty(name="Number of edge loops", default=1, min=1, max=64)  # > 1 from a script = Multiple mode
+    optbox: bpy.props.BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})  # set by Option Box: show the settings dialog first
+    label = IL_LABEL
+    _drag = None   # [edge index, 2D start, 2D end, t, snap] while LMB is down
+    _key = None    # what the preview was built for; MOUSEMOVE only rebuilds when it changes
+    _lines = ()    # [(world points, closed)] preview loops
+    _hl = None     # world endpoints of the hovered edge
+    _start = None  # Auto complete off: (edge index, t) of the first click
+    _bvh = None
 
-    def _insert(self, context, edge, t, snap):
-        insert_loop(context, edge, t, self.number_of_loops, snap=snap)
+    def draw(self, context):
+        draw_il_settings(self.layout, context.window_manager)
+
+    def execute(self, context):  # confirm button of the option-box dialog: start the tool
+        with context.temp_override(**_view(context)):
+            bpy.ops.mayaskin.insert_loop('INVOKE_DEFAULT')
+        return {'FINISHED'}
 
     def invoke(self, context, event):
-        if "number_of_loops" not in self.properties:
-            self.number_of_loops = context.window_manager.mayaskin_loops
-        return super().invoke(context, event)
+        wm = context.window_manager
+        if self.optbox:
+            return wm.invoke_props_dialog(self, width=300)
+        if self.number_of_loops > 1:
+            wm.mayaskin_il_mode, wm.mayaskin_loops = 'MULTIPLE', self.number_of_loops
+        self._drag = self._key = self._hl = self._start = self._bvh = None
+        self._lines = ()
+        r = super().invoke(context, event)
+        self._start_draw('POST_VIEW', self._draw)
+        return r
+
+    # -- geometry ---------------------------------------------------------------------------------------------------
+    def _settings(self, context):
+        wm = context.window_manager
+        return wm.mayaskin_il_mode, wm.mayaskin_loops, wm.mayaskin_il_auto, wm.mayaskin_il_angle
+
+    def _pick(self, context, event):
+        bm = bmesh.from_edit_mesh(context.edit_object.data)
+        n = (len(bm.verts), len(bm.edges))
+        if self._bvh is None or self._bvh[0] != n:
+            from mathutils.bvhtree import BVHTree
+            self._bvh = (n, BVHTree.FromBMesh(bm))
+        hit = _edge_at(context, event, self._bvh[1])
+        return hit and (hit[0].index, hit[1], hit[2])  # index while bm (whose wrapper owns the element handles) is alive
+
+    def _refresh(self, context, idx, t, snap):
+        """Rebuild the hover highlight and the dashed preview for edge idx at fraction t (only when something changed)."""
+        mode, n, auto, _ = self._settings(context)
+        if snap:
+            t = round(t * 10) / 10
+        key = (idx, round(t, 3), mode, n, auto, self._start)
+        if key == self._key:
+            return
+        self._key = key
+        bm = bmesh.from_edit_mesh(context.edit_object.data)
+        bm.edges.ensure_lookup_table()
+        if idx is None or idx >= len(bm.edges):
+            self._lines, self._hl = (), None
+        else:
+            e, mw = bm.edges[idx], context.edit_object.matrix_world
+            self._hl = (mw @ e.verts[0].co, mw @ e.verts[1].co)
+            if mode == 'MULTIPLE':
+                loops = [ring_points(e, i / (n + 1)) for i in range(1, n + 1)]
+            elif not auto:  # partial: nothing until the first edge is set, then the span between it and the hovered edge
+                loops = []
+                if self._start is not None:
+                    e0 = bm.edges[self._start[0]]
+                    lst, closed, k = ring_edges(e0)
+                    j = next((i for i, (x, _) in enumerate(lst) if x.index == idx), None)
+                    if j is not None:
+                        ids = _span(len(lst), k, j, closed)
+                        pts, _ = ring_points(e0, self._start[1], mode)
+                        loops = [([pts[i] for i in ids], False)]
+            else:
+                loops = [ring_points(e, t, mode)]
+            self._lines = [([mw @ p for p in pts] + ([mw @ pts[0]] if closed else []), closed) for pts, closed in loops]
+        context.area.tag_redraw()
+
+    def _hover(self, context, event):
+        region = context.region
+        x, y = _mouse(event)
+        hit = self._pick(context, event) if 0 <= x < region.width and 0 <= y < region.height else None
+        self._refresh(context, hit and hit[0], hit[1] if hit else 0.5, event.shift)
+
+    def _commit(self, context, idx, t, snap):
+        mode, n, auto, angle = self._settings(context)
+        bm = bmesh.from_edit_mesh(context.edit_object.data)
+        bm.edges.ensure_lookup_table()
+        edge = bm.edges[idx]
+        if mode == 'MULTIPLE':
+            insert_loop(context, edge, 0.5, n, angle=angle)
+        elif auto:
+            insert_loop(context, edge, t, 1, snap, mode, angle)
+        elif self._start is None:  # first click of a partial loop: remember edge and position
+            self._start = (idx, round(t * 10) / 10 if snap else t)
+            self._key = None
+            return
+        else:
+            ok = insert_partial(context, bm.edges[self._start[0]], edge, self._start[1], mode, angle)
+            if not ok:
+                return
+            self._start = None
+        self._bvh = self._key = None
+
+    # -- events -----------------------------------------------------------------------------------------------------
+    def _pt(self, m):
+        a, b = self._drag[1], self._drag[2]
+        ab = b - a
+        return 0.5 if ab.length_squared < 1e-9 else max(0.0, min(1.0, (Vector(m) - a).dot(ab) / ab.length_squared))
 
     def event(self, context, event):
         if event.ctrl and self._drag is None:
             return None
-        return self.loop_event(context, event, self.number_of_loops)
+        if event.type == 'LEFTMOUSE' and event.value == 'PRESS' and not event.alt:
+            hit = self._pick(context, event)
+            if not hit:
+                return {'RUNNING_MODAL'}
+            if self._settings(context)[0] == 'MULTIPLE':  # even spacing, nothing to drag
+                self._commit(context, hit[0], hit[1], event.shift)
+                self._hover(context, event)
+                return {'RUNNING_MODAL'}
+            self._drag = [hit[0], Vector(hit[2][0]), Vector(hit[2][1]), hit[1], event.shift]
+            self._refresh(context, *self._drag[:1], self._drag[3], event.shift)
+            return {'RUNNING_MODAL'}
+        if self._drag is not None:
+            if event.type == 'MOUSEMOVE':
+                self._drag[3], self._drag[4] = self._pt(_mouse(event)), event.shift
+                self._refresh(context, self._drag[0], self._drag[3], event.shift)
+                return {'RUNNING_MODAL'}
+            if event.type == 'LEFTMOUSE' and event.value == 'RELEASE':
+                idx, t, snap = self._drag[0], self._pt(_mouse(event)), event.shift
+                self._drag = None
+                self._commit(context, idx, t, snap)
+                self._hover(context, event)
+                return {'RUNNING_MODAL'}
+            return None
+        if event.type == 'MOUSEMOVE':
+            self._hover(context, event)
+        return None
+
+    # -- drawing ----------------------------------------------------------------------------------------------------
+    def _draw(self):
+        import gpu
+        from gpu_extras.batch import batch_for_shader
+        ctx = bpy.context
+        rv, rg = ctx.region_data, ctx.region
+        if rv is None or not (self._lines or self._hl):
+            return
+        eye = rv.view_matrix.inverted().translation
+        fwd = rv.view_matrix.inverted().to_3x3() @ Vector((0, 0, -1))
+        def lift(p):  # a little towards the viewer so the lines don't z-fight with the surface they lie on
+            if rv.is_perspective:
+                d = eye - p
+                return p + d * 0.004
+            return p - fwd * rv.view_distance * 0.004
+        px = 2.0 / (rv.window_matrix[1][1] * max(rg.height, 1))
+        sh = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+        sh.uniform_float("viewportSize", gpu.state.viewport_get()[2:])
+        gpu.state.blend_set('ALPHA')
+        gpu.state.depth_test_set('LESS_EQUAL')
+        gpu.state.depth_mask_set(False)
+        def draw(pts, kind, color, width):
+            sh.uniform_float("lineWidth", width)
+            sh.uniform_float("color", color)
+            batch_for_shader(sh, kind, {"pos": [tuple(lift(p)) for p in pts]}).draw(sh)
+        if self._hl:
+            draw(self._hl, 'LINES', HOVER_RED, 4.0)
+        for pts, closed in self._lines:
+            if len(pts) > 1:
+                scale = (pts[0] - eye).length if rv.is_perspective else 1.0
+                d = dashes(pts, max(px * scale * 9.0, 1e-5))
+                if d:
+                    draw(d, 'LINES', YELLOW, 3.0)
+        gpu.state.depth_test_set('NONE')
+        gpu.state.depth_mask_set(True)
+        gpu.state.blend_set('NONE')
 
 
 class MAYASKIN_OT_target_weld(_ModelTool, bpy.types.Operator):
@@ -412,7 +686,7 @@ class MAYASKIN_OT_target_weld(_ModelTool, bpy.types.Operator):
 
         def seen(co):
             nonlocal vis
-            vis = vis or _occ_test(context, bm)
+            vis = vis or _occ_test(context, bm, bvh=bvh)
             return vis(mw @ co)
         if self._edges:
             segs = []
@@ -996,6 +1270,8 @@ def _draw_tool_settings(lay, context):
              "builtin.extrude_region": "Extrude", "builtin.bevel": "Bevel", "builtin.move": "Move / Target Weld",
              "builtin.select_box": "Select", "builtin.select_circle": "Drag Select"}
     lay.label(text=names.get(t.idname, t.idname.split(".")[-1].replace("_", " ").title()))
+    if t.idname == "builtin.loop_cut":
+        return draw_il_settings(lay, context.window_manager)
     if t.idname == "builtin.poly_build":
         lay.prop(ts, "use_mesh_automerge", text="Merge Vertices")
         lay.prop(ts, "use_snap", text="Snap")
@@ -1067,7 +1343,7 @@ class MAYASKIN_PT_modtoolkit(bpy.types.Panel):
                                  ("EXTRUDE", "Extrude", "ORIENTATION_NORMAL"), ("MULTICUT", "Multi-Cut", "SNAP_EDGE"), ("INSERTLOOP", "Insert Edge Loop", "MOD_MULTIRES"),
                                  ("QUADDRAW", "Quad Draw", "MESH_GRID"), ("WELD", "Target Weld", "AUTOMERGE_ON")):
                 g.operator("mayaskin.mtk", text=label, icon=ic).kind = k
-            b.prop(context.window_manager, "mayaskin_loops")
+            draw_il_settings(b, context.window_manager)
         if b := _sec(lay, "tool", "Tool Settings"):
             _draw_tool_settings(b, context)
 
@@ -1104,6 +1380,15 @@ _classes = (MAYASKIN_OT_poly_extrude, MAYASKIN_OT_poly_bevel, MAYASKIN_OT_poly_b
 def register():
     bpy.types.WindowManager.mayaskin_loops = bpy.props.IntProperty(name="Edge loops", description="Number of edge loops for Insert Edge Loop",
                                                                    default=1, min=1, max=64)
+    wm = bpy.types.WindowManager
+    wm.mayaskin_il_mode = bpy.props.EnumProperty(name="Maintain position", description="Where Insert Edge Loop puts the loop", default='RELATIVE', items=[
+        ('RELATIVE', "Relative distance from edge", "Keep the clicked fraction along every ring edge"),
+        ('EQUAL', "Equal distance from edge", "Keep the clicked world distance from the nearer side along the whole ring"),
+        ('MULTIPLE', "Multiple edge loops", "Insert Number of edge loops evenly spaced loops")])
+    wm.mayaskin_il_auto = bpy.props.BoolProperty(name="Auto complete", default=True,
+                                                 description="On: loop around the whole ring. Off: click a start edge, then an end edge, to loop only between them")
+    wm.mayaskin_il_angle = bpy.props.FloatProperty(name="Smoothing angle", default=180.0, min=0.0, max=180.0,
+                                                   description="New edges whose faces meet at a sharper angle than this are marked sharp (180 = all soft)")
     bpy.types.Scene.mayaskin_live = bpy.props.StringProperty(name="Live surface", description="Object Quad Draw snaps to (Modify > Make Live)")
     for c in _classes:
         bpy.utils.register_class(c)
@@ -1112,4 +1397,4 @@ def register():
 def unregister():
     for c in reversed(_classes):
         bpy.utils.unregister_class(c)
-    del bpy.types.WindowManager.mayaskin_loops, bpy.types.Scene.mayaskin_live
+    del bpy.types.WindowManager.mayaskin_loops, bpy.types.WindowManager.mayaskin_il_mode, bpy.types.WindowManager.mayaskin_il_auto, bpy.types.WindowManager.mayaskin_il_angle, bpy.types.Scene.mayaskin_live

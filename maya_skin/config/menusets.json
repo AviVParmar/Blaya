@@ -1664,7 +1664,8 @@
     },
     {
      "label": "Insert Edge Loop",
-     "op": "mayaskin.insert_loop"
+     "op": "mayaskin.insert_loop",
+     "options": true
     },
     {
      "label": "Offset Edge Loop",
