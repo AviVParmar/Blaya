@@ -1,0 +1,17 @@
+# Push a tag like v1.0.0 and GitHub attaches maya_skin.zip to a new release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip -rq maya_skin.zip maya_skin -x '*/__pycache__/*' '*.pyc' '*/.DS_Store'
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: maya_skin.zip
+          generate_release_notes: true

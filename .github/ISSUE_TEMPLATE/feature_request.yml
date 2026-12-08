@@ -1,49 +1,51 @@
 name: Feature request
-description: Ask for a Maya feature or behaviour that Maya Skin is missing or gets wrong.
+description: Ask for a Maya feature or behaviour you'd like in Maya Skin
 title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks! A few lines is plenty. Screenshots or a short clip of how Maya does it help a lot.
+        Thanks for the idea! This is a one-person weekend project, so I can't promise everything, but the more you tell me about how it works in Maya, the easier it is to build.
   - type: input
     id: feature
     attributes:
-      label: What Maya feature or habit?
-      placeholder: e.g. Ctrl+G to group, the Hypergraph, tear-off menus
+      label: What Maya feature or behaviour?
+      placeholder: e.g. "Ctrl+Shift+click a menu item to add it to the shelf"
     validations:
       required: true
   - type: textarea
     id: maya
     attributes:
       label: How does it work in Maya?
-      description: Where it lives (menu, hotkey, shelf) and what happens when you use it.
+      description: Steps, hotkeys, where it lives in the menus. Screenshots or a short clip help a lot.
     validations:
       required: true
   - type: textarea
     id: now
     attributes:
-      label: What happens in Maya Skin right now?
-      placeholder: Missing, wrong hotkey, behaves differently...
+      label: What happens in Blender with Maya Skin today?
+      placeholder: "Nothing happens / it opens Blender's X instead / ..."
   - type: dropdown
     id: area
     attributes:
       label: Area
       options:
-        - Interface / menus / shelves
-        - Hotkeys / marking menus
         - Modelling
         - UVs
-        - Animation
         - Rigging
-        - Materials / rendering
+        - Animation
+        - Shading / rendering
+        - Interface / menus / shelves
+        - Hotkeys / navigation
         - Other
+    validations:
+      required: true
   - type: dropdown
-    id: importance
+    id: frequency
     attributes:
-      label: How much does it get in your way?
+      label: How often would you use it?
       options:
-        - Nice to have
-        - I miss it often
-        - It stops me using Maya Skin
+        - Every day
+        - Every week
+        - Now and then
