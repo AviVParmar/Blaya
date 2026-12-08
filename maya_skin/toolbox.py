@@ -6,7 +6,7 @@ import gpu
 from gpu_extras.batch import batch_for_shader
 
 BTN, GAP, PAD = 28, 4, 6  # UI units
-TOOL_CELL = 58  # approx. height of one toolbar tool in UI units
+TOOL_CELL = 36  # height of one toolbar tool in UI units (measured: ~72 px at ui_scale 2)
 BUTTONS = [("single", "Single Perspective View"), ("four", "Four View"), ("persp_outliner", "Persp / Outliner"),
            ("outliner", "Outliner")]
 C_BG, C_ON, C_FG, C_FILL = (0.27, 0.27, 0.27, 1), (0.36, 0.36, 0.36, 1), (0.85, 0.85, 0.85, 1), (0.55, 0.55, 0.55, 1)

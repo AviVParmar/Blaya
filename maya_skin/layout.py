@@ -5,8 +5,6 @@ from . import timeslider, viewport
 from .util import focus_sidebar_tab
 
 WS = "Maya Classic"
-TIMELINE_UNITS = 46      # header + frame numbers + keyframe row, diamonds fit with margin; 1 unit = ui_scale * pixel_size px
-OLD_TIMELINE_UNITS = 95  # height set by earlier versions
 CATEGORY = "Channel Box"  # sidebar tab provided by channelbox.py
 
 
@@ -89,20 +87,76 @@ def _configure(win):
     for a in _areas(win, "DOPESHEET_EDITOR"):
         with _ov(win, a):
             timeslider.configure(a.spaces.active)
-        _grow_timeline(win, a)
 
 
-def _grow_timeline(win, area, units=TIMELINE_UNITS):
-    """Maya's Time Slider + Range Slider is compact: set the Timeline's top edge to `units` UI units.
-    Idempotent; grows a short timeline and shrinks the over-tall one (OLD_TIMELINE_UNITS) made by the previous version, once."""
-    ps = bpy.context.preferences.system
-    scale = ps.ui_scale * ps.pixel_size
-    delta = int(units * scale) - area.height
-    old = abs(area.height - int(OLD_TIMELINE_UNITS * scale)) <= 3
-    view = next((v for v in _areas(win, "VIEW_3D") if v.y >= area.y + area.height - 2), None)
-    if (delta > 0 or (delta < 0 and old)) and view is not None:
+def _timeline(win):
+    """The Time Slider ruler: the lowest Timeline-mode Dope Sheet."""
+    tls = [a for a in _areas(win, "DOPESHEET_EDITOR") if a.spaces.active.mode == "TIMELINE"]
+    return min(tls, key=lambda a: a.y, default=None)
+
+
+def _split(win, area, direction, factor):
+    with _ov(win, area):
+        bpy.ops.screen.area_split(direction=direction, factor=factor)
+
+
+def _mark(area, kind):
+    """Turn a (split-off) area into a Maya bottom row: text editor + tab_width marker (no region changes: those wait a tick)."""
+    if area.type != "TEXT_EDITOR":
+        area.type = "TEXT_EDITOR"
+    area.spaces.active.tab_width = kind
+
+
+def _add_bottom(win):
+    """One idempotent step of Maya's bottom layout (top to bottom): Time Slider ruler | playback controls, Range Slider,
+    Command Line. Returns True if it changed something (call again next tick), False when complete.
+    A split leaves two Timelines whose geometry is only valid a tick later, so the next step converts the right one."""
+    from . import timeslider as ts
+    tl = _timeline(win)
+    if tl is None:
+        return False
+    s = bpy.context.preferences.system.ui_scale
+    row, ruler = int(ts.ROW_PT * s), int(ts.TL_PT * s)
+    have = {ts.area_kind(a) for a in _areas(win, "TEXT_EDITOR")}
+    need = [k for k in (ts.CMD, ts.RANGE, ts.PLAYBACK) if ts._KIND[k] not in have]
+    if not need:
+        return False
+    kind = need[0]
+    tls = [a for a in _areas(win, "DOPESHEET_EDITOR") if a.spaces.active.mode == "TIMELINE"]
+    if len(tls) > 1:  # freshly split: the new row is the lowest (or, for the playback controls, the right-most) Timeline
+        _mark(max(tls, key=lambda a: a.x) if kind == ts.PLAYBACK else min(tls, key=lambda a: a.y), kind)
+        return True
+    if kind == ts.PLAYBACK:
+        _split(win, tl, "VERTICAL", 1 - ts.PLAY_W_PT * s / tl.width)
+        return True
+    want = ruler + (2 if kind == ts.CMD else 1) * row
+    if abs(tl.height - want) > 3:  # make room (or shrink the over-tall/old Timeline) to ruler + the rows still to add
+        view = next((v for v in _areas(win, "VIEW_3D") if v.y >= tl.y + tl.height - 2), None)
+        if view is None:
+            return False
         with _ov(win, view):
-            bpy.ops.screen.area_move(x=area.x + area.width // 2, y=area.y + area.height, delta=delta)
+            bpy.ops.screen.area_move(x=tl.x + tl.width // 2, y=tl.y + tl.height, delta=want - tl.height)
+        return True
+    _split(win, tl, "HORIZONTAL", row / tl.height)
+    return True
+
+
+def _tidy_bottom(win):
+    """Hide editor chrome of the bottom rows (a tick after the areas exist; region toggles need an area context)."""
+    from . import timeslider as ts
+    for a in win.screen.areas:
+        kind = ts.area_kind(a)
+        sp = a.spaces.active
+        if kind:
+            props = ("show_region_ui", "show_region_footer", "show_line_numbers") + (() if kind == "cmd" else ("show_region_header",))
+        elif a.type == "DOPESHEET_EDITOR" and sp.mode == "TIMELINE":
+            props = ("show_region_header",)  # Maya's Time Slider has no header: the controls moved to the playback area
+        else:
+            continue
+        with _ov(win, a):
+            for prop in props:
+                if getattr(sp, prop):
+                    setattr(sp, prop, False)
 
 
 def _add_shelf(win):
@@ -156,6 +210,20 @@ def _timer():
     if not _state.get("shelf_tidy"):
         _tidy_shelf(win)
         _state["shelf_tidy"] = True
+        return 0.5
+    if not _state.get("bottom_done"):
+        _state["bottom_tries"] = _state.get("bottom_tries", 0) + 1
+        try:
+            more = _add_bottom(win)
+        except RuntimeError:  # screen operators refuse while the window is inactive/mid-redraw: try again
+            more = True
+        if more and _state["bottom_tries"] < 40:
+            return 0.4  # one step per tick
+        _state["bottom_done"] = True
+        return 0.5
+    if not _state.get("bottom_tidy"):
+        _tidy_bottom(win)
+        _state["bottom_tidy"] = True
         return 0.5
     if not _state.get("sidebar_set"):
         success = set_sidebar_category(win)

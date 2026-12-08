@@ -17,7 +17,7 @@ running on Blender. A weekend project.
 
 <br>
 
-<img src="docs/images/hotbox.jpg" alt="Blender running Maya Skin with the Hotbox open over a scene: Maya menu bar, shelf, Channel Box and Layer Editor" width="100%">
+<img src="docs/images/hotbox.jpg" alt="Blender running Maya Skin with the Hotbox open over an Audi R8 model: Maya menu bar, shelf, Channel Box, Time Slider and Range Slider" width="100%">
 
 </div>
 
@@ -92,7 +92,7 @@ Keyed and locked channels, middle-drag value slider, INPUTS and SHAPES, Layer Ed
 <td valign="top">
 <img src="docs/images/modeling-toolkit.jpg" alt="Modeling Toolkit"><br>
 <h3>Modelling</h3>
-Modeling Toolkit, Multi-Cut, Insert Edge Loop, Target Weld, Quad Draw, Maya-style Extrude / Bevel / Bridge, and soft selection.
+Modeling Toolkit, Multi-Cut, Insert Edge Loop with hover preview, Target Weld, Quad Draw, <kbd>Shift</kbd>-drag a manipulator to extrude, and soft selection.
 </td>
 </tr>
 <tr>
@@ -119,7 +119,27 @@ Projections, cut and sew, unfold, layout and texel density, in the UV Editor.
 Maya node names, a material swatch browser, and right-click <i>Assign New Material</i>.
 </td>
 </tr>
+<tr>
+<td valign="top">
+<img src="docs/images/four-view.jpg" alt="Four view with the car in top, persp, front and side"><br>
+<h3>Four view &amp; Quick Layout</h3>
+Top, persp, front and side in Maya's order. Tap <kbd>Space</kbd> over a panel to maximise it. Quick Layout buttons sit under the toolbar.
+</td>
+<td valign="top">
+<img src="docs/images/hero.jpg" alt="Maya Classic overview with the car selected"><br>
+<h3>Maya Classic workspace</h3>
+Menu bar and menu sets, Status Line, shelves, Channel Box and Layer Editor, Heads-Up Display: laid out where Maya puts them.
+</td>
+</tr>
 </table>
+
+<br>
+
+<h3 align="center">The bottom of the window, like Maya</h3>
+
+<img src="docs/images/bottom-bar.jpg" alt="Time Slider with playback controls, Range Slider row, Command Line and Help Line" width="100%">
+
+<p align="center">Time Slider with key ticks and playback controls · Range Slider with a draggable range bar, fps, anim layers and auto key · Python Command Line with a result field · Help Line</p>
 
 <details>
 <summary><b>Full feature list</b></summary>
@@ -131,6 +151,8 @@ Maya node names, a material swatch browser, and right-click <i>Assign New Materi
 - Status Line, Help Line, Python command line, Script Editor
 - Shelves with tooltips, right-click editing, middle-drag reordering, and *Add to Shelf* from any menu item
 - Viewport panel menus and toolbar in every mode, Heads-Up Display, view label and axis tripod
+- Maya's bottom rows: Time Slider with playback controls, Range Slider (draggable range bar, fps, anim layer, auto key), Command Line with result field, Help Line
+- Quick Layout buttons under the toolbar; tap <kbd>Space</kbd> over a panel to maximise it (four-view always keeps top / persp / front / side)
 - Outliner with middle-drag parenting, Quick Select Sets, floating editor windows, Maya workspaces
 - Hotkey Editor, Marking Menu Editor and Shelf Editor
 - Projects, Import / Export, references and the Reference Editor
@@ -141,6 +163,7 @@ Maya node names, a material swatch browser, and right-click <i>Assign New Materi
 - Maya selection rules, double-click loops, arrow-key pick-walking, loop / ring / border / path tools, pre-selection highlight
 - Smooth preview <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, hold <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> to snap, <kbd>B</kbd> soft select, <kbd>D</kbd> pivot editing
 - Multi-Cut, Insert Edge Loop (hover preview, relative / equal / multiple), Target Weld, Quad Draw with Make Live
+- <kbd>Shift</kbd>-drag a Move / Rotate / Scale manipulator handle to extrude faces or edges
 - Extrude (<kbd>Ctrl</kbd>+<kbd>E</kbd>), Bevel and Bridge with In-View editing
 - Maya-style primitives and materials (Lambert, Blinn, Standard Surface); sculpt and paint hotkeys
 
@@ -170,7 +193,8 @@ Maya node names, a material swatch browser, and right-click <i>Assign New Materi
 | <kbd>S</kbd> · <kbd>Shift</kbd>+<kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> | Set key · key translate / rotate / scale |
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Attribute Editor ↔ Channel Box |
 | <kbd>Ctrl</kbd>+<kbd>D</kbd> · <kbd>Shift</kbd>+<kbd>D</kbd> | Duplicate · duplicate with transform |
-| <kbd>Ctrl</kbd>+<kbd>E</kbd> | Extrude |
+| <kbd>Ctrl</kbd>+<kbd>E</kbd> · <kbd>Shift</kbd>-drag manipulator | Extrude |
+| Middle-drag | Move / rotate / scale along the last-used handle |
 | Hold <kbd>X</kbd> · <kbd>C</kbd> · <kbd>V</kbd> | Snap to grid · curve · point |
 
 > 💡 Every hotkey the add-on sets is listed, and can be changed, in **Windows ▸ Settings/Preferences ▸ Hotkey Editor**.

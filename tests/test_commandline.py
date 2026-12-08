@@ -22,3 +22,6 @@ _t.select_end_line_index, _t.select_end_character = 1, 5
 assert _cl._selection(_t) == "y = 21*2\nprint", _cl._selection(_t)
 _w = bpy.context.window_manager.keyconfigs.addon.keymaps.get("Text")
 assert _w and any(i.idname == "mayaskin.script_execute" for i in _w.keymap_items)
+bpy.ops.mayaskin.run_command(command="print(2+3)")                 # print output shows in the result field, like Maya
+assert wm.mayaskin_command_result == "5" and not wm.mayaskin_command_error, wm.mayaskin_command_result
+assert hasattr(bpy.types, "MAYASKIN_MT_cmd_lang")

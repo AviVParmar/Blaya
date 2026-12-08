@@ -1,4 +1,5 @@
-"""Maya-style Command Line in the status bar + Script Editor window."""
+"""Maya-style Command Line row (header of a thin text-editor area made by layout.py, marked timeslider.CMD),
+Help Line (status bar, left) + Script Editor window."""
 import contextlib
 import io
 import traceback
@@ -15,13 +16,15 @@ _help = {}
 def _execute(wm, cmd):
     """Run cmd in the persistent namespace; store result/error on wm. Returns (text, is_error)."""
     _ns.update(bpy=bpy, C=bpy.context, D=bpy.data)
+    out = io.StringIO()
     try:
-        try:
-            res = eval(compile(cmd, "<mayaskin>", "eval"), _ns)
-            text = "" if res is None else str(res)
-        except SyntaxError:
-            exec(compile(cmd, "<mayaskin>", "exec"), _ns)
-            text = ""
+        with contextlib.redirect_stdout(out):
+            try:
+                res = eval(compile(cmd, "<mayaskin>", "eval"), _ns)
+            except SyntaxError:
+                exec(compile(cmd, "<mayaskin>", "exec"), _ns)
+                res = None
+        text = str(res) if res is not None else out.getvalue().strip()  # like Maya, print output shows in the result field
         err = False
     except Exception as e:
         text, err = f"{type(e).__name__}: {e}", True
@@ -37,6 +40,7 @@ def _on_enter(self, context):
     _busy = True
     try:
         bpy.ops.mayaskin.run_command()
+        self.mayaskin_command = ""  # Maya clears the input field after running
     finally:
         _busy = False
 
@@ -135,19 +139,43 @@ def help_text(context):
 
 
 def _draw(self, context):
-    wm = context.window_manager
-    row = self.layout.row(align=True)
-    row.label(text="Python")
-    row.prop(wm, "mayaskin_command", text="")
-    row.operator("mayaskin.run_command", text="", icon='PLAY')
-    r = row.row(align=True)
+    """Help Line: left end of the status bar (Blender's input hints follow, if room)."""
+    self.layout.label(text=help_text(context))
+
+
+class MAYASKIN_MT_cmd_lang(bpy.types.Menu):
+    bl_label = "Command Language"
+
+    def draw(self, context):
+        self.layout.label(text="Python", icon='CHECKMARK')
+        r = self.layout.row()
+        r.enabled = False
+        r.label(text="MEL (not available)")
+
+
+_orig_text_header = None
+
+
+def _text_header(self, context):
+    """Command Line row = header of the area marked timeslider.CMD; other text editors unchanged."""
+    from .timeslider import area_kind
+    if area_kind(context.area) != "cmd":
+        return _orig_text_header(self, context)
+    wm, lay = context.window_manager, self.layout
+    u = max(context.region.width / context.preferences.system.ui_scale - 150, 200) / 40  # half the width left for the two fields, in UI units (20 pt)
+    lay.menu("MAYASKIN_MT_cmd_lang", text="Python")
+    r = lay.row()
+    r.ui_units_x = u
+    r.prop(wm, "mayaskin_command", text="")
+    r = lay.row()
+    r.ui_units_x = u
     r.alert = wm.mayaskin_command_error
-    r.label(text=wm.mayaskin_command_result)
-    row.operator("mayaskin.script_editor", text="", icon='TEXT')
-    self.layout.label(text=help_text(context))  # Help Line; Blender's input hints follow, if room
+    r.enabled = False  # read-only grey result field
+    r.prop(wm, "mayaskin_command_result", text="")
+    lay.operator("mayaskin.script_editor", text="", icon='TEXT')
 
 
-_classes = (MAYASKIN_OT_run_command, MAYASKIN_OT_script_execute, MAYASKIN_OT_script_editor)
+_classes = (MAYASKIN_OT_run_command, MAYASKIN_OT_script_execute, MAYASKIN_OT_script_editor, MAYASKIN_MT_cmd_lang)
 _keymaps = []
 
 
@@ -160,6 +188,9 @@ def register():
     WM.mayaskin_command_result = bpy.props.StringProperty()
     WM.mayaskin_command_error = bpy.props.BoolProperty()
     bpy.types.STATUSBAR_HT_header.prepend(_draw)
+    global _orig_text_header
+    _orig_text_header = bpy.types.TEXT_HT_header.draw
+    bpy.types.TEXT_HT_header.draw = _text_header
     kc = bpy.context.window_manager.keyconfigs.addon
     if kc:
         km = kc.keymaps.new("Text", space_type='TEXT_EDITOR')
@@ -172,6 +203,7 @@ def unregister():
         km.keymap_items.remove(kmi)
     _keymaps.clear()
     bpy.types.STATUSBAR_HT_header.remove(_draw)
+    bpy.types.TEXT_HT_header.draw = _orig_text_header
     WM = bpy.types.WindowManager
     del WM.mayaskin_command, WM.mayaskin_command_result, WM.mayaskin_command_error
     for c in reversed(_classes):

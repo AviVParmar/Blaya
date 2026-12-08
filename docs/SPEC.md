@@ -70,13 +70,14 @@ Sidebar tab "Attribute Editor" (VIEW_3D UI). Node tabs (`WindowManager.mayaskin_
 `mayaskin.toggle_attr_editor(force=False)` switches the sidebar category Channel Box <-> Attribute Editor (opens the sidebar); bound to Ctrl+A in keymap.json (Object Mode + 3D View) and listed in Windows menu.
 
 ### commandline — `commandline.py`  (ref 1028-1062)
-Bottom-of-window **Command Line**: a one-line Python input + result field, drawn in the Status Bar (`STATUSBAR_HT_header`, prepend). Operator `mayaskin.run_command` executes the string
-with `bpy` in scope, shows result or error (red via `alert=True`) in the result field, keeps history (Up/Down not required). **Help Line**: Blender's status bar already shows hints; keep it.
+Bottom-of-window **Command Line** row: the header of a thin text-editor area (marker `timeslider.CMD`, see layout) drawn by a `TEXT_HT_header` override (other text editors unchanged):
+"Python" language menu (MEL listed but disabled), input field (`wm.mayaskin_command`; Enter runs it and clears it), grey read-only result field (red when the command failed), Script Editor button.
+Operator `mayaskin.run_command` executes the string with `bpy` in scope; the result is the expression value, else what the command printed (`print(2+3)` -> 5). Errors set `mayaskin_command_error`.
 Add `mayaskin.script_editor` that opens a new window with Info editor (history) on top and Text editor (input) below.
 
 ### layout — `layout.py`  (ref 84-160, 255-300, 909-943, 944-974)
 Builds a workspace named "Maya Classic" when a window exists (timer after load + `load_post` handler; skip in background): left narrow Toolbar (tool box: select/lasso/move/rotate/scale),
-centre 3D View (perspective, gradient bg, grid, view-axis gizmo bottom-left), right sidebar showing Channel Box tab, bottom Timeline (Time Slider + playback + range/preview range).
+centre 3D View (perspective, gradient bg, grid, view-axis gizmo bottom-left), right sidebar showing Channel Box tab, bottom block (top to bottom): Time Slider = Timeline ruler with key ticks (header hidden) + a playback-controls area at its right end, Range Slider row, Command Line row; Blender's status bar below = Help Line.
 Outliner hidden by default, toggled by operator `mayaskin.toggle_outliner` (opens it as a left split). Quick Layout operators `mayaskin.quick_layout(kind)`: `single` (one persp view), `four` (quad view: `screen.region_quadview`), `persp_outliner`.
 Scene defaults matching Maya: 24 fps, unit system metric with centimetres, playback range 1–120.
 
@@ -137,6 +138,17 @@ item = `{"label", "op", "props", "icon"}` | `{"label", "prop": "<dotted path fro
 `{"label", "popover": "<panel idname>"}` | `{"cameras": true}` (scene camera list via `mayaskin.panel_camera`) | `{"separator": true}`. Menu classes `MAYASKIN_MT_panel_<Name>` (submenus `..._<Name>_<index>`).
 Toolbar buttons are drawn icon-only, props as toggles so state shows.
 
+### Maya bottom rows — `layout.py` (`_add_bottom`, `_tidy_bottom`), `timeslider.py` (painting/ops), `commandline.py`
+Built from the Timeline by repeated `area_split`, one step per timer tick (a split leaves two Timelines whose geometry is valid only a tick later, so the next step converts the right one: lowest = Command Line / Range Slider, right-most = playback controls).
+Rows are text editors without a text, identified by `SpaceTextEditor.tab_width` (5 playback, 6 range, 7 cmd; `timeslider.area_kind`), so they survive dragging, file load and restarts; `_add_bottom` only creates what is missing (idempotent; upgrade from the old layout adds each once).
+`_tidy_bottom` (a tick later, inside `temp_override`) hides header/footer/UI/line numbers of those areas and the Timeline header. Heights: ruler 56 pt, rows 26 pt (pt = `ui_scale` px); the old over-tall Timeline is resized once, only when rows are missing.
+- **Playback controls** (painted, gpu/blf): current-frame field (drag = scrub, click = type popup) + 8 buttons (go to start, prev key, prev frame, play backwards, play/pause, next frame, next key, go to end). Clicks: keymap op `mayaskin.bb_click` (Text keymap, poll = area_kind).
+- **Range Slider** (painted): [anim start][playback start][range bar][playback end][anim end] [fps menu][Character (disabled, Blender has no character sets)][Anim Layer menu = `channelbox` registry][Auto Key (red when on)][Animation Preferences popover `MAYASKIN_PT_animprefs`].
+  Anim range = `frame_start/end`, playback range = preview range (`use_preview_range`). Range bar: track = anim range, lighter inner bar = playback range, grips at both ends (drag = resize), middle drag = slide, double-click = toggle full range / previous range.
+  Pure helpers (tested): `range_drag(mode, s, e, d, lo, hi)`, `parse_frame`, `playback_range`, `set_playback_range`, `set_field`, `toggle_full_range`. Typed values: `mayaskin.bb_field` props dialog.
+- Painted areas redraw from `frame_change_post` and a 0.3 s watcher timer (pause via Space, fps, ranges, Auto Key, layer changes).
+- The Timeline header widgets (`_draw_timeline`) remain for Timelines outside Maya Classic.
+
 ### viewport HUD (Heads Up Display) — `viewport.py` + Show > Heads Up Display in `panelmenus.json`  (ref 14.8)
 WindowManager bools `mayaskin_hud_{camera,axis,poly,object,focal,frame,fps}` (camera names and view axis default on like Maya, the rest off). POST_PIXEL draw per 3D view, light grey text,
 offset clear of the tool header / toolbar / N panel / navigation gizmo. Poly Count top-left: rows Verts/Edges/Faces/Tris/UVs, columns scene | selected objects | selected components (components only in mesh Edit Mode);
@@ -144,7 +156,7 @@ counts come from evaluated meshes, cached and recomputed only after a `depsgraph
 Focal Length / Current Frame / Frame Rate bottom-right (frame rate = scene fps, not measured playback). `poly_rows(ctx)` is the testable helper. UVs = loop count of the active UV layer (Maya counts unique UVs).
 
 ### Help Line — `commandline.py` (`help_text`), `config/helpline.json`
-Status-bar label after the Command Line: "<Mode> | <tool help>", tool help looked up by the active tool idname (`tools`), else `default`; Blender's own input hints follow if room. Not hover-based (Blender exposes no hovered-button description).
+Status-bar label at the left of the status bar (the Command Line moved to its own row): "<Mode> | <tool help>", tool help looked up by the active tool idname (`tools`), else `default`; Blender's own input hints follow if room. Not hover-based (Blender exposes no hovered-button description).
 
 ### Modeling Toolkit — `modtoolkit.py`  (ref 10.5-10.9, 19.2)
 Sidebar tab "Modeling Toolkit" (VIEW_3D UI) next to Channel Box / Attribute Editor; `mayaskin.toggle_modtoolkit` shows/hides it (not yet wired into a menu). All buttons are `mayaskin.mtk(kind=…)`; state is plain Blender tool settings.
