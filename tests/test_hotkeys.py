@@ -153,3 +153,22 @@ hk._plane["translate"] = hk.plane_axis((True, False, False))
 hk.store_axis("TRANSFORM_OT_translate", (False, True, True)); assert hk._axis["translate"] == (True, False, False)  # own plane drag ignored
 hk.store_axis("transform.translate", (False, False, True)); assert hk._axis["translate"] == (False, False, True) and not hk._plane
 hk._axis.clear(); hk._plane.clear()
+
+# --- Shift+drag manipulator extrude: handle hit-test with a fake orthographic projection (100 px per unit, gizmo radius = 1 unit) ---
+import json, os
+from mathutils import Vector as _V
+_proj = lambda w: _V((500 + w.x * 100 + w.z * 35, 500 + w.y * 100 + w.z * 35))  # oblique so no axis is degenerate
+_ax = [_V((1, 0, 0)), _V((0, 1, 0)), _V((0, 0, 1))]
+_O = _V((0, 0, 0))
+def _hit(kind, x, y): return hk.manip_hit(kind, _V((500 + x, 500 + y)), _O, _ax, _proj, 1.0, 10, 100)
+assert _hit("translate", 0, 0) == ('view',) and _hit("translate", 5, -5) == ('view',)            # centre
+assert _hit("translate", 60, 0) == ('axis', 0) and _hit("translate", 0, 60) == ('axis', 1)        # arrows
+assert _hit("translate", 110, 3) == ('axis', 0)
+assert _hit("translate", 140, 0) is None and _hit("translate", 77, 77) is None and _hit("translate", -80, 0) is None  # past tip / off handles / backwards
+assert _hit("translate", 57, 57) == ('plane', 2) and _hit("translate", 20, 80) == ('plane', 0)   # plane squares (u,v = 0.42..0.72), i = normal axis
+assert _hit("resize", 100, 0) == ('axis', 0) and _hit("resize", 140, 0) is None                    # scale arrow is shorter
+assert _hit("resize", 120, 0) == ('view',)                                                         # scale outer ring = uniform
+assert _hit("rotate", 100, 0)[0] == 'axis'                                                         # ring = circle in the plane normal to an axis
+assert _hit("rotate", 0, 0) == ('ball',) and _hit("rotate", 120, 0) == ('view',) and _hit("rotate", 200, 0) is None
+assert any(d.get("idname") == "mayaskin.shift_extrude" and d["keymap"] == "Generic Gizmo Maybe Drag" and d["shift"] and d["value"] == "CLICK_DRAG"
+           for d in json.load(open(os.path.join(os.path.dirname(hk.__file__), "config", "keymap.json"))))

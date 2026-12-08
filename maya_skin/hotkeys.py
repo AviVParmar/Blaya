@@ -2,9 +2,10 @@
 soft select + radius drag (B), virtual time slider (K), view history ([ / ]), group (Ctrl+G), background cycle (Alt+B).
 Bindings live in config/keymap.json."""
 import math
+import bmesh
 import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 PREVIEW = "SmoothPreview"
 _BG = (  # Alt+B: gradient, black, dark grey, light grey
@@ -448,6 +449,151 @@ class MAYASKIN_OT_mmb_manipulate(bpy.types.Operator):
         return {'FINISHED'} if 'RUNNING_MODAL' in r else {'CANCELLED'}
 
 
+# --- Maya Shift+drag on a manipulator handle: extrude in place, then carry on as a normal handle drag ------
+# Blender's gizmo can't be hit-tested from Python, so the handle layout is recomputed here (fractions of the gizmo radius,
+# calibrated against the drawn gizmo). The CLICK_DRAG arrives through the "Generic Gizmo Maybe Drag" keymap (the xform gizmo group's), which only runs while a gizmo part
+# is highlighted; on a miss we PASS_THROUGH so the gizmo / Shift box-select behave as before.
+_G = {"centre": 0.2, "move_arrow": 1.24, "scale_arrow": 1.05, "plane": (0.42, 0.72), "ring": 1.0, "view_ring": 1.2}
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = 0.0 if ab.length_squared < 1e-9 else max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+    return (p - (a + ab * t)).length
+
+
+def _in_quad(p, q):
+    s = [((q[(i + 1) % 4] - q[i]).cross(p - q[i])) for i in range(4)]  # Vector2.cross -> float
+    return all(x >= 0 for x in s) or all(x <= 0 for x in s)
+
+
+def manip_hit(kind, p, origin, axes, proj, unit, tol, upx=None):
+    """Which handle of the Move/Rotate/Scale gizmo is under screen point p?  kind: translate/rotate/resize.
+    origin + axes (3 unit vectors) are world space, proj maps world -> screen Vector2, unit = world length of the gizmo radius.
+    Returns ('axis', i) | ('plane', i) (i = the plane's normal axis) | ('view',) (centre / view ring) | ('ball',) (rotate trackball) | None."""
+    o = proj(origin)
+    upx = upx or max((proj(origin + a * unit) - o).length for a in axes) or 1.0  # screen px of the gizmo radius
+    px = (p - o).length
+    g = _G
+    if kind == "rotate":
+        best = None
+        for i in range(3):
+            u, v = axes[(i + 1) % 3], axes[(i + 2) % 3]
+            pts = [proj(origin + (u * math.cos(a * math.tau / 48) + v * math.sin(a * math.tau / 48)) * unit * g["ring"]) for a in range(49)]
+            d = min(_seg_dist(p, pts[k], pts[k + 1]) for k in range(48))
+            if d <= tol and (best is None or d < best[0]):
+                best = (d, ('axis', i))
+        if best:
+            return best[1]
+        # the view ring is a screen-space circle; the trackball fills the inside
+        r = upx
+        if abs(px - r * g["view_ring"]) <= tol:
+            return ('view',)
+        return ('ball',) if px <= r * g["ring"] else None
+    if px <= g["centre"] * upx + tol * 0.5 or (kind == "resize" and abs(px - upx * g["view_ring"]) <= tol):  # scale: outer ring = uniform too
+        return ('view',)
+    lo, hi = g["plane"]
+    for i in range(3):
+        u, v = axes[(i + 1) % 3], axes[(i + 2) % 3]
+        q = [proj(origin + (u * a + v * b) * unit) for a, b in ((lo, lo), (hi, lo), (hi, hi), (lo, hi))]
+        if _in_quad(p, q) or min(_seg_dist(p, q[k], q[(k + 1) % 4]) for k in range(4)) <= tol * 0.5:
+            return ('plane', i)
+    L = g["move_arrow"] if kind == "translate" else g["scale_arrow"]
+    best = min(((_seg_dist(p, o, proj(origin + axes[i] * unit * L)), i) for i in range(3)))
+    return ('axis', best[1]) if best[0] <= tol else None
+
+
+def _frame(context):
+    """Gizmo centre (world) and the three orientation axes, from pivot point + transform orientation slot 0."""
+    ob = context.edit_object
+    mw = ob.matrix_world
+    sc = context.scene
+    bm = bmesh.from_edit_mesh(ob.data)
+    vs = [v.co for v in bm.verts if v.select]
+    pivot = sc.tool_settings.transform_pivot_point
+    if pivot == 'CURSOR':
+        o = sc.cursor.location.copy()
+    else:
+        if pivot == 'ACTIVE_ELEMENT' and bm.select_history.active is not None:
+            a = bm.select_history.active
+            vs = [v.co for v in a.verts] if hasattr(a, "verts") else [a.co]
+        if pivot == 'BOUNDING_BOX_CENTER':
+            c = (Vector(map(min, zip(*vs))) + Vector(map(max, zip(*vs)))) / 2
+        else:
+            c = sum(vs, Vector()) / len(vs)
+        o = mw @ c
+    t = sc.transform_orientation_slots[0].type
+    rv3d = context.region_data
+    if t == 'VIEW':
+        m = rv3d.view_matrix.to_3x3().inverted()
+    elif t == 'CURSOR':
+        m = sc.cursor.matrix.to_3x3()
+    elif t == 'NORMAL':  # ponytail: tangent is arbitrary; Blender's picks the active face's edge. Z (the common case) is exact
+        n = sum((f.normal for f in bm.faces if f.select), Vector()) or sum((v.normal for v in bm.verts if v.select), Vector())
+        n = (mw.to_3x3() @ n).normalized()
+        x = n.cross(Vector((0, 0, 1)) if abs(n.z) < 0.99 else Vector((0, 1, 0))).normalized()
+        m = Matrix((x, n.cross(x), n)).transposed()
+    elif t in ('LOCAL', 'GIMBAL', 'PARENT'):
+        m = mw.to_3x3()
+    else:
+        m = Matrix.Identity(3)
+    return o, [(m.col[i]).normalized() for i in range(3)]
+
+
+def _extrude_kind(context):
+    """'faces' / 'edges' when the selection can be extruded (Maya extrudes nothing on vertices), else None."""
+    me = context.edit_object.data
+    if context.tool_settings.mesh_select_mode[2]:
+        return "faces" if me.total_face_sel else None
+    return "edges" if context.tool_settings.mesh_select_mode[1] and me.total_edge_sel else None
+
+
+def pick_handle(context, xy):
+    from bpy_extras.view3d_utils import location_3d_to_region_2d as l2d
+    o, axes = _frame(context)
+    r, rv = context.region, context.region_data
+    proj = lambda w: l2d(r, rv, w)
+    q = proj(o)
+    if q is None:
+        return None
+    fac = context.preferences.system.dpi / 72
+    unit_px = context.preferences.view.gizmo_size * fac
+    right = rv.view_matrix.to_3x3().inverted().col[0]
+    d = (proj(o + right) - q).length  # px per world unit at the gizmo centre
+    return manip_hit(_tool_kind(context), Vector(xy), o, axes, proj, unit_px / d if d > 1e-9 else 1.0, 10 * fac, unit_px)
+
+
+class MAYASKIN_OT_shift_extrude(bpy.types.Operator):
+    """Maya: Shift+drag a manipulator handle extrudes the selected faces/edges, then moves/rotates/scales the new geometry"""
+    bl_idname = "mayaskin.shift_extrude"
+    bl_label = "Extrude (Shift+drag manipulator)"
+
+    @classmethod
+    def poll(cls, context):
+        return (context.area is not None and context.area.type == 'VIEW_3D' and context.mode == 'EDIT_MESH' and context.region_data is not None
+                and _tool_kind(context) is not None and _extrude_kind(context) is not None)
+
+    def invoke(self, context, event):
+        r = context.region  # CLICK_DRAG fires after the drag threshold: the press point is where the handle was grabbed
+        h = pick_handle(context, (event.mouse_prev_press_x - r.x, event.mouse_prev_press_y - r.y))
+        if h is None:
+            return {'PASS_THROUGH'}
+        ax = [False] * 3
+        if h[0] == 'axis':
+            ax[h[1]] = True
+        elif h[0] == 'plane':
+            ax = [i != h[1] for i in range(3)]
+        bpy.ops.mesh.extrude_region()  # faces: region (Keep Faces Together); edges: new quads. Result stays selected, in place
+        op = bpy.ops.transform.trackball if h == ('ball',) else getattr(bpy.ops.transform, _tool_kind(context))
+        kw = dict(release_confirm=True)
+        if h != ('ball',):
+            kw["orient_type"] = context.scene.transform_orientation_slots[0].type
+        if any(ax):
+            kw["constraint_axis"] = tuple(ax)
+        op('INVOKE_DEFAULT', **kw)
+        return {'FINISHED'}
+
+
 _TOOL_MMB = (("3D View Tool: Move", "transform.translate"), ("3D View Tool: Rotate", "transform.rotate"),
              ("3D View Tool: Scale", "transform.resize"))
 _freed = []  # Blender's own tool-keymap MMB items we switched off (restored on unregister)
@@ -498,7 +644,7 @@ class MAYASKIN_OT_gizmo_size(bpy.types.Operator):
         return {'FINISHED'}
 
 
-_classes = (MAYASKIN_OT_mmb_manipulate, MAYASKIN_OT_gizmo_size, MAYASKIN_OT_create_primitive, MAYASKIN_OT_view_history, MAYASKIN_OT_hold, MAYASKIN_OT_sculpt_brush, MAYASKIN_OT_smooth_preview, MAYASKIN_OT_group,
+_classes = (MAYASKIN_OT_mmb_manipulate, MAYASKIN_OT_shift_extrude, MAYASKIN_OT_gizmo_size, MAYASKIN_OT_create_primitive, MAYASKIN_OT_view_history, MAYASKIN_OT_hold, MAYASKIN_OT_sculpt_brush, MAYASKIN_OT_smooth_preview, MAYASKIN_OT_group,
             MAYASKIN_OT_duplicate_with_transform, MAYASKIN_OT_cycle_background)
 
 
