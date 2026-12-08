@@ -127,6 +127,7 @@ def draw_status(L, context):
     r.operator("mayaskin.render", text="", icon='RENDER_STILL')
     r.operator("mayaskin.render_view", text="", icon='IMAGE_DATA')
     r.popover("RENDER_PT_format", text="", icon='PREFERENCES')
+    r.operator("mayaskin.open_editor", text="", icon='NODE_MATERIAL').ui_type = 'ShaderNodeTree'
     L.separator(type='LINE')
     r = L.row(align=True)
     sub = r.row(align=True)
