@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+# local-only: full-resolution marketing shots, Maya reference screenshots, logs
+showcase/
+local/
