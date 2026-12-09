@@ -70,11 +70,22 @@ For development, `./install.sh` (macOS / Linux) links the add-on straight from y
 
 ## ✨ What's inside
 
-**The 10-second version:**
+<table align="center">
+<tr>
+<td align="center" width="25%">🌀<br><b>Hotbox</b><br><sub>hold Space</sub></td>
+<td align="center" width="25%">🖱️<br><b>Marking menus</b><br><sub>right-click</sub></td>
+<td align="center" width="25%">🔧<br><b>Q W E R</b><br><sub>tools that stick</sub></td>
+<td align="center" width="25%">🧱<br><b>Modelling</b><br><sub>cut, loop, extrude</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%">📊<br><b>Channel Box</b><br><sub>& Attribute Editor</sub></td>
+<td align="center" width="25%">🎬<br><b>Animation</b><br><sub>Time Slider, Graph Editor</sub></td>
+<td align="center" width="25%">🦴<br><b>Rigging</b><br><sub>joints, IK, skinning</sub></td>
+<td align="center" width="25%">🪟<br><b>Layouts</b><br><sub>four view, F2–F6 menus</sub></td>
+</tr>
+</table>
 
-> 🌀 **Hold <kbd>Space</kbd>** for the Hotbox &nbsp;·&nbsp; 🖱️ **Right-click** for marking menus &nbsp;·&nbsp; 🔧 **<kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>** just work<br>
-> 🧱 Multi-Cut, Insert Edge Loop, Shift-drag extrude, Quad Draw &nbsp;·&nbsp; 📊 Channel Box & Attribute Editor<br>
-> 🎬 Time Slider, Graph Editor, Playblast &nbsp;·&nbsp; 🦴 Joints, IK, skinning, Set Driven Key &nbsp;·&nbsp; 🪟 Four view & menu sets <kbd>F2</kbd>–<kbd>F6</kbd>
+<br>
 
 <table>
 <tr>
