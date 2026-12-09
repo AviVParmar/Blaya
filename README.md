@@ -70,76 +70,106 @@ For development, `./install.sh` (macOS / Linux) links the add-on straight from y
 
 ## ✨ What's inside
 
+**The 10-second version:**
+
+> 🌀 **Hold <kbd>Space</kbd>** for the Hotbox &nbsp;·&nbsp; 🖱️ **Right-click** for marking menus &nbsp;·&nbsp; 🔧 **<kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>** just work<br>
+> 🧱 Multi-Cut, Insert Edge Loop, Shift-drag extrude, Quad Draw &nbsp;·&nbsp; 📊 Channel Box & Attribute Editor<br>
+> 🎬 Time Slider, Graph Editor, Playblast &nbsp;·&nbsp; 🦴 Joints, IK, skinning, Set Driven Key &nbsp;·&nbsp; 🪟 Four view & menu sets <kbd>F2</kbd>–<kbd>F6</kbd>
+
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/images/hotbox-crop.jpg" alt="Hotbox"><br>
-<h3>Hotbox</h3>
-Hold <kbd>Space</kbd> for every menu under your cursor. Tap <kbd>Space</kbd> over a panel to maximise it, and tap again for four views.
+<img src="docs/images/gifs/hotbox.gif" alt="Holding Space opens the Hotbox over the car, then the Select menu"><br>
+<b>🌀 The Hotbox</b><br>
+Hold <kbd>Space</kbd> and every menu is right under your cursor.
 </td>
 <td width="50%" valign="top">
-<img src="docs/images/marking-menu.jpg" alt="Marking menu"><br>
-<h3>Marking menus</h3>
-Right-click shows Maya's component compass over objects, a different menu over empty space, and <kbd>Shift</kbd>/<kbd>Ctrl</kbd> variants.
+<img src="docs/images/gifs/marking-menu.gif" alt="Right-click marking menu over the car, choosing Vertex"><br>
+<b>🖱️ Marking menus</b><br>
+Right-click an object, flick to <i>Vertex</i>, <i>Edge</i> or <i>Face</i>. Muscle memory intact.
 </td>
 </tr>
 <tr>
 <td valign="top">
-<img src="docs/images/attribute-editor.jpg" alt="Attribute Editor"><br>
-<h3>Channel Box &amp; Attribute Editor</h3>
-Keyed and locked channels, middle-drag value slider, INPUTS and SHAPES, Layer Editor. <kbd>Ctrl</kbd>+<kbd>A</kbd> swaps between them.
+<img src="docs/images/gifs/shift-extrude.gif" alt="Shift-dragging the move manipulator extrudes the top face of a cube"><br>
+<b>🧱 Shift-drag to extrude</b><br>
+Hold <kbd>Shift</kbd> and drag a manipulator handle. Out comes a new face, just like Maya.
 </td>
 <td valign="top">
+<img src="docs/images/gifs/edge-loop.gif" alt="Insert Edge Loop preview sliding along a cube, then inserting a loop"><br>
+<b>✂️ Insert Edge Loop</b><br>
+See the loop before you click. Relative, equal and multiple modes.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/images/gifs/views.gif" alt="Tapping Space maximises the front panel, tapping again returns to four views"><br>
+<b>🪟 Tap <kbd>Space</kbd> for views</b><br>
+Tap over a panel to maximise it, tap again for top / persp / front / side.
+</td>
+<td valign="top">
+<img src="docs/images/gifs/playback.gif" alt="The car drives across the viewport while the Time Slider plays"><br>
+<b>🎬 Maya's bottom bar</b><br>
+Time Slider, Range Slider, playback buttons, Python command line and Help Line.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>📸 More screenshots</b>: Channel Box, Attribute Editor, Graph Editor, rigging, UVs, Hypershade</summary>
+<br>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/images/attribute-editor.jpg" alt="Attribute Editor"><br>
+<b>Channel Box &amp; Attribute Editor</b><br>
+Keyed and locked channels, middle-drag value slider, INPUTS and SHAPES, Layer Editor. <kbd>Ctrl</kbd>+<kbd>A</kbd> swaps between them.
+</td>
+<td width="50%" valign="top">
 <img src="docs/images/modeling-toolkit.jpg" alt="Modeling Toolkit"><br>
-<h3>Modelling</h3>
-Modeling Toolkit, Multi-Cut, Insert Edge Loop with hover preview, Target Weld, Quad Draw, <kbd>Shift</kbd>-drag a manipulator to extrude, and soft selection.
+<b>Modeling Toolkit</b><br>
+Multi-Cut, Target Weld, Quad Draw, Bevel, Bridge and soft selection in one panel.
 </td>
 </tr>
 <tr>
 <td valign="top">
 <img src="docs/images/graph-editor.jpg" alt="Graph Editor"><br>
-<h3>Animation</h3>
-Graph Editor with stats fields and buffer curves, animation layers, ghosting, motion trails, Time Slider menus and Playblast.
+<b>Animation</b><br>
+Graph Editor with stats fields and buffer curves, animation layers, ghosting, motion trails and Playblast.
 </td>
 <td valign="top">
 <img src="docs/images/rigging.jpg" alt="Rigging"><br>
-<h3>Rigging</h3>
-Joint Tool, IK Handle, Bind Skin, Paint Skin Weights, skin weight tools, Component Editor, Set Driven Key, constraints and deformers.
+<b>Rigging</b><br>
+Joint Tool, IK Handle, Bind Skin, Paint Skin Weights, Component Editor, Set Driven Key, constraints and deformers.
 </td>
 </tr>
 <tr>
 <td valign="top">
 <img src="docs/images/uv-toolkit.jpg" alt="UV Toolkit"><br>
-<h3>UV Toolkit</h3>
-Projections, cut and sew, unfold, layout and texel density, in the UV Editor.
+<b>UV Toolkit</b><br>
+Projections, cut and sew, unfold, layout and texel density.
 </td>
 <td valign="top">
 <img src="docs/images/hypershade.jpg" alt="Hypershade"><br>
-<h3>Hypershade</h3>
+<b>Hypershade</b><br>
 Maya node names, a material swatch browser, and right-click <i>Assign New Material</i>.
 </td>
 </tr>
 <tr>
 <td valign="top">
-<img src="docs/images/four-view.jpg" alt="Four view with the car in top, persp, front and side"><br>
-<h3>Four view &amp; Quick Layout</h3>
-Top, persp, front and side in Maya's order. Tap <kbd>Space</kbd> over a panel to maximise it. Quick Layout buttons sit under the toolbar.
+<img src="docs/images/hero.jpg" alt="Maya Classic workspace with the car selected"><br>
+<b>Maya Classic workspace</b><br>
+Menu bar, Status Line, shelves, Channel Box and Heads-Up Display, where Maya puts them.
 </td>
 <td valign="top">
-<img src="docs/images/hero.jpg" alt="Maya Classic overview with the car selected"><br>
-<h3>Maya Classic workspace</h3>
-Menu bar and menu sets, Status Line, shelves, Channel Box and Layer Editor, Heads-Up Display: laid out where Maya puts them.
+<img src="docs/images/bottom-bar.jpg" alt="Time Slider, Range Slider, Command Line and Help Line"><br>
+<b>The bottom rows</b><br>
+Time Slider with key ticks, Range Slider with fps, anim layers and auto key, Command Line with a result field.
 </td>
 </tr>
 </table>
-
-<br>
-
-<h3 align="center">The bottom of the window, like Maya</h3>
-
-<img src="docs/images/bottom-bar.jpg" alt="Time Slider with playback controls, Range Slider row, Command Line and Help Line" width="100%">
-
-<p align="center">Time Slider with key ticks and playback controls · Range Slider with a draggable range bar, fps, anim layers and auto key · Python Command Line with a result field · Help Line</p>
+</details>
 
 <details>
 <summary><b>Full feature list</b></summary>

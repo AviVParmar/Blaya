@@ -204,6 +204,51 @@
   }
  },
  {
+  "keymap": "3D View",
+  "idname": "mayaskin.menu_set",
+  "type": "F2",
+  "value": "PRESS",
+  "properties": {
+   "name": "Modeling"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.menu_set",
+  "type": "F3",
+  "value": "PRESS",
+  "properties": {
+   "name": "Rigging"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.menu_set",
+  "type": "F4",
+  "value": "PRESS",
+  "properties": {
+   "name": "Animation"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.menu_set",
+  "type": "F5",
+  "value": "PRESS",
+  "properties": {
+   "name": "FX"
+  }
+ },
+ {
+  "keymap": "3D View",
+  "idname": "mayaskin.menu_set",
+  "type": "F6",
+  "value": "PRESS",
+  "properties": {
+   "name": "Rendering"
+  }
+ },
+ {
   "keymap": "Screen",
   "idname": "screen.screen_full_area",
   "type": "SPACE",
