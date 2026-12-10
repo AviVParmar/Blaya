@@ -151,6 +151,18 @@ for d in (0, 2):
     b = _bm.from_edit_mesh(bpy.context.object.data)
     assert len(b.faces) == 4 * (d + 1), (d, len(b.faces))
     assert len({round(v.co.z, 3) for v in b.verts}) == d + 2
+# bridge on a single closed loop fills it with one face
+bpy.ops.object.mode_set(mode='OBJECT'); bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete()
+bpy.ops.mesh.primitive_circle_add(vertices=8)
+bpy.ops.object.mode_set(mode='EDIT'); ts.mesh_select_mode = (False, True, False); bpy.ops.mesh.select_all(action='SELECT')
+assert 'FINISHED' in bpy.ops.mayaskin.poly_bridge()
+assert len(_bm.from_edit_mesh(bpy.context.object.data).faces) == 1
+assert {p.identifier for p in bpy.ops.mayaskin.poly_bevel.get_rna_type().properties} >= {"fraction", "segments", "depth", "chamfer"}
+# wheel loop count: clamps 1..32, >1 -> MULTIPLE, back to 1 -> previous mode
+assert mt.scroll_loops('RELATIVE', 1, True) == ('MULTIPLE', 2)
+assert mt.scroll_loops('MULTIPLE', 2, False, 'EQUAL') == ('EQUAL', 1)
+assert mt.scroll_loops('RELATIVE', 1, False) == ('RELATIVE', 1)
+assert mt.scroll_loops('MULTIPLE', 32, True) == ('MULTIPLE', 32)
 bpy.ops.object.mode_set(mode='OBJECT')
 
 # Make Live / Quad Draw helpers

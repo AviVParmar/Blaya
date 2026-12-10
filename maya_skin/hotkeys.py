@@ -127,9 +127,10 @@ def _apply(ts):
     for k, v in _orig.items():
         setattr(ts, k, v)
     if _held:
-        for k, v in _SET[_held[-1]].items():
-            _orig.setdefault(k, getattr(ts, k))
-            setattr(ts, k, v)
+        for m in _held:  # merged in press order: D (pivot) keeps working under X/C/V; the latest snap key wins its own keys
+            for k, v in _SET[m].items():
+                _orig.setdefault(k, getattr(ts, k))
+                setattr(ts, k, v)
     else:
         _orig.clear()
 
@@ -528,11 +529,18 @@ def _frame(context):
         m = rv3d.view_matrix.to_3x3().inverted()
     elif t == 'CURSOR':
         m = sc.cursor.matrix.to_3x3()
-    elif t == 'NORMAL':  # ponytail: tangent is arbitrary; Blender's picks the active face's edge. Z (the common case) is exact
-        n = sum((f.normal for f in bm.faces if f.select), Vector()) or sum((v.normal for v in bm.verts if v.select), Vector())
-        n = (mw.to_3x3() @ n).normalized()
-        x = n.cross(Vector((0, 0, 1)) if abs(n.z) < 0.99 else Vector((0, 1, 0))).normalized()
-        m = Matrix((x, n.cross(x), n)).transposed()
+    elif t == 'NORMAL':  # Blender's own matrix (tangent choice included): a throwaway custom orientation made from the selection
+        slot = sc.transform_orientation_slots[0]
+        try:
+            bpy.ops.transform.create_orientation(name="_mayaskin_tmp", use=True, overwrite=True)
+            m = slot.custom_orientation.matrix.copy()
+            bpy.ops.transform.delete_orientation()
+            slot.type = 'NORMAL'
+        except Exception:  # fallback: exact Z, arbitrary tangent
+            n = sum((f.normal for f in bm.faces if f.select), Vector()) or sum((v.normal for v in bm.verts if v.select), Vector())
+            n = (mw.to_3x3() @ n).normalized()
+            x = n.cross(Vector((0, 0, 1)) if abs(n.z) < 0.99 else Vector((0, 1, 0))).normalized()
+            m = Matrix((x, n.cross(x), n)).transposed()
     elif t in ('LOCAL', 'GIMBAL', 'PARENT'):
         m = mw.to_3x3()
     else:

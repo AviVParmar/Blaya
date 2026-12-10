@@ -475,6 +475,13 @@ HOVER_RED = (1.0, 0.1, 0.1, 1.0)  # Maya's pre-selection highlight
 IL_LABEL = "Insert Edge Loop Tool: Click and drag on an edge to insert a loop. Hover to preview."
 
 
+def scroll_loops(mode, n, up, prev='RELATIVE'):
+    """Wheel on Insert Edge Loop: loop count +-1 clamped to 1..32; more than one loop means Multiple (equal spacing),
+    back at 1 returns to `prev`. Returns (mode, count)."""
+    n = max(1, min(32, n + (1 if up else -1)))
+    return ('MULTIPLE' if n > 1 else prev if mode == 'MULTIPLE' else mode), n
+
+
 def draw_il_settings(lay, wm):
     """Maya Insert Edge Loop Tool settings (Modeling Toolkit and the option box)."""
     lay.label(text="Insert Edge Loop")
@@ -499,6 +506,7 @@ class MAYASKIN_OT_insert_loop(_ModelTool, bpy.types.Operator):
     _hl = None     # world endpoints of the hovered edge
     _start = None  # Auto complete off: (edge index, t) of the first click
     _bvh = None
+    _prev = 'RELATIVE'  # mode to return to when scrolled back to one loop
 
     def draw(self, context):
         draw_il_settings(self.layout, context.window_manager)
@@ -602,6 +610,15 @@ class MAYASKIN_OT_insert_loop(_ModelTool, bpy.types.Operator):
     def event(self, context, event):
         if event.ctrl and self._drag is None:
             return None
+        if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'} and self._drag is None:  # plain wheel: loop count; Ctrl+wheel zooms
+            wm = context.window_manager
+            if wm.mayaskin_il_mode != 'MULTIPLE':
+                self._prev = wm.mayaskin_il_mode
+            wm.mayaskin_il_mode, wm.mayaskin_loops = scroll_loops(wm.mayaskin_il_mode, wm.mayaskin_loops, event.type == 'WHEELUPMOUSE', self._prev)
+            n = wm.mayaskin_loops
+            context.workspace.status_text_set(f"Insert Edge Loop: {n} loop{'s' if n > 1 else ''} \u2014 scroll to change")
+            self._hover(context, event)
+            return {'RUNNING_MODAL'}
         if event.type == 'LEFTMOUSE' and event.value == 'PRESS' and not event.alt:
             hit = self._pick(context, event)
             if not hit:
@@ -1093,6 +1110,21 @@ def _normals(verts, dirs):
         dirs[v] = n if n.length > 1e-9 else Vector((0, 0, 1))
 
 
+def _in_view(context):
+    """Maya's In-View Editor: Blender's Adjust Last Operation HUD starts collapsed, so pop the redo panel open by the cursor
+    (screen.redo_last; editing a value redoes the op live)."""
+    v, win = _view(context), context.window
+    def go():
+        try:
+            with bpy.context.temp_override(window=win, **v):
+                if bpy.context.window_manager.operators and bpy.context.window_manager.operators[-1].bl_idname.startswith("MAYASKIN_OT_poly_"):
+                    bpy.ops.screen.redo_last('INVOKE_DEFAULT')
+        except Exception:
+            pass
+    if v and win:
+        bpy.app.timers.register(go, first_interval=0.15)
+
+
 def extrude_selection(bm, mode, thickness, offset, divisions, together):
     """Maya extrude of the selected faces/edges/verts, in place then `thickness` along the normals in `divisions` steps.
     mode = (vert, edge, face) select flags; leaves the new faces/edges/verts selected. Returns the kind extruded."""
@@ -1167,7 +1199,12 @@ class MAYASKIN_OT_poly_extrude(bpy.types.Operator):
         return _poly_poll(context)
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self) if self.optbox else self.execute(context)
+        if self.optbox:
+            return context.window_manager.invoke_props_dialog(self)
+        r = self.execute(context)
+        if 'FINISHED' in r:
+            _in_view(context)
+        return r
 
     def execute(self, context):
         me = context.edit_object.data
@@ -1209,7 +1246,12 @@ class MAYASKIN_OT_poly_bevel(bpy.types.Operator):
         return _poly_poll(context)
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self) if self.optbox else self.execute(context)
+        if self.optbox:
+            return context.window_manager.invoke_props_dialog(self)
+        r = self.execute(context)
+        if 'FINISHED' in r:
+            _in_view(context)
+        return r
 
     def execute(self, context):
         m = context.scene.tool_settings.mesh_select_mode
@@ -1242,16 +1284,32 @@ class MAYASKIN_OT_poly_bridge(bpy.types.Operator):
         return _poly_poll(context)
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self) if self.optbox else self.execute(context)
+        if self.optbox:
+            return context.window_manager.invoke_props_dialog(self)
+        r = self.execute(context)
+        if 'FINISHED' in r:
+            _in_view(context)
+        return r
 
     def execute(self, context):
+        me = context.edit_object.data
+        n0 = len(bmesh.from_edit_mesh(me).faces)
         try:
             r = bpy.ops.mesh.bridge_edge_loops(type='SINGLE', number_cuts=self.divisions, twist_offset=self.twist, interpolation=self.curve,
                                                profile_shape_factor=self.taper - 1.0)
+            if 'FINISHED' in r and len(bmesh.from_edit_mesh(me).faces) > n0:  # one loop: Blender reports FINISHED but adds nothing
+                return {'FINISHED'}
+            err = "Select two edge loops to bridge"
         except RuntimeError as e:
-            self.report({'WARNING'}, str(e).strip().splitlines()[-1])
-            return {'CANCELLED'}
-        return {'FINISHED'} if 'FINISHED' in r else {'CANCELLED'}
+            err = str(e).strip().splitlines()[-1]
+        try:  # one closed loop / single border: Maya needs Fill Hole, so cap it with one n-gon
+            if 'FINISHED' in bpy.ops.mesh.edge_face_add():
+                self.report({'INFO'}, "Bridge needs two borders, filled the hole instead")
+                return {'FINISHED'}
+        except RuntimeError:
+            pass
+        self.report({'WARNING'}, err)
+        return {'CANCELLED'}
 
     def draw(self, context):
         col = self.layout.column()

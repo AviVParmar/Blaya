@@ -1602,6 +1602,9 @@
     {
      "label": "Fill Hole",
      "op": "mesh.fill_holes",
+     "props": {
+      "sides": 1000
+     },
      "options": true
     },
     {

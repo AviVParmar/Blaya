@@ -133,6 +133,13 @@
  },
  {
   "keymap": "Mesh",
+  "idname": "mayaskin.poly_bevel",
+  "type": "B",
+  "value": "PRESS",
+  "ctrl": true
+ },
+ {
+  "keymap": "Mesh",
   "idname": "mesh.select_mode",
   "type": "F9",
   "value": "PRESS",

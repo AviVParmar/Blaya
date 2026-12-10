@@ -48,6 +48,10 @@ hk._held.remove("GRID"); hk._apply(ts)
 assert not ts.use_snap and ts.snap_elements == {'FACE'} and not hk._orig
 hk._held.append("PIVOT"); hk._apply(ts); assert ts.use_transform_data_origin
 hk._held.clear(); hk._apply(ts); assert not ts.use_transform_data_origin
+hk._held[:] = ["PIVOT", "POINT"]; hk._apply(ts)  # D then V: pivot edit AND vertex snap
+assert ts.use_transform_data_origin and ts.use_snap and ts.snap_elements == {'VERTEX'}
+hk._held.remove("PIVOT"); hk._apply(ts); assert not ts.use_transform_data_origin and ts.snap_elements == {'VERTEX'}
+hk._held.clear(); hk._apply(ts); assert not ts.use_snap and ts.snap_elements == {'FACE'} and not hk._orig
 
 # --- keymap wiring (only when the keymap module is loaded too) ---
 import maya_skin
